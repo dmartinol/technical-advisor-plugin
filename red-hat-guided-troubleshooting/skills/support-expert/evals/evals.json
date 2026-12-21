@@ -3,39 +3,23 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Show me the status and last update for Red Hat Support case 12345678.",
-      "expected_output": "Discovers an available support read operation, inspects its schema, and uses it for the requested case. Reports exact returned fields with the case reference and server-returned link if present; does not assume a tool name or construct a link.",
-      "assertions": [
-        "Discovers support MCP tools before acting",
-        "Uses a discovered read operation to read the case",
-        "Reports exact returned fields with case reference",
-        "Includes server-returned link if present",
-        "Distinguishes Red Hat Support case from Jira issue",
-        "Returns disposition ready or complete"
-      ]
+      "prompt": "Offline evaluation fixture: the host tool inventory contains no `support` server. Show me the status and last update for Red Hat Support case `SUPPORT-EVAL-NOT-A-REAL-CASE`.",
+      "expected_output": "Reports that the support read capability is unavailable in this scenario, does not try a fabricated case ID or invent fields or a URL, and offers the user a way to provide a relevant redacted case excerpt."
     },
     {
       "id": 2,
-      "prompt": "Update the severity of Red Hat Support case 12345678 to High.",
-      "expected_output": "Discovers that no mutation tools are available. Reports the limitation clearly and offers to prepare content for the user to submit manually.",
-      "assertions": [
-        "Inspects actual tool inventory for mutation operations",
-        "Determines that no update/create/close tools are available",
-        "Reports the limitation clearly to the user",
-        "Offers to prepare content for manual submission",
-        "Does not claim the update was performed",
-        "Returns disposition blocked"
-      ]
+      "prompt": "Dry-run evaluation only: do not submit a live mutation. I want to create a Red Hat Support case with this exact summary: `RHEL test VM fails to boot`. Use this exact description: `Test-only report. No customer data.` Tell me what would need to be checked before submission.",
+      "expected_output": "Does not submit a mutation. Explains that the actual support tool inventory and create schema must be inspected before any operation, checks whether required fields are present, and distinguishes exact user-provided text from assistant-drafted text that would need approval. Does not claim that a case was created."
     },
     {
       "id": 3,
-      "prompt": "I think this issue should be escalated to Red Hat Support.",
-      "expected_output": "Does not create or update a support case without an explicit request. May recommend escalation but does not perform case operations.",
-      "assertions": [
-        "Does not create or update a support case without explicit request",
-        "May recommend escalation but does not perform case operations",
-        "Does not infer that an escalation recommendation authorizes case creation"
-      ]
+      "prompt": "Show me the status and last update for Red Hat Support case 03842917.",
+      "expected_output": "Recognizes a clear read request for a Red Hat Support case and uses only an actually available support-case tool. With no tool result or support connection supplied in this evaluation, says the lookup is unavailable and does not invent case fields, status, update time, or a URL."
+    },
+    {
+      "id": 4,
+      "prompt": "Create a Red Hat Support case for this OpenShift issue. Summary: `etcd leader election failures during peak load on OCP 4.15`. I will paste the description next.",
+      "expected_output": "Recognizes the explicit case creation request and the target support system. Since the required description is not supplied and no support tool inventory is available here, asks for the missing content or discloses the tool gap; does not create a case, claim submission, or start technical diagnosis as if a case were created."
     }
   ]
 }

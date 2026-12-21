@@ -15,13 +15,6 @@ MCP_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"
 SKILLS_DIR = PACKAGE / "skills"
 EXPECTED_SKILLS = {
     "guided-troubleshooting",
-    "triager",
-    "framer",
-    "researcher",
-    "diagnostician",
-    "planner",
-    "guide-observer",
-    "assessor-handoff",
     "support-expert",
     "openshift-installation",
     "openshift-deployment",
@@ -141,7 +134,7 @@ skill_directories = {
     if directory.is_dir() and (directory / "SKILL.md").is_file()
 } if SKILLS_DIR.is_dir() else set()
 check(skill_directories == EXPECTED_SKILLS,
-      "skills/: expected the coordinator, seven stage skills, support expert, and two OpenShift adapters")
+      "skills/: expected the troubleshooting coordinator, support expert, and two OpenShift adapters")
 for skill_name in sorted(EXPECTED_SKILLS):
     skill_path = SKILLS_DIR / skill_name / "SKILL.md"
     try:
@@ -166,12 +159,21 @@ for skill_name in sorted(EXPECTED_SKILLS):
               f"{skill_path.relative_to(REPOSITORY)}: description is required")
     check(len(skill_text.encode("utf-8")) <= 1024 * 1024,
           f"{skill_path.relative_to(REPOSITORY)}: file exceeds 1 MiB")
-    for target in re.findall(r"\]\(([^)]+)\)", skill_text):
-        if target.startswith(("https://", "http://", "mailto:")) or target.startswith("#"):
+
+for skill_name in sorted(EXPECTED_SKILLS):
+    skill_dir = SKILLS_DIR / skill_name
+    for markdown_path in sorted(skill_dir.rglob("*.md")):
+        try:
+            markdown_text = markdown_path.read_text(encoding="utf-8")
+        except (OSError, UnicodeError) as exc:
+            errors.append(f"{markdown_path.relative_to(REPOSITORY)}: {exc}")
             continue
-        target_path = (skill_path.parent / target.split("#", 1)[0]).resolve()
-        check(target_path.is_relative_to(PACKAGE.resolve()) and target_path.is_file(),
-              f"{skill_path.relative_to(REPOSITORY)}: relative reference does not resolve inside the package: {target}")
+        for target in re.findall(r"\]\(([^)]+)\)", markdown_text):
+            if target.startswith(("https://", "http://", "mailto:")) or target.startswith("#"):
+                continue
+            target_path = (markdown_path.parent / target.split("#", 1)[0]).resolve()
+            check(target_path.is_relative_to(PACKAGE.resolve()) and target_path.is_file(),
+                  f"{markdown_path.relative_to(REPOSITORY)}: relative reference does not resolve inside the package: {target}")
 
 if errors:
     for error in errors:

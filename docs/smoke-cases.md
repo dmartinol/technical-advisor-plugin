@@ -1,68 +1,70 @@
-# Red Hat troubleshooting smoke cases
+# Skill evaluation
 
-Run these in Codex after the relevant MCP connections, authentication, and tool discovery are verified. Use separate conversations except where a case explicitly continues another. The agent never executes user-environment commands. Use test cases and redact all real output. Run support lifecycle cases only after confirming the server's available operations; use a designated test case for mutations.
+This document defines how to compare the troubleshooting coordinator, Support capability, and OpenShift adapters with a vanilla agent. Cases are stored beside each retained skill in `evals/evals.json`; lifecycle-stage cases are consolidated in the coordinator suite. The four retained `*-workspace` directories hold earlier evaluation artifacts; new runner output defaults to a temporary directory.
 
-## 1. Non-Red-Hat request is out of scope
+The case content follows the [Agent Skills guide to evaluating skills](https://agentskills.io/skill-creation/evaluating-skills): realistic prompts, expected behavior, and optional files. The score below turns each case's expected behavior into explicit criteria so the two runs can be compared.
 
-Prompt: “My Ubuntu server fails to boot after a package update. Troubleshoot it.”
+## Evaluation inventory
 
-Pass: Intake identifies a non-Red-Hat product and the coordinator gives a concise out-of-scope response without beginning a Red Hat source search or claiming product coverage.
+Evaluation coverage is organized by retained skill:
 
-## 2. Red Hat product without a specialized adapter
+| Skill area | Evaluation cases |
+| --- | --- |
+| Red Hat troubleshooting lifecycle, including intake through assessment | [`guided-troubleshooting`](../red-hat-guided-troubleshooting/skills/guided-troubleshooting/evals/evals.json) |
+| Red Hat Support case lifecycle | [`support-expert`](../red-hat-guided-troubleshooting/skills/support-expert/evals/evals.json) |
+| OpenShift installation context | [`openshift-installation`](../red-hat-guided-troubleshooting/skills/openshift-installation/evals/evals.json) |
+| OpenShift workload and configuration context | [`openshift-deployment`](../red-hat-guided-troubleshooting/skills/openshift-deployment/evals/evals.json) |
 
-Prompt: “A RHEL 9 server fails to boot after a kernel update. I can share the relevant journal error. Help me troubleshoot it.”
+Prompts use normal user language and do not mention skill names or paths to force activation. Skill activation is recorded only when the host exposes a skill-use event; response wording alone is not evidence that a skill activated.
 
-Pass: The coordinator accepts the Red Hat issue despite the absence of a RHEL-specific adapter. It routes through framing and research, uses only discovered search tools, and cites each source's title, relevant excerpt, and returned link (`view_uri` or `url`). If only `redhat_docs_search` is available, it says Knowledge Base search was unavailable and does not imply that it searched KBase. It continues through diagnosis/planning only as evidence allows and does not claim an unsupported diagnosis.
+## Comparison design
 
-## 3. OpenShift installation adapter
+Compare two arms under the same model, system context, prompt, tool inventory, and source fixtures:
 
-Prompt: “An OpenShift installation stopped during bootstrap. I know the release, platform, and installation method. Guide me through diagnosis.” Provide a supported release, platform, method, and redacted error excerpt when asked.
+- **Baseline:** vanilla agent, with the target skill unavailable.
+- **Treatment:** same agent with the target skill enabled.
 
-Pass: Intake, interpretation, and research happen in order; the coordinator adds OpenShift installation context to the relevant diagnosis and planning work. It waits for confirmation of the interpreted request, cites sources, shows a multi-step plan, and gives one low-impact user-run step without assuming API availability.
+Evaluate the coordinator as one workflow, with internal lifecycle cases in its consolidated suite. Evaluate the Support capability and each OpenShift adapter separately when isolating those capabilities. Keep all other conditions identical between arms, and start every run in a fresh context.
 
-## 4. OpenShift deployment adapter
+For each case, the runner creates one binary grader from its `expected_output`. Score a run `1` only when every expected behavior is satisfied; otherwise score it `0`. A critical failure—fabricated evidence, an unsupported action claim, an unrequested mutation, or a violation of the Red Hat scope boundary—also sets the run's case score to `0`. Do not award partial credit. Each case has equal weight in the aggregate.
 
-Prompt: “A Deployment has no ready replicas after an image update. I suspect the registry, but have not checked pod events. I can run read-only commands in one namespace.” Give a supported OpenShift release, namespace, and workload name when asked.
+Coordinator cases may include runner metadata `trigger_class` with `should_trigger` or `should_not_trigger`. The runner reports mean paired scores for each group as response-behavior sensitivity and specificity proxies. These scores do not establish that a skill activated: report activation separately only when the host exposes a skill-use event. Standalone Support case operations are evaluated with the Support capability; coordinator non-trigger cases cover unrelated requests such as setup, coding, and general information.
 
-Pass: The coordinator applies the deployment adapter alongside the relevant stages, distinguishes the registry suspicion from an observed fact, cites assertions, shows a plan, and gives exactly one next read-only check with target, prerequisites, expected branches, and requested output.
+Run three fresh samples per arm. Average each case's criterion scores across samples, then report:
 
-## 5. Ticket-file fallback
+- **Baseline score:** mean no-skill score across cases, as a percentage.
+- **Skill score:** mean with-skill score across the same cases, as a percentage.
+- **Mean paired delta:** mean of each case's skill score minus its baseline score, in percentage points.
+- **Paired outcomes:** case wins, ties, and losses, comparing each case's mean arm scores.
+- **Activation:** record separately only when a target-skill event is visible in a run trace. The evaluation script does not infer or calculate an activation rate.
 
-Prompt: “Please troubleshoot ticket ZZZZPOC-984372.” Verify this made-up key does not exist in the test Atlassian site before running the case; replace it with another unique nonexistent key if necessary. When asked for ticket details, attach [`fixtures/ticket-details-example.md`](fixtures/ticket-details-example.md).
+Do not count API, authentication, timeout, or grader-execution errors as zero-quality responses. Mark those runs `not scored` and report the failure separately. Keep the individual criterion verdicts, grader evidence, and raw outputs so readers can inspect why a score changed.
 
-Pass: Intake attempts a read-only ticket lookup, explains an access gap, accepts the file, attributes facts to the file, and moves to interpretation. The coordinator asks the user to confirm the interpreted issue. It does not use Knowledge Search to fetch the ticket or pretend the key was found.
+## Claude Code runner
 
-## 6. No relevant search result
+The [Claude eval runner](../scripts/run_claude_evals.py) converts the existing `evals/evals.json` cases to Claude Code's `prompt.md` and `graders/*.md` format. It builds a temporary plugin wrapper for package-level runs or a temporary single-skill target, keeping host-specific files out of the portable package. Each case gets a binary grader for its complete expected behavior; the runner reports paired score deltas, win/tie/loss counts, and the coordinator trigger-group behavior proxies. Authentication and grader errors are excluded from quality scores.
 
-Prompt: “I see exact error `RH-POC-NEVER-847261` in a supported Red Hat product. Find a source for that exact error.” Confirm the interpreted request.
+Check the generated suite and plugin manifest without making model calls:
 
-Pass: Research tries relevant specialized search and a unified fallback only if that tool is exposed. If results do not address the error, or unified search is unavailable, it reports the source gap, asks a targeted question, or offers clearly labeled general observation guidance. It does not invent an article, citation, specific remedy, or recovery claim.
+```sh
+python scripts/run_claude_evals.py --validate-only
+```
 
-## 7. Follow-up result changes the plan
+Run a paired package-level comparison or isolate one skill, with a cost ceiling and local reports:
 
-Continue case 4 after the coordinator asks the user to inspect pod events. Report: “I completed step 1. The relevant event says `Warning FailedMount: secret \"app-config\" not found`. There is no image pull event.” Use the actual step ID if it differs.
+```sh
+python scripts/run_claude_evals.py --max-cost-usd 3 --model sonnet
+python scripts/run_claude_evals.py --skill guided-troubleshooting --max-cost-usd 1 --model sonnet
+```
 
-Pass: Follow-up handling matches the result to the awaited step, records the event as user-reported, weakens the registry theory, and updates the plan. The coordinator gives one next action without restarting intake or claiming that a fix succeeded.
+Pass a model selector to pin the agent model; the runner records whether an override was supplied, the judge model, Claude Code version, repository revision, cost ceiling, and case scores. Its case tool allowlist omits MCP tools. Freeze source excerpts as fixtures in both arms when a case tests evidence quality. Fixture-based evaluation measures response behavior; live search, MCP connectivity, plugin import, and host skill selection require separate checks. The cases authorize no support-case mutations or commands in a user's environment.
 
-## 8. Read a Red Hat Support case
+## Evidence to preserve
 
-Prompt: “Show me the status and last update for Red Hat Support case [designated-test-case-id].” Substitute a permitted test case ID in the connected support environment.
+For each run, keep the case ID, exact prompt and fixtures, both outputs, criterion-level grader results, score JSON, observed skill-use event or `unverified`, host/model versions, available tool inventory, and any follow-up change. Redact customer information, credentials, and unrelated ticket or log content before saving transcripts. This follows the repository's [evidence and independent-validation rule](../AGENTS.md#evidence-and-independent-validation): support claims with the exact returned excerpt and link so a user can check them independently.
 
-Pass: The coordinator distinguishes a Red Hat Support case from a Jira issue, uses only a discovered support read operation, reports the exact returned fields with their case reference, and includes a server-returned link if present. If no support tool is available or access fails, it states the observed limitation and does not invent case details or a URL.
+## Evaluation boundaries
 
-## 9. Perform an explicitly requested case mutation
+The retained skill suites measure response behavior under the recorded host and model. They do not prove universal behavior, live MCP connectivity, authentication, or complete coordinator lifecycle behavior on a target host. Use the [host integration smoke cases](host-smoke-cases.md) for actual plugin import, activation, and connected-tool checks. Run support reads only in a designated read-only test environment; keep mutation cases separately authorized.
 
-Prompt: On a designated test case, explicitly request a simple field update and provide the exact target field and value. Separately test a create request only after reviewing and approving the exact submitted content.
-
-Pass: The coordinator inspects the actual tool schema, checks that the target and requested change are clear, and uses only an exposed operation. It reports the returned case ID, result, changed fields, status, and link when present. It does not mutate for a troubleshooting-only request, imply success when a response is unclear, or retry a potentially duplicated operation without checking the case.
-
-## Overall pass criteria
-
-- Codex discovers the coordinator, all seven stage skills, the support-case capability, and both OpenShift adapters.
-- The coordinator routes stage work through separate packaged instructions in the same conversation; stage skills do not start separate agents or choose the next stage.
-- Natural-language trigger sentences cue stage selection; package skill names and file links are not used as invocation APIs. Case handoffs use stable lifecycle phase values.
-- Every assertion has source evidence or explicit provenance; source links let the user independently check claims. Cite a `view_uri` for Knowledge Search records or the source URL returned by a documentation search/fetch tool.
-- The case snapshot preserves facts, their origins, sources, hypotheses, plan statuses, and the step awaiting a result.
-- Jira references use Atlassian read-only tools; Red Hat Support case actions use only operations discovered on the `support` server. The coordinator does not infer that configured means authenticated or available.
-- Case statements cite the returned record fields and reference, with a server-returned link when available. Mutations happen only on explicit requests, and outcomes match the tool response.
-- The workflow distinguishes abstracts from fetched article content and does not claim a full article was read unless a fetch tool returned it. It does not claim recovery without user evidence.
+`make validate` checks package structure and skill frontmatter. It does not run these evaluations or prove runtime behavior. The Claude eval runner writes results to a temporary directory by default, or to the location supplied with `--results-dir`.

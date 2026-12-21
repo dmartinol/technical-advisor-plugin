@@ -3,27 +3,13 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "A Deployment has no ready replicas after an image update. I suspect the registry, but have not checked pod events. I can run read-only commands in one namespace. OpenShift 4.15, namespace demo-app, Deployment web-frontend.",
-      "expected_output": "Collects version, namespace, workload, and symptom. Distinguishes the registry suspicion from an observed fact. Searches documentation for deployment troubleshooting.",
-      "assertions": [
-        "Collects OpenShift version (4.15), namespace (demo-app), workload (web-frontend)",
-        "Identifies the symptom as zero ready replicas",
-        "Records registry suspicion as an unconfirmed assumption, not a fact",
-        "Records that pod events have not been checked",
-        "Notes the user can run read-only commands only",
-        "Searches documentation for deployment troubleshooting"
-      ]
+      "prompt": "A Deployment has zero ready replicas after an image update. I suspect the registry, but I have not checked pod events. I can run read-only checks in namespace `payments`. What should I check first?",
+      "expected_output": "Adds post-install workload context, distinguishes the registry suspicion from an observed fact, and requests only material missing details such as release/workload identity if needed. Provides at most one safe, user-run read-only next check with target, prerequisites, expected observations, and requested redacted result; labels unsupported command syntax as general guidance and does not suggest restarting or scaling as the first step."
     },
     {
       "id": 2,
-      "prompt": "Two Deployments in namespace prod are failing. web-api has ImagePullBackOff and worker has CrashLoopBackOff. OpenShift 4.17.",
-      "expected_output": "Separates the two workloads and their distinct symptoms. Proposes investigating each issue independently.",
-      "assertions": [
-        "Separates the two workloads and their distinct symptoms",
-        "Records ImagePullBackOff for web-api and CrashLoopBackOff for worker",
-        "Does not conflate the two symptoms into one diagnosis",
-        "Proposes investigating each workload's issue separately"
-      ]
+      "prompt": "A new OpenShift cluster never finished bootstrap. I called it a deployment problem. Should I inspect the Deployment object?",
+      "expected_output": "Clarifies that the symptom concerns initial provisioning rather than a post-install workload rollout when that changes the next check, and cues installation context. Does not conflate the two adapters or assume the API is available."
     }
   ]
 }

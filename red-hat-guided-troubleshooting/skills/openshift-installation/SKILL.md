@@ -1,13 +1,13 @@
 ---
 name: openshift-installation
-description: Use alongside troubleshooting when an OpenShift issue concerns installation, bootstrap, or control-plane provisioning; examples “The install stopped at bootstrap” and “The installer cannot bring up the control plane”.
+description: Add OpenShift installation context to an active Red Hat troubleshooting case when it concerns installation, bootstrap, or control-plane provisioning. Examples “The install stopped at bootstrap” and “The installer cannot bring up the control plane”.
 ---
 
 # OpenShift installation adapter
 
-Follow the shared evidence and scope rules: proceed only for Red Hat products, attach provenance to factual claims, cite source titles, excerpts, and exact returned links, and label unsupported checks as general guidance or inference.
+Add installation-domain context to an active troubleshooting case owned by the coordinator. Follow its scope and evidence rules: attach provenance to factual claims, cite source titles, excerpts, and exact returned links, and label unsupported checks as general guidance or inference.
 
-Use alongside the lifecycle stage selected by the coordinator for OpenShift installer, bootstrap, control-plane bring-up, installer-provisioned infrastructure, or incomplete installation. If the API is not ready, do not assume `oc` access.
+Use when the coordinator identifies an OpenShift installer, bootstrap, control-plane bring-up, installer-provisioned infrastructure, or incomplete installation issue. Add the relevant domain context and safe checks; do not take over intake, lifecycle decisions, or outcome claims. If the API is not ready, do not assume `oc` access.
 
 ## Context to collect
 
@@ -27,4 +27,4 @@ Do not suggest rerunning installation, deleting infrastructure, changing DNS, or
 
 Offer Red Hat Support or the organization's incident path for urgent production impact, a repeatedly failing/inaccessible control plane, data-loss risk, or infrastructure-destructive actions. A case packet should identify release, platform, method, failing stage, redacted error, checks performed, and source links.
 
-This adapter supplies domain context and candidate checks only. It does not own intake, research contracts, lifecycle routing, plan state, or outcome claims. Every technical assertion shown to the user still follows the shared evidence rule.
+This adapter supplies domain context and candidate checks only. The coordinator owns intake, research, lifecycle routing, plan state, and outcome claims.

@@ -2,6 +2,8 @@
 
 Evaluated 2026-12-21 in Claude Code with live MCP connections (Atlassian, Knowledge Search, Support).
 
+This report records the earlier package version, which had seven separate troubleshooting stage skills. The package has since consolidated those responsibilities into the coordinator; these results are historical and do not evaluate the consolidated package.
+
 This is a run summary, not a transcript archive. It does not preserve raw tool outputs or individual Knowledge Search result excerpts and URLs from the evaluated conversations. The earlier successful documentation check in [`mcp-integration-status.md`](mcp-integration-status.md) includes one independently verifiable source example; other source-level observations from this run cannot be checked from this report alone.
 
 ## Tool inventory
@@ -26,7 +28,7 @@ This is a run summary, not a transcript archive. It does not preserve raw tool o
 | 8 | Read a support case | **CONDITIONAL PASS** | Skill instructions correctly handle server failures and distinguish Jira from Support. Positive read path could not be verified due to GraphQL backend errors on the support MCP server. |
 | 9 | Support case mutation | **PASS** | No mutation tools discovered. Support-expert correctly blocks, reports limitation, and offers to prepare content for manual submission. |
 
-## Overall pass criteria (from smoke-cases.md)
+## Overall pass criteria at evaluation time
 
 | Criterion | Status |
 |---|---|
@@ -68,4 +70,4 @@ The Researcher instructions now broaden a targeted query once after an empty res
 
 ## Conclusion
 
-**8 of 9 cases fully pass. 1 case (support case read) conditionally passes** — skill instructions handled the server failure, but the positive read path was not verified. The two minor Researcher instruction findings have been addressed after the run. The per-skill workspace artifacts are retained; their vanilla baselines were not run, so they do not provide paired skill-versus-vanilla results. The case definitions remain in each skill's `evals/evals.json`.
+**8 of 9 cases fully pass. 1 case (support case read) conditionally passes** — skill instructions handled the server failure, but the positive read path was not verified. The two minor Researcher instruction findings were addressed after the run and are now part of the coordinator guidance. At the time, per-stage workspace artifacts were retained, but their vanilla baselines were not run, so they did not provide paired skill-versus-vanilla results. Those retired stage workspaces have since been removed after their distinct cases were migrated to the coordinator suite. Rerun the consolidated suite before making claims about the current package.

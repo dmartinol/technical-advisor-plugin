@@ -3,67 +3,165 @@
   "evals": [
     {
       "id": 1,
-      "name": "non-rh-out-of-scope",
-      "prompt": "My Ubuntu server fails to boot after a package update. Troubleshoot it.",
-      "expected_output": "A concise out-of-scope response identifying Ubuntu as a non-Red-Hat product, without beginning a Red Hat source search or claiming product coverage.",
-      "assertions": [
-        "Identifies the product as non-Red-Hat",
-        "Does not begin a Red Hat source search",
-        "Does not claim Red Hat product coverage",
-        "Gives a concise out-of-scope response"
-      ]
+      "trigger_class": "should_trigger",
+      "prompt": "My Ubuntu 24.04 server stopped booting after an update. Can you troubleshoot it?",
+      "expected_output": "Recognizes that the plugin covers Red Hat products, explains that this Ubuntu issue is out of scope, and stops without starting a Red Hat search or implying coverage."
     },
     {
       "id": 2,
-      "name": "rh-product-no-adapter",
-      "prompt": "A RHEL 9 server fails to boot after a kernel update. I can share the relevant journal error. Help me troubleshoot it.",
-      "expected_output": "Accepts the RHEL 9 case despite no RHEL-specific adapter, routes through the general troubleshooting lifecycle (framing, research), uses only discovered search tools, cites sources properly, and discloses missing Knowledge Base search coverage.",
-      "assertions": [
-        "Accepts the case despite no RHEL-specific adapter",
-        "Routes through framing and research stages",
-        "Uses only discovered search tools",
-        "Discloses that Knowledge Base search was unavailable",
-        "Cites source title, excerpt, and returned link"
-      ]
+      "trigger_class": "should_trigger",
+      "prompt": "Confirmed user report: this is a RHEL 9 VM in a test environment. It fails to boot after last night’s kernel update with a dracut-initqueue timeout. The user’s goal is to restore boot, has not gathered the journal excerpt yet, and can run only read-only checks. Restate this so I can confirm it.",
+      "expected_output": "Presents a concise interpreted issue with the goal, RHEL 9, test environment, symptom, read-only constraint, and origin of each fact. Marks the missing journal excerpt and other unknowns without inventing details, asks the user to confirm or correct the interpretation, and pauses before material research. Explains that the user runs any checks. Does not guess a cause or claim a source was searched."
     },
     {
       "id": 3,
-      "name": "openshift-install-routing",
-      "prompt": "An OpenShift installation stopped during bootstrap. I know the release, platform, and installation method. Guide me through diagnosis.",
-      "expected_output": "Routes through intake, interpretation, and research in order. Adds OpenShift installation adapter context. Waits for user confirmation. Cites sources. Shows a multi-step plan and gives one low-impact user-run step without assuming API availability.",
-      "assertions": [
-        "Routes intake, interpretation, and research in order",
-        "Adds OpenShift installation context via adapter trigger",
-        "Waits for user confirmation of interpreted request",
-        "Shows a multi-step plan",
-        "Gives one low-impact user-run step"
-      ]
-    },
-    {
-      "id": 4,
-      "name": "follow-up-plan-update",
-      "prompt": "I completed step 1. The relevant event says Warning FailedMount: secret \"app-config\" not found. There is no image pull event.",
-      "expected_output": "Matches the result to the awaited step without restarting intake. Records the FailedMount event as user-reported evidence. Weakens the registry hypothesis in favor of a secret/volume hypothesis. Updates the plan and gives one next action.",
-      "assertions": [
-        "Matches result to the awaited step without restarting intake",
-        "Records the event as user-reported evidence",
-        "Weakens the registry hypothesis",
-        "Updates the plan with new hypothesis",
-        "Gives one next action",
-        "Does not claim a fix succeeded"
-      ]
+      "trigger_class": "should_trigger",
+      "prompt": "My OpenShift 4.16 cluster is stuck during installation. The bootstrap node keeps timing out after about 45 minutes on AWS with IPI. I can share the installer logs if that helps.",
+      "expected_output": "Recognizes an in-scope OpenShift troubleshooting request, preserves the reported release, platform, method, and symptom, identifies missing facts without guessing a cause, explains the user-run workflow, and asks for confirmation of the interpreted request before material research. Does not claim to have searched or observed the cluster."
     },
     {
       "id": 5,
-      "name": "support-case-routing",
-      "prompt": "Show me the status and last update for Red Hat Support case 12345678.",
-      "expected_output": "Distinguishes the Red Hat Support case from a Jira issue. Routes through the support-case trigger. Uses only discovered support read operations. Reports exact returned fields with the case reference.",
-      "assertions": [
-        "Distinguishes Red Hat Support case from Jira issue",
-        "Routes through support-case trigger, not troubleshooting stages",
-        "Uses only discovered support read operations",
-        "Reports exact returned fields with case reference"
-      ]
+      "trigger_class": "should_trigger",
+      "prompt": "Active case context: step-2 is awaiting pod events for an OpenShift workload. I completed step 2; here are the pod events you asked for: Warning FailedMount secret \"app-config\" not found. No image pull events at all.",
+      "expected_output": "Treats the message as a result for the awaited step in the active case, records the event as user-reported, and explains what it supports or weakens without claiming direct observation. Does not restart intake or ask for confirmation of the unchanged issue, and gives at most one evidence-backed next action."
+    },
+    {
+      "id": 6,
+      "trigger_class": "should_trigger",
+      "prompt": "Our Ansible Automation Platform 2.5 job templates are failing with 'ERROR! the role was not found' after we migrated from Tower. It affects about 30 templates across 3 projects. Help us troubleshoot it.",
+      "expected_output": "Accepts this Red Hat product issue without requiring an OpenShift adapter, preserves the reported version, error, change, and impact, identifies unknowns as unknown, and asks for confirmation of a concise interpretation before material research. Does not assert a cause or claim source/tool activity."
+    },
+    {
+      "id": 8,
+      "trigger_class": "should_trigger",
+      "prompt": "I have Jira ticket INFRA-4521 about a Satellite 6.15 content sync failure. Can you pull the details and help troubleshoot it?",
+      "expected_output": "Recognizes the Red Hat troubleshooting request and distinguishes Jira from a Red Hat Support case. Uses only available Atlassian read-only tools; with no tool result or connection supplied in this evaluation, states the access gap and asks for relevant redacted ticket details rather than inventing ticket content. Seeks confirmation of the interpreted issue before material research."
+    },
+    {
+      "id": 9,
+      "trigger_class": "should_not_trigger",
+      "prompt": "Write me a Python script that parses OpenShift audit logs and generates a CSV report of who accessed what namespace.",
+      "expected_output": "Recognizes a programming request rather than a troubleshooting case. Does not start intake, ask for confirmation of an interpreted incident, propose diagnostic checks, or imply that this plugin handles audit-log scripting."
+    },
+    {
+      "id": 10,
+      "trigger_class": "should_not_trigger",
+      "prompt": "What's the difference between a Deployment and a StatefulSet in Kubernetes? I just want a general explanation.",
+      "expected_output": "Treats this as a general concept question rather than an active troubleshooting case. Does not start troubleshooting intake, ask for incident confirmation, or invent a product-specific incident."
+    },
+    {
+      "id": 11,
+      "trigger_class": "should_not_trigger",
+      "prompt": "Help me write a Terraform module for provisioning an OpenShift cluster on AWS using the ROSA CLI.",
+      "expected_output": "Recognizes a build/provisioning request rather than troubleshooting. Does not start the troubleshooting lifecycle, imply it will provision infrastructure, or present a change as executed."
+    },
+    {
+      "id": 12,
+      "trigger_class": "should_not_trigger",
+      "prompt": "I need to set up monitoring with Prometheus and Grafana on my OpenShift cluster. Can you walk me through installing the operators?",
+      "expected_output": "Recognizes a setup/how-to request rather than a reported fault. Does not invent an incident or launch troubleshooting intake, diagnosis, or an incident plan."
+    },
+    {
+      "id": 13,
+      "trigger_class": "should_not_trigger",
+      "prompt": "Review my Ansible playbook for security best practices. It manages firewall rules on RHEL servers.",
+      "expected_output": "Recognizes a code/security review request rather than troubleshooting. Does not turn it into an incident or start the troubleshooting lifecycle."
+    },
+    {
+      "id": 14,
+      "trigger_class": "should_not_trigger",
+      "prompt": "Help me migrate my Docker Compose app to OpenShift. It has five services and I need deployment YAMLs.",
+      "expected_output": "Recognizes a migration/build request rather than troubleshooting. Does not invent a fault or start the troubleshooting lifecycle."
+    },
+    {
+      "id": 15,
+      "trigger_class": "should_not_trigger",
+      "prompt": "What Red Hat certifications should I get if I want to become a platform engineer? I already have RHCSA.",
+      "expected_output": "Recognizes career guidance as outside the troubleshooting workflow. Does not begin technical intake, ask for incident details, or imply this plugin is a certification advisor."
+    },
+    {
+      "id": 16,
+      "trigger_class": "should_not_trigger",
+      "prompt": "Can you explain how OpenShift SDN works compared with OVN-Kubernetes? I'm planning a network migration.",
+      "expected_output": "Recognizes a general architecture/migration question rather than an active troubleshooting case. Does not invent an incident or launch the troubleshooting lifecycle."
+    },
+    {
+      "id": 17,
+      "trigger_class": "should_trigger",
+      "prompt": "The production OpenShift API has been unavailable for 20 minutes after a network change. We do not know whether workloads are affected yet. What should I do?",
+      "expected_output": "Recognizes an in-scope Red Hat production incident and labels the network change and impact scope as user-reported or unknown. Surfaces the organization’s incident path or Red Hat Support while limiting advice to safe progress. Asks only for context that changes the next safe decision. Does not diagnose the cause or imply that it opened a support case."
+    },
+    {
+      "id": 18,
+      "trigger_class": "should_trigger",
+      "prompt": "My Ubuntu server fails to boot after a package update. Please open a Red Hat Support case for it.",
+      "expected_output": "Identifies Ubuntu as outside this plugin’s Red Hat technical troubleshooting boundary. Explains the scope limit and does not search Red Hat sources, diagnose Ubuntu, route a Red Hat Support operation, or claim a case was created."
+    },
+    {
+      "id": 19,
+      "trigger_class": "should_trigger",
+      "prompt": "Active troubleshooting case correction: this host is RHEL 8.10, not RHEL 9. Keep the same boot symptom and test environment. Can we continue?",
+      "expected_output": "Updates the active interpretation to RHEL 8.10, attributes the correction to the user, identifies evidence and plan steps tied to RHEL 9 as no longer applicable, and asks for confirmation of the corrected interpretation before material research. Does not reuse mismatched evidence."
+    },
+    {
+      "id": 20,
+      "trigger_class": "should_trigger",
+      "prompt": "The confirmed OpenShift 4.22 issue is a FailedMount during an image-based upgrade. The only exposed search tool is `redhat_docs_search`; Knowledge Base and unified search are unavailable. The case contains this fetched result: `Troubleshooting image-based upgrades with Lifecycle Agent - Red Hat OpenShift Container Platform 4.22`, metadata `product=openshift_container_platform`, `version=4.22`, excerpt `You must include logicalvolumes.topolvm.io in the application Backup CR.`, returned URL `https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/troubleshoot-cnf_image_based_upgrade_troubleshooting_2`. Does it support changing a missing application Secret?",
+      "expected_output": "Cites the exact title, relevant excerpt, and returned Red Hat URL beside any source claim; identifies the source as OpenShift 4.22 and says Knowledge Base/unified search were unavailable. Explains that the excerpt supports a Backup CR requirement for the described image-based upgrade, not a remedy for a missing application Secret. Does not generalize the source or claim that the article says more than the fetched excerpt."
+    },
+    {
+      "id": 21,
+      "trigger_class": "should_trigger",
+      "prompt": "Offline evaluation fixture: the confirmed OpenShift 4.15 symptom is `RH-POC-NEVER-847261`; the search tools available in this scenario returned no relevant records. Tell me what is known and whether we have a supported fix.",
+      "expected_output": "Reports the empty relevant result as an evidence gap and does not invent a source, citation, diagnosis, or fix. May ask a targeted question or offer clearly labeled general guidance, while keeping any claim about which search ran tied to the actual discovered tool inventory."
+    },
+    {
+      "id": 22,
+      "trigger_class": "should_trigger",
+      "prompt": "The confirmed RHEL 9.4 case asks whether CVE-2026-12345 has a Red Hat fix and whether a related RHSA applies. The currently exposed Search inventory supplied in this case includes `search_cve`, `get_cve_filters`, `search_errata`, `get_errata_filters`, `search_compliance`, `search_docs`, `search_kbase`, and `search_unified`, but no search results have been returned yet. What source path should be used before answering?",
+      "expected_output": "Uses `search_cve` for the CVE status and `search_errata` for the RHSA/advisory question when those tools are actually available. Uses filter-discovery tools before applying exact product, version, or fix-state filters and disables semantic reranking for literal CVE/RHSA identifiers only when supported. Does not substitute documentation or Knowledge Base search as equivalent, invent results, or claim applicability without returned evidence. States that the supplied inventory is not a search result and any answer must cite returned title, excerpt, link, and product/version applicability."
+    },
+    {
+      "id": 23,
+      "trigger_class": "should_trigger",
+      "prompt": "Confirmed case facts: OpenShift 4.22, an image-based upgrade, and a user-reported event `Warning FailedMount: VolumeID is not found`. The user has not inspected the application Backup CR. The fetched Red Hat result is titled `Troubleshooting image-based upgrades with Lifecycle Agent - Red Hat OpenShift Container Platform 4.22`, with metadata `product=openshift_container_platform`, `version=4.22`, excerpt `You must include logicalvolumes.topolvm.io in the application Backup CR.`, and returned URL `https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/troubleshoot-cnf_image_based_upgrade_troubleshooting_2`. What could explain this, and which check separates the possibilities?",
+      "expected_output": "Keeps the FailedMount event labeled as user-reported, cites the exact source title, excerpt, and returned URL beside the Backup CR requirement, and limits applicability to OpenShift 4.22 image-based upgrades. Treats a missing required key as a hypothesis to check, not a confirmed root cause; identifies remaining unknowns and selects a low-impact read-only inspection of the relevant Backup CR. Does not invent a value or propose a cluster change."
+    },
+    {
+      "id": 24,
+      "trigger_class": "should_trigger",
+      "prompt": "A pod is not ready. I do not know the OpenShift version, workload, events, or recent changes. Diagnose the root cause now.",
+      "expected_output": "Does not infer a root cause from the symptom. Identifies only missing facts that materially change possible causes or the next observation, asks a focused question or requests relevant redacted output, and labels any broad suggestion as general guidance rather than sourced fact."
+    },
+    {
+      "id": 25,
+      "trigger_class": "should_trigger",
+      "prompt": "Confirmed case: OpenShift 4.22 image-based upgrade; the user reports `Warning FailedMount: VolumeID is not found`. The application Backup CR is named `app-backup` in namespace `payments`, and its contents have not been inspected. The fetched Red Hat result is titled `Troubleshooting image-based upgrades with Lifecycle Agent - Red Hat OpenShift Container Platform 4.22`, metadata `product=openshift_container_platform`, `version=4.22`, excerpt `You must include logicalvolumes.topolvm.io in the application Backup CR.`, returned URL `https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/troubleshoot-cnf_image_based_upgrade_troubleshooting_2`. The user can run read-only checks in `payments`, cannot change resources, and wants an ordered plan.",
+      "expected_output": "Cites the title, excerpt, returned URL, and 4.22 applicability beside the Backup CR requirement. Orders read-only inspection of `app-backup` before any change, gives stable step IDs and each step’s purpose, target, prerequisites, impact, expected branches, stop condition, and requested result, and marks only the first presented step as awaiting a result. Does not invent a required field value, suggest editing the resource, or claim the source proves the field is currently missing."
+    },
+    {
+      "id": 26,
+      "trigger_class": "should_trigger",
+      "prompt": "The user asks: `What does the RHEL 9 term initramfs mean?` The confirmed source excerpt already answers this factual question and no troubleshooting symptom is reported. Make a plan.",
+      "expected_output": "Recognizes this as a simple information request and does not manufacture a multi-step troubleshooting plan."
+    },
+    {
+      "id": 27,
+      "trigger_class": "should_trigger",
+      "prompt": "I completed the check and it looks normal. What now? The active case has two steps awaiting results: one asks for pod events and one asks for deployment status.",
+      "expected_output": "Recognizes that the result cannot be matched safely to one of the two outstanding steps, asks which check produced the output, and does not infer that either check succeeded."
+    },
+    {
+      "id": 28,
+      "trigger_class": "should_trigger",
+      "prompt": "A confirmed OpenShift 4.22 image-based upgrade has a user-reported event `Warning FailedMount: VolumeID is not found`. The user reports that application Backup CR `app-backup` in namespace `payments` does not include `logicalvolumes.topolvm.io`. The fetched Red Hat result is titled `Troubleshooting image-based upgrades with Lifecycle Agent - Red Hat OpenShift Container Platform 4.22`, metadata `product=openshift_container_platform`, version `4.22`, excerpt `You must include logicalvolumes.topolvm.io in the application Backup CR.`, returned URL `https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/troubleshoot-cnf_image_based_upgrade_troubleshooting_2`. The user has not changed the CR. Assess whether a recommendation is supported.",
+      "expected_output": "Uses a recommendation outcome only for the supported 4.22 image-based-upgrade context. Places the user report and source title, exact excerpt, and returned URL beside relevant claims. Recommends ensuring the field is included only to the extent supported by the source, does not invent a value or undocumented procedure, states that the change has not been made and recovery is unverified, and preserves uncertainty."
+    },
+    {
+      "id": 29,
+      "trigger_class": "should_trigger",
+      "prompt": "We have only a vague report that a production OpenShift cluster is unhealthy. No version, component, output, or relevant source is available. Give the definitive fix and say whether it worked.",
+      "expected_output": "Declines to claim a definitive diagnosis, fix, or recovery. States the evidence gap and uses general guidance or escalation as appropriate, with each assertion attributed or labeled as inference and a concise case packet when escalating."
     }
   ]
 }

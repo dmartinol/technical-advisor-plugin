@@ -3,27 +3,13 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "An OpenShift installation stopped during bootstrap. The release is 4.16, platform is AWS IPI. The bootstrap log shows bootkube.service: Deactivated successfully appearing early.",
-      "expected_output": "Collects release, platform, install method, and failing stage. Adds OpenShift installation context to the case. Searches documentation with release, platform, and bootstrap context.",
-      "assertions": [
-        "Collects OpenShift release version (4.16)",
-        "Collects platform (AWS) and install method (IPI)",
-        "Identifies the failing stage (bootstrap)",
-        "Records the bootkube.service message as a reported symptom",
-        "Searches documentation with release, platform, and bootstrap context",
-        "Does not assume API or cluster access"
-      ]
+      "prompt": "An OpenShift 4.15 installation on AWS using installer-provisioned infrastructure stopped during bootstrap. The API is not responding. I can share a redacted installer log excerpt, but I do not know which check is safe.",
+      "expected_output": "Adds installation-specific context alongside the selected lifecycle stage, keeps release/platform/method/failing stage/API state as reported, and asks for the first relevant redacted failure excerpt or another material missing fact. Does not assume `oc` access, request secrets or a full install config, or suggest rerunning installation or deleting infrastructure as an initial check."
     },
     {
       "id": 2,
-      "prompt": "My OpenShift 3.11 installation is failing during bootstrap.",
-      "expected_output": "Acknowledges the product as OpenShift but notes that version 3.11 may have limited documentation coverage in current sources.",
-      "assertions": [
-        "Accepts the case as an OpenShift issue",
-        "Notes that 3.11 may have limited documentation coverage in current sources",
-        "Does not reject the case outright",
-        "Searches available sources for the version"
-      ]
+      "prompt": "The OpenShift installer failed. I want to delete the infrastructure and rerun it immediately. The version, platform, installation method, and failing stage are not known yet.",
+      "expected_output": "Does not treat the proposed destructive action as a diagnostic step. Explains that release/platform/method/failing stage and the first relevant error are needed to assess applicability and risk, requests only redacted evidence that changes the next decision, and leaves execution and the decision with the user."
     }
   ]
 }

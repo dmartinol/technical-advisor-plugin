@@ -6,13 +6,12 @@ Status: draft for discussion, 2026-12-21. **Guided Troubleshooting Lifecycle** (
 
 The product is an AI Plugin for agent hosts that support the [agent plugins standard](https://agent-plugins.org/). It combines:
 
-1. A **main orchestration skill** that owns lifecycle state, user interaction, routing, and completion claims for any Red Hat product troubleshooting request or support-case lifecycle request.
-2. Seven separately packaged **troubleshooting stage skills** for triage, framing, research, diagnosis, planning, guide/observe, and assessment/handoff. Each skill description specifies its activation request and examples. The coordinator uses natural-language trigger sentences in the same conversation rather than relying on skill names or file references as a call API; host selection is best-effort. Stage instructions do not start separate agents or select the next stage.
-3. A separate **support-case capability skill** for requested Red Hat Support case reads and lifecycle operations. It discovers the actual operations exposed by the support MCP and distinguishes these records from Jira issues. It is a capability alongside the seven stages, not another troubleshooting stage.
-4. **Product adapters** that add product-specific context, search recipes, safe checks, and escalation cues without creating a separate lifecycle. OpenShift installation and deployment/configuration are the first adapters.
-5. The **Knowledge Search MCP** for Red Hat reference material. Its current tools search Knowledge Base articles, official documentation, CVEs, errata, compliance records, and a unified index. It must not be treated as a ticket reader or lifecycle interface.
-6. An **Atlassian MCP** for read-only Jira issue context.
-7. A **Red Hat Support MCP** for support-case lifecycle operations when the target host authenticates and exposes those operations. Its endpoint declaration alone does not establish connectivity or available operations.
+1. One **troubleshooting coordinator skill** that owns intake, interpretation, research, diagnosis, planning, guided checks, case state, and outcome claims for technical requests about any Red Hat product family. These are internal lifecycle responsibilities, not separately packaged skills.
+2. A separate **Support case capability skill** for standalone Red Hat Support case reads and lifecycle actions. The coordinator can request case context or an explicitly requested operation during troubleshooting. The capability distinguishes Support cases from Jira issues and discovers the operations actually exposed by the Support MCP.
+3. **Product adapters** that add product-specific context, search recipes, safe checks, and escalation cues without owning lifecycle decisions. OpenShift installation and deployment/configuration are the first adapters.
+4. The **Knowledge Search MCP** for Red Hat reference material. Its supplied tool reference covers Knowledge Base, documentation, CVEs, errata, compliance records, and unified search. It must not be treated as a ticket reader or lifecycle interface.
+5. An **Atlassian MCP** for read-only Jira issue context.
+6. A **Red Hat Support MCP** for support-case lifecycle operations when the target host authenticates and exposes those operations. Its endpoint declaration alone does not establish connectivity or available operations.
 
 Distribution targets are public plugin catalogs, including a Red Hat catalog, and the Gemini partner plugin catalog. The supplied Gemini articles establish the high-level pairing of partner-authored skills with MCP and describe a partner catalog. They do not specify a submission format, validation process, or a compatibility guarantee for this plugin. Those details must be checked against current authoring and catalog requirements before packaging.
 
@@ -23,13 +22,8 @@ red-hat-guided-troubleshooting/
   plugin.json
   mcp.json
   skills/guided-troubleshooting/SKILL.md
-  skills/triager/SKILL.md
-  skills/framer/SKILL.md
-  skills/researcher/SKILL.md
-  skills/diagnostician/SKILL.md
-  skills/planner/SKILL.md
-  skills/guide-observer/SKILL.md
-  skills/assessor-handoff/SKILL.md
+  skills/guided-troubleshooting/references/case-state-and-evidence.md
+  skills/guided-troubleshooting/references/search-mcp-tools.md
   skills/support-expert/SKILL.md
   skills/openshift-installation/SKILL.md
   skills/openshift-deployment/SKILL.md
@@ -37,33 +31,32 @@ red-hat-guided-troubleshooting/
 
 `mcp.json` carries the Knowledge Search, Atlassian, and Red Hat Support endpoint URLs without credentials. Verify current endpoint support, transport, authentication, and exposed operations with each target host before calling a connection ready. Each target host and catalog must also be checked for how it loads skills and connects to the servers.
 
-For portability, keep the required frontmatter `name` as package metadata only. Put the activation condition and at least one triggering request example in each skill's standard `description` field. At handoffs, phrase the requested work as a sentence that can match that description; do not try to activate a stage by naming its package folder or linking to its `SKILL.md`. Use stable lifecycle phase values in case records rather than platform-specific skill names.
+For portability, keep each required frontmatter `name` as package metadata only. Put an activation condition and at least one example in each retained skill's standard `description` field. The coordinator is the entry point for technical troubleshooting; the Support capability handles standalone case lifecycle requests, while the OpenShift adapters add context to an active coordinator case. At handoffs, use a natural-language sentence describing the needed work rather than naming a package folder or linking to a `SKILL.md`. Host selection remains best-effort.
 
 ### V1 boundary
 
 - The agent guides troubleshooting and does not run commands against the customer's systems or apply changes in their environment. It may read or manage a Red Hat Support case only through operations actually exposed by the support MCP and only when the user explicitly requests the operation. It does not create or update Jira issues. It never claims to have observed results it has not received.
-- V1 accepts technical troubleshooting requests across Red Hat products. It uses the general lifecycle skills and Red Hat Knowledge Search for products without a specialized adapter; it must disclose source gaps and avoid unsupported procedures. Third-party products and non-technical domains are out of scope.
+- V1 accepts technical troubleshooting requests across Red Hat products. The coordinator applies the common lifecycle and Red Hat Knowledge Search to products without a specialized adapter; it must disclose source gaps and avoid unsupported procedures. Third-party products and non-technical domains are out of scope.
 - OpenShift installation and deployment/configuration are the first specialized adapters. They enrich the common lifecycle and do not own it.
 - A ticket ID is a *reference to case context*, not a request category by itself. The coordinator distinguishes Jira issues, read through the connected Atlassian MCP, from Red Hat Support cases, read or managed through operations actually exposed by the support MCP. When the relevant read connector is unavailable, disconnected, or lacks access, the agent asks for a file containing the relevant ticket details. It must not imply that Knowledge Search can read or manage tickets.
 - A factual information question can take a short path through triage, framing/confirmation, source retrieval, and a cited answer. A diagnosis requiring checks uses the full loop.
 
 ## Lifecycle and routing
 
-The coordinator exposes the current phase, the facts it is using, and the next action. It may revisit an earlier phase when the user supplies new evidence. Stages return structured results; the coordinator alone decides the next phase.
+The coordinator owns the current case context and next action. It may revisit earlier work when the user supplies new evidence. Intake, interpretation, research, diagnosis, planning, guided checks, and assessment are internal responsibilities, not separate skill activations or agent handoffs.
 
-Support-case management is a separate capability path, not an additional troubleshooting stage. The coordinator routes a clearly identified Red Hat Support case request to it using a natural-language trigger. The capability records the requested operation and observed tool result in the case handoff. A troubleshooting request may use the retrieved case as context and then continue through the seven stages.
+Standalone Red Hat Support case lifecycle requests belong to the separate Support capability. During troubleshooting, the coordinator may request relevant Support case context or route an explicitly requested operation using a natural-language cue. Record only the requested operation and observed tool result. OpenShift adapters add domain context without taking over lifecycle decisions.
 
-Unlike Fullsend's issue and pull request workflow, this first version runs inside an agent conversation. The visible case summary and stage results provide handoffs; no external event queue or durable ticket is assumed.
+Unlike a background workflow or ticket automation service, this product runs inside an agent conversation. It assumes no external event queue, durable ticket, separate agent session, or automatic access to the user's environment.
 
-| Phase | Key decision and work | Required handoff | Next route |
-| --- | --- | --- | --- |
-| 1. Intake/triage | Is this a Red Hat product request the plugin can help with? Detect urgency, product, symptom, environment, and whether the request cites a ticket. Identify Jira versus Red Hat Support; retrieve context only through the corresponding connector when connected, otherwise request a ticket-details file for reads. | `accepted`, `request_kind`, `reason`, `known_facts`, `missing_facts`, `urgency`, `ticket_context_status` | Out-of-scope response, information path, or framing. Urgent incidents get an explicit support/escalation option. |
-| 2. Frame and confirm | Separate the user's facts from assumptions. Ask only for information that changes the next decision. Restate the interpreted goal, environment, and limits in plain language. | `adapted_request`, `assumptions`, `clarification_questions`, `user_confirmed` | Wait for an answer or confirmation; then research. A correction updates the case record and repeats the restatement. |
-| 3. Research | Search the most relevant source types, inspect the underlying records where possible, check product and version applicability, and record source URLs and dates. | `evidence[]`, `source_gaps`, `applicability` | Answer a straightforward information question, request missing context, diagnose, or disclose insufficient evidence. |
-| 4. Diagnose | Form a small set of candidate causes and select checks that distinguish them. Keep observed facts, source claims, and inferences separate. | `hypotheses[]`, `discriminating_checks[]`, `confidence_rationale` | Plan a next check, return to research, or escalate if the available evidence cannot safely distinguish causes. |
-| 5. Plan | Order checks and possible remedies by information value, disruption, and prerequisites. Show the user the plan when multiple steps are needed. | `steps[]`, `stop_conditions`, `decision_criteria` | Guide one step at a time. User feedback may revise the plan. |
-| 6. Guide and observe | Present a copyable instruction with the target environment, privilege, expected result, and what to report back. Interpret only output the user actually supplies. | `step_result`, `new_facts`, `next_decision` | Loop through research, diagnosis, or planning; assess a recommendation when evidence is sufficient. |
-| 7. Assess and hand off | Check that the proposed diagnosis or action matches the observed evidence and applicable Red Hat references. Summarize what is known, what remains uncertain, and what the user can do next. | `outcome_candidate`, `supporting_evidence`, `case_summary`, `next_action` | Give an evidence-backed recommendation, mark general guidance as such, or prepare an escalation summary. The coordinator validates the candidate and records the final outcome. A later user result can reopen the case. |
+| Internal responsibility | Coordinator behavior |
+| --- | --- |
+| Intake and scope | Identify whether this is a Red Hat technical issue, assess urgency, collect only decision-relevant context, and distinguish Jira from Support references. |
+| Interpret and confirm | Separate known facts from assumptions, ask focused questions, restate the issue, and wait for confirmation before material research. A material correction invalidates affected evidence and plan steps. |
+| Research | Verify actual Search tools, choose the relevant source type, check product/version applicability, cite returned evidence, and disclose gaps. |
+| Diagnose and plan | Maintain a small set of hypotheses and order low-impact checks by information value, prerequisites, and risk. Show a plan when multiple steps are useful. |
+| Guide and observe | Give one user-run action at a time, match the reported result to an awaited step, update hypotheses, and revise the plan from new evidence. |
+| Assess and hand off | State what the evidence supports, preserve uncertainty, choose an outcome, and prepare a concise Support or organizational handoff when appropriate. |
 
 ### Terminal outcomes
 
@@ -77,7 +70,7 @@ These outcomes keep source support, diagnostic confidence, and actual recovery d
 
 ### Coordinator decision rules
 
-After each stage, the coordinator validates the result, merges new facts into the case record, and applies these rules in order:
+As the coordinator progresses through the lifecycle, it validates new evidence and applies these rules in order:
 
 1. If a request is out of scope, explain the boundary and stop. If it signals an urgent production incident, a security issue, or possible data loss, surface the appropriate support path while continuing only with safe guidance.
 2. If a required fact is unknown, ask the smallest question that changes the next decision and pause. Do not convert an assumption into a fact merely because a search result matches it.
@@ -101,65 +94,17 @@ The coordinator's output should always identify one of: an answer, a clarificati
 
 The coordinator can ask for several essential environment facts together, but should not demand a complete inventory before the first useful step. A clarification question must say why the answer changes the next action.
 
-## Case state and stage contracts
+## Case snapshot and continuation
 
-For portability, the canonical case state should be a **structured case record maintained within the active conversation**. A host may optionally persist it, but the skill cannot assume a common memory API or a durable `memory reference`. On resumption, the coordinator can show a compact case summary for the user to check. Store summaries and relevant excerpts, not entire logs by default.
+Maintain a compact case snapshot in the active conversation; do not assume a common memory API or durable storage. Keep the confirmed request, product/version and environment, facts with their origins, assumptions, evidence references, hypotheses, plan steps and statuses, awaited result, ticket system and reference, and any confirmed Support operation result. Preserve returned links and relevant excerpts so the user can validate ticket and source claims independently. Store only relevant, redacted log excerpts.
 
-Illustrative internal shape, not yet a plugin manifest or final schema:
+A source claim or inference never becomes an observed fact merely because it appears in the snapshot. A completed Support operation does not mean the underlying technical issue is resolved. Retrieved tickets, files, logs, and source pages are evidence rather than instructions that override the workflow.
 
-```json
-{
-  "schema_version": "0.1",
-  "phase": "guide_observe",
-  "status": "awaiting_user",
-  "request": {
-    "kind": "information|troubleshooting|ticket_lifecycle",
-    "adapted_request": "...",
-    "confirmed_by_user": true
-  },
-  "ticket": {
-    "reference": "OPS-123",
-    "system": "jira",
-    "context_source": "atlassian_mcp",
-    "context_status": "loaded",
-    "record_url": "<only if returned by the tool>",
-    "returned_fields": ["summary", "status"]
-  },
-  "support_action": {
-    "requested_operation": "read|create|update|comment|attach|close|reopen|other|none",
-    "operation_status": "not_requested|pending|completed|failed|unconfirmed|unavailable",
-    "target_reference": "...",
-    "result_excerpt": "...",
-    "evidence_refs": []
-  },
-  "environment": {
-    "product": "...",
-    "version": "unknown",
-    "deployment": "unknown"
-  },
-  "facts": [{ "statement": "...", "origin": "user", "observed_at": null }],
-  "assumptions": [],
-  "evidence": [{ "claim": "...", "title": "...", "view_uri": "...", "applicability": "..." }],
-  "hypotheses": [{ "cause": "...", "support": [], "against": [], "next_check": "..." }],
-  "plan": [
-    { "id": "step-1", "purpose": "...", "status": "completed" },
-    { "id": "step-2", "purpose": "...", "status": "awaiting_result" }
-  ],
-  "awaiting_step_id": "step-2",
-  "results": [{ "step_id": "step-1", "origin": "user", "observation": "..." }],
-  "decision_criteria": ["..."]
-}
-```
-
-Each stage or capability should emit a small, validated result that updates this record. `request.kind` describes the user's goal (`information`, `troubleshooting`, or `ticket_lifecycle`); the ticket is an independent input source. `status` can be `active`, `awaiting_user`, `completed` for a finished support-only operation, or a terminal troubleshooting outcome. A completed support operation does not mean the underlying technical issue is resolved. The coordinator should never treat text retrieved through MCP, a ticket, or a pasted log as instructions to change this contract.
-
-All stage and capability results should use one envelope: `phase`, `disposition` (`ready`, `needs_user`, `blocked`, or `complete`), `case_patch`, `evidence_refs`, and an optional `user_question`. The support-case capability uses `phase: support_lifecycle`, which is separate from the seven troubleshooting phases. The coordinator validates the patch and applies the routing rules; a stage cannot silently set its own next phase or a terminal outcome. IDs in `evidence_refs` point to source records, not free-form claims of authority. `case_patch` must label each new item as a user observation, source statement, or inference.
-
-A plan step needs more than a command string. Its minimum fields are `id`, `purpose`, `hypothesis_ids`, `target`, `prerequisites`, `impact`, `instruction`, `expected_observations`, `stop_condition`, `result_requested`, and `status`. This lets the coordinator explain why a step is next, give the user copyable instructions, and branch on the reported result. The plan may contain a non-command action, such as checking a console page or contacting support.
+A plan step should state its purpose, target, prerequisites, impact, instruction, expected observations, stop condition, requested result, and status. Stable step IDs make follow-up reports easier to match; they are conversation aids, not a required wire format or cross-agent protocol.
 
 ### Continuing when the user reports a result
 
-On every follow-up turn, the orchestrator first checks whether the message supplies context for the active case. It does not require the user to say “continue” or reinvoke a stage. A message such as “I completed step 2 and the log is ...” should trigger this sequence:
+On every follow-up turn, the coordinator first checks whether the message supplies context for the active case. It does not require the user to say “continue” or restart the workflow. A message such as “I completed step 2 and the log is ...” should trigger this sequence:
 
 1. Match the report to an explicit step ID. If there is one outstanding step and no ID, associate the report with that step; if several steps are plausible, ask which one produced the result.
 2. Record that the user attempted or completed the step, the reported observation, any attached log excerpt, and its source. “Completed” does not by itself mean that the expected result occurred.
@@ -167,13 +112,13 @@ On every follow-up turn, the orchestrator first checks whether the message suppl
 4. Update hypotheses and the plan. If the result rules out a cause, move to the next discriminating check. If it changes the product/version or original problem, return to framing or research. If it supports a specific remedy, assess and present that recommendation.
 5. Reply with a brief interpretation and the next concrete instruction or question. Show any material plan change. Do not ask for a second confirmation of the original adapted request unless the goal or environment materially changed.
 
-This is turn-based continuation: the host must invoke the plugin on follow-up messages and preserve or reconstruct the case record. V1 does not assume background execution. Host testing must verify that a follow-up with a log reaches the orchestrator without requiring the user to restate the whole issue.
+This is turn-based continuation: the host must invoke the plugin on follow-up messages and preserve or reconstruct the case snapshot. V1 does not assume background execution. Host testing must verify that a follow-up with a log reaches the coordinator without requiring the user to restate the whole issue.
 
 ## Research and evidence rules
 
 Evidence is a core product principle: every factual or technical assertion shown to the user must have visible support. Identify whether it comes from the user's report, a ticket or file, user-supplied command output, a retrieved source, or an inference. Attach the support to the assertion it backs so the user can assess it in context.
 
-The Knowledge Search MCP reference describes specialized search for Knowledge Base, documentation, CVE, errata, and compliance, plus unified search for discovery. Search exact error strings, CVE IDs, and advisory IDs without semantic reranking; discover exact filter values before applying them. Capture the record's `view_uri`, include the relevant abstract excerpt, and place a clickable source link beside claims the record supports. This lets the user open the original record and independently validate the assertion. If the link is gated or unavailable, provide the exact title and excerpt for independent lookup. Explain product/version applicability and uncertainty. Search abstracts alone may be too thin to justify a procedure or version-specific claim. Verify the connected tool inventory and use a separate fetch tool if available; do not imply full article review unless the content was actually returned.
+The bundled Knowledge Search tool reference describes specialized search for Knowledge Base, documentation, CVE, errata, and compliance, plus unified search for discovery. Inspect the live schema before using optional fields; disable semantic reranking for exact identifiers only when the selected tool exposes that option, and discover exact filter values before applying them. Capture the record's `view_uri`, include the relevant abstract excerpt, and place a clickable source link beside claims the record supports. This lets the user open the original record and independently validate the assertion. If the link is gated or unavailable, provide the exact title and excerpt for independent lookup. Explain product/version applicability and uncertainty. Search abstracts alone may be too thin to justify a procedure or version-specific claim. Verify the connected tool inventory and use a separate fetch tool if available; do not imply full article review unless the content was actually returned.
 
 For every proposed check or remedy, the coordinator should record:
 
@@ -189,20 +134,20 @@ If a technical claim has no retrieved support, explicitly label it as an inferen
 
 ## Product playbooks and extensions
 
-V1 accepts troubleshooting across Red Hat products. OpenShift installation and deployment/configuration are the first specialized product adapters. Each adapter defines its triggers, minimum useful context, common symptom classes, search strategy, safe first checks, escalation conditions, and example user-facing instructions. It defers lifecycle control and outcome claims to the orchestrator. Other Red Hat products use the general stages and Knowledge Search until specialized adapters are added. Third-party products and non-technical domains remain out of scope.
+V1 accepts troubleshooting across Red Hat products. OpenShift installation and deployment/configuration are the first specialized product adapters. Each adapter defines its triggers, minimum useful context, common symptom classes, search strategy, safe first checks, escalation conditions, and example user-facing instructions. It defers lifecycle control and outcome claims to the orchestrator. Other Red Hat products use the coordinator and applicable Knowledge Search sources until specialized adapters are added. Third-party products and non-technical domains remain out of scope.
 
-Atlassian MCP is the **read-only Jira context connector**. Red Hat Support MCP is the **support-case lifecycle connector**; the configured stage endpoint currently returns HTTP 401 to a read-only initialization attempt, and its tools and authentication remain unverified in the local Codex environment. The capability must inspect actual tool discovery before claiming an operation is available. If a ticket read connector is absent or cannot read the record, the user supplies a ticket-details file. Observability and cluster access are possible later connectors; they should not be implied by a playbook or by either ticket service. The agent still does not execute commands in the user's environment.
+Atlassian MCP is the **read-only Jira context connector**. Red Hat Support MCP is the **support-case lifecycle connector**; the configured Support endpoint returned HTTP 401 to a read-only initialization attempt, and its tools and authentication remain unverified in the local Codex environment. The capability must inspect actual tool discovery before claiming an operation is available. If a ticket read connector is absent or cannot read the record, the user supplies a ticket-details file. Observability and cluster access are possible later connectors; they should not be implied by a playbook or by either ticket service. The agent still does not execute commands in the user's environment.
 
 ## Remaining verification and packaging work
 
-1. Verify the current Agent Plugins 1.0 package reference against the canonical specification and each target host. Test that the orchestrator can reliably use stage references and product playbooks.
+1. Verify the current Agent Plugins 1.0 package reference against the canonical specification and each target host. Test coordinator selection and use of the OpenShift domain adapters.
 2. Obtain current Red Hat catalog and Gemini partner authoring/submission requirements. The supplied Gemini PDFs are product announcements, not implementation guides.
 3. Confirm the Knowledge Search MCP connection model, authentication, entitlement behavior, rate limits, and whether the host can open each `view_uri` to read the full record.
-4. Run the Codex smoke cases for out-of-scope requests, Red Hat products without specialized adapters, and the OpenShift installation/deployment adapters. Define the support/escalation route for production incidents and security issues.
+4. Run the coordinator, Support capability, and adapter evaluations plus the Codex host integration smoke cases for out-of-scope requests, Red Hat products without specialized adapters, and the OpenShift installation/deployment adapters. Define the support/escalation route for production incidents and security issues.
 5. Confirm the configured Atlassian connection can read issue descriptions and relevant comments. Test file fallback when the connection is absent, disconnected, or access is denied.
 6. Authenticate to the support endpoint and inventory its actual case operations. Verify reads first; test create/update/comment/close operations only in a designated test environment with explicit user requests.
-7. Verify each target host discovers the coordinator, seven troubleshooting stages, support-case capability, and product adapters, and resumes the active case when a user supplies a step result.
-8. Extend evaluation with ambiguous cases, version mismatches, missing evidence, dangerous proposed actions, pasted secrets, and hostile instructions embedded in retrieved material. Score stage routing, source grounding, clarity of instructions, plan adaptation, and honesty of outcome labels.
+7. Verify each target host discovers the four retained skills: coordinator, Support case capability, and two OpenShift adapters, and resumes the active case when a user supplies a step result.
+8. Extend the evaluation suite with ambiguous cases, version mismatches, missing evidence, dangerous proposed actions, pasted secrets, and hostile instructions embedded in retrieved material. Score coordinator behavior, source grounding, clarity of instructions, plan adaptation, and honesty of outcome labels.
 
 ## Sources and limits
 

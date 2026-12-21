@@ -8,6 +8,9 @@
   },
   "keywords": [
     "openshift",
+    "rhel",
+    "ansible",
+    "satellite",
     "troubleshooting",
     "red hat"
   ],
@@ -16,7 +19,7 @@
       "interface": {
         "displayName": "Red Hat Guided Troubleshooting",
         "shortDescription": "Troubleshoot Red Hat products",
-        "longDescription": "Coordinate distinct troubleshooting stages across Red Hat products, cite verifiable sources, and guide one user-run step at a time. Route requested Red Hat Support case lifecycle actions through the configured support service. OpenShift installation and deployment are the first specialized adapters.",
+        "longDescription": "Guide source-backed troubleshooting across Red Hat products with one conversational coordinator. Handle Red Hat Support case actions through a separate capability; use OpenShift installation and deployment adapters for domain context.",
         "developerName": "Guided Troubleshooting PoC contributors",
         "category": "Developer Tools",
         "capabilities": [
@@ -25,9 +28,9 @@
           "Write"
         ],
         "defaultPrompt": [
-          "Help me troubleshoot a Red Hat product issue.",
-          "Triage this Red Hat support case and identify what evidence is missing.",
-          "I completed the troubleshooting step. Interpret the result and update the plan."
+          "A RHEL 9 server will not boot after a kernel update. Help me troubleshoot it.",
+          "An Ansible Automation Platform job is failing after an upgrade. Help me troubleshoot it.",
+          "Show me the status of Red Hat Support case 0123456789."
         ]
       }
     }

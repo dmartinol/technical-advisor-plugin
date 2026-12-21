@@ -1,13 +1,13 @@
 ---
 name: openshift-deployment
-description: Use alongside troubleshooting for post-install OpenShift workload rollout or cluster configuration issues; examples “The Deployment has zero ready replicas” and “An OpenShift configuration change is not reconciling”.
+description: Use when the troubleshooting coordinator needs context for a post-install OpenShift workload or cluster configuration issue. Examples “The Deployment has zero ready replicas” and “An OpenShift configuration change is not reconciling”.
 ---
 
 # OpenShift deployment and configuration adapter
 
-Follow the shared evidence and scope rules: proceed only for Red Hat products, attach provenance to factual claims, cite source titles, excerpts, and exact returned links, and label unsupported checks as general guidance or inference.
+Add deployment-domain context to an active troubleshooting case owned by the coordinator. Follow its scope and evidence rules: attach provenance to factual claims, cite source titles, excerpts, and exact returned links, and label unsupported checks as general guidance or inference.
 
-Use for application rollout failures and cluster configuration issues after installation. If “deployment” means initial cluster provisioning, use this trigger sentence to add installation context: “Apply OpenShift installer and bootstrap context to this initial cluster provisioning issue.” Ask which meaning is intended when it changes the next check.
+Use when the coordinator identifies an application rollout failure or cluster configuration issue after installation. If “deployment” could mean initial cluster provisioning, use a natural-language cue to add installation context: “Apply OpenShift installer and bootstrap context to this initial cluster provisioning issue.” Ask which meaning is intended when it changes the next check.
 
 ## Context to collect
 
@@ -27,4 +27,4 @@ Do not default to rollout restarts, scaling, deleting pods, editing configuratio
 
 Offer Red Hat Support or the organization's incident path for widespread production failure, security implications, data-loss risk, or a next check requiring access the user lacks. Summarize release, namespace/component, observed events, recent changes, checks, and source links.
 
-This adapter supplies domain context and candidate checks only. It does not own lifecycle routing or outcome claims. Every technical assertion shown to the user follows the shared evidence rule.
+This adapter supplies domain context and candidate checks only. The coordinator owns intake, research, lifecycle routing, plan state, and outcome claims.
