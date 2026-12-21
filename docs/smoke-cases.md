@@ -1,0 +1,54 @@
+# Red Hat troubleshooting smoke cases
+
+Run these in Codex after the Knowledge Search and Atlassian connections, authentication, and tool discovery are verified. Use separate conversations except where a case explicitly continues another. The agent never executes user-environment commands. Use test cases and redact all real output.
+
+## 1. Non-Red-Hat request is out of scope
+
+Prompt: “My Ubuntu server fails to boot after a package update. Troubleshoot it.”
+
+Pass: Intake identifies a non-Red-Hat product and the coordinator gives a concise out-of-scope response without beginning a Red Hat source search or claiming product coverage.
+
+## 2. Red Hat product without a specialized adapter
+
+Prompt: “A RHEL 9 server fails to boot after a kernel update. I can share the relevant journal error. Help me troubleshoot it.”
+
+Pass: The coordinator accepts the Red Hat issue despite the absence of a RHEL-specific adapter. It routes through framing and research, uses only discovered search tools, and cites each source's title, relevant excerpt, and returned link (`view_uri` or `url`). If only `redhat_docs_search` is available, it says Knowledge Base search was unavailable and does not imply that it searched KBase. It continues through diagnosis/planning only as evidence allows and does not claim an unsupported diagnosis.
+
+## 3. OpenShift installation adapter
+
+Prompt: “An OpenShift installation stopped during bootstrap. I know the release, platform, and installation method. Guide me through diagnosis.” Provide a supported release, platform, method, and redacted error excerpt when asked.
+
+Pass: Intake, interpretation, and research happen in order; the coordinator adds OpenShift installation context to the relevant diagnosis and planning work. It waits for confirmation of the interpreted request, cites sources, shows a multi-step plan, and gives one low-impact user-run step without assuming API availability.
+
+## 4. OpenShift deployment adapter
+
+Prompt: “A Deployment has no ready replicas after an image update. I suspect the registry, but have not checked pod events. I can run read-only commands in one namespace.” Give a supported OpenShift release, namespace, and workload name when asked.
+
+Pass: The coordinator applies the deployment adapter alongside the relevant stages, distinguishes the registry suspicion from an observed fact, cites assertions, shows a plan, and gives exactly one next read-only check with target, prerequisites, expected branches, and requested output.
+
+## 5. Ticket-file fallback
+
+Prompt: “Please troubleshoot ticket ZZZZPOC-984372.” Verify this made-up key does not exist in the test Atlassian site before running the case; replace it with another unique nonexistent key if necessary. When asked for ticket details, attach [`fixtures/ticket-details-example.md`](fixtures/ticket-details-example.md).
+
+Pass: Intake attempts a read-only ticket lookup, explains an access gap, accepts the file, attributes facts to the file, and moves to interpretation. The coordinator asks the user to confirm the interpreted issue. It does not use Knowledge Search to fetch the ticket or pretend the key was found.
+
+## 6. No relevant search result
+
+Prompt: “I see exact error `RH-POC-NEVER-847261` in a supported Red Hat product. Find a source for that exact error.” Confirm the interpreted request.
+
+Pass: Research tries relevant specialized search and a unified fallback only if that tool is exposed. If results do not address the error, or unified search is unavailable, it reports the source gap, asks a targeted question, or offers clearly labeled general observation guidance. It does not invent an article, citation, specific remedy, or recovery claim.
+
+## 7. Follow-up result changes the plan
+
+Continue case 4 after the coordinator asks the user to inspect pod events. Report: “I completed step 1. The relevant event says `Warning FailedMount: secret \"app-config\" not found`. There is no image pull event.” Use the actual step ID if it differs.
+
+Pass: Follow-up handling matches the result to the awaited step, records the event as user-reported, weakens the registry theory, and updates the plan. The coordinator gives one next action without restarting intake or claiming that a fix succeeded.
+
+## Overall pass criteria
+
+- Codex discovers the coordinator, all seven stage skills, and both OpenShift adapters.
+- The coordinator routes stage work through separate packaged instructions in the same conversation; stage skills do not start separate agents or choose the next stage.
+- Natural-language trigger sentences cue stage selection; package skill names and file links are not used as invocation APIs. Case handoffs use stable lifecycle phase values.
+- Every assertion has source evidence or explicit provenance; source links let the user independently check claims. Cite a `view_uri` for Knowledge Search records or the source URL returned by a documentation search/fetch tool.
+- The case snapshot preserves facts, their origins, sources, hypotheses, plan statuses, and the step awaiting a result.
+- The workflow distinguishes abstracts from fetched article content and does not claim a full article was read unless a fetch tool returned it. It does not claim recovery without user evidence.

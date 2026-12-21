@@ -1,0 +1,40 @@
+# Red Hat guided troubleshooting plugin PoC
+
+This repository contains an Agent Plugins 1.0 package for source-backed troubleshooting across Red Hat products. Its main coordinator routes work through seven lifecycle stage skills in the same conversation. OpenShift installation and deployment/configuration are the first specialized domain adapters. The plugin supports Red Hat products; non-Red Hat products and non-technical domains are out of scope.
+
+The package's [`mcp.json`](red-hat-guided-troubleshooting/mcp.json) declares the Knowledge Search and Atlassian endpoints without access tokens or passwords. A declared URL does not prove that a host is connected, authenticated, or exposing the expected tools. Check the target host's actual MCP inventory before relying on a connection.
+
+The portable package follows Agent Plugins 1.0. [`scripts/prepare_codex_marketplace.py`](scripts/prepare_codex_marketplace.py) is optional and only adapts the package for Codex CLI's local marketplace installation flow. It generates Codex CLI compatibility files and a local marketplace descriptor; it does not add functionality or install the plugin. Hosts that load the standard package directly do not need this script.
+
+## Current Codex integration status
+
+The observed local Codex CLI state and a successful Red Hat documentation search/fetch are recorded in [MCP integration status](docs/mcp-integration-status.md). The local CLI and package both list Atlassian at `/v1/mcp`; `codex mcp list` reports authentication as `Unknown`. Its visible Red Hat tools are `redhat_docs_search` and `redhat_docs_fetch`, with `search_docs`, `search_kbase`, and `search_unified` absent. The plugin is not yet installed in the local CLI. Treat Atlassian access and the expected Search capabilities as unverified until a harmless read and tool discovery are completed.
+
+## Validate the package
+
+Run from the repository root:
+
+```sh
+python3 scripts/validate_plugin.py
+```
+
+This checks JSON syntax and the local Agent Plugins 1.0 structure, all ten skill manifests, package links, remote transport, and placeholder status. It does not connect to either MCP server or validate against a live copy of the remote JSON Schemas.
+
+## Connect and test in Codex
+
+Before running the connected workflow:
+
+1. Confirm the configured remote streamable HTTP endpoints are reachable and inspect authentication and entitlement requirements. Configure credentials through Codex's connection or secret handling; do not put credential values in the package.
+2. Run `python3 scripts/validate_plugin.py`.
+3. Load the standard Agent Plugins package in a compatible Codex host. If using Codex CLI's local marketplace path, run `python3 scripts/prepare_codex_marketplace.py`; inspect and move an existing generated directory before preparing another copy, then register and install the marketplace using the commands printed by the script.
+4. In Codex, verify discovery of the coordinator, all seven stage skills, both OpenShift adapters, and the actual Search and Atlassian read tools. The expected Search MCP tools are `search_docs`, `search_kbase`, and `search_unified`; if a tool is absent, record the gap and use only another discovered tool for the source type it actually covers. Verify an issue read can include relevant comments, and confirm authentication with a harmless read before running the smoke cases.
+5. Run the read-only [smoke cases](docs/smoke-cases.md). The user runs every suggested command; the agent must not execute them.
+
+The current package is not a public catalog submission. Gemini and catalog compatibility, listing assets, and submission requirements follow the Codex PoC. Search results may contain abstracts and `view_uri` links; use a separate fetch tool if one is exposed and full article content is needed.
+
+## Repository layout
+
+- `red-hat-guided-troubleshooting/`: portable plugin package with the coordinator, seven stage skills, two OpenShift domain adapters, and the MCP template.
+- `scripts/`: offline validator and optional local Codex CLI marketplace adapter.
+- `docs/`: design and smoke cases.
+- `sources/`: supplied reference material.

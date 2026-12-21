@@ -1,0 +1,67 @@
+# Repository Guidelines
+
+## Project Overview
+
+This repository contains research, a draft design, and an Agent Plugins 1.0 PoC for source-backed troubleshooting across Red Hat products. Its coordinator routes through seven stage skills; OpenShift installation and deployment/configuration are the first domain adapters. The PoC has no environment-executing code or build step. MCP endpoints are declared. The current local Codex connection and tool gaps, along with completed read-only documentation checks, are recorded in `docs/mcp-integration-status.md`; plugin import, authentication, expected Knowledge Search coverage, and workflow smoke cases remain pending.
+
+## Project Structure & Module Organization
+
+The current structure is:
+
+- `sources/`: background notes and supplied reference documents.
+- `docs/`: project proposals and design documents.
+- `red-hat-guided-troubleshooting/`: portable plugin manifest, MCP connection template, one lifecycle coordinator, seven stage skills, and two OpenShift domain adapters.
+- `scripts/`: offline package validation and an optional local Codex CLI marketplace adapter that generates compatibility files from the Agent Plugins package.
+
+The package declares MCP endpoint URLs, but an endpoint in `mcp.json` does not prove that a host is connected, authenticated, or exposing the expected tools. Verify the actual tool inventory in each target host. Use only tools that are present, and disclose missing source types rather than implying they were searched.
+
+## Portable skill activation
+
+Treat each skill's frontmatter `name` as a package identifier, not as a portable invocation API. Use the standard `description` field to say what request or case state should activate the skill and include at least one example request; do not invent platform-specific trigger keys. At stage handoffs, use a natural-language trigger sentence describing the work, such as “The Red Hat issue is confirmed; find applicable sources and cite the exact excerpts and links.” Do not rely on skill-name mentions or file links to trigger another skill. Host selection from descriptions and trigger sentences is best effort; do not claim a separate skill activated unless the host makes that clear.
+
+When adding implementation, keep the repository simple and predictable:
+
+- Place executable source code under `src/` or a language-specific equivalent, such as `cmd/` for Go.
+- Place tests beside the code they cover or under `tests/`.
+- Place documentation, diagrams, and other static assets under `docs/` and `assets/`.
+- Keep temporary files out of version control and add ignore rules for generated artifacts.
+
+## Evidence and independent validation
+
+Evidence is a core product principle. Every factual or technical assertion in a troubleshooting response must show what supports it. Identify whether it comes from the user's report, a ticket or attached file, command output supplied by the user, a retrieved source, or an inference. Put evidence next to the assertion it supports, not only in a detached bibliography.
+
+When using Knowledge Search MCP, cite the result title and `view_uri` beside the claims it supports, include the relevant abstract excerpt, and explain version or environment applicability and uncertainty. For other MCP sources, use the title and URL/reference returned by that tool and include the relevant excerpt. Make the link available so the user can open the original record and validate the claim independently. If access is gated or the link fails, say so and provide the exact title and excerpt for independent lookup. Search results and abstracts are not full articles; do not claim to have read or verified content that the tools did not expose. If a separate fetch tool is available, use it when full context is needed and cite the fetched page. If no source supports a technical assertion, label it clearly as an inference or general guidance, state the evidence gap, and avoid presenting it as an established fact or validated remedy.
+
+## Build, Test, and Development Commands
+
+Run offline validation from the repository root:
+
+```sh
+python3 scripts/validate_plugin.py
+```
+
+After host authentication and MCP tool discovery are verified, follow `docs/smoke-cases.md` for the read-only Codex workflow checks. There is no build or automated runtime test command yet.
+
+## Coding Style & Naming Conventions
+
+- Use the standard formatter and linter for the chosen language; do not introduce competing style rules without cause.
+- Use four-space indentation unless the language ecosystem convention requires otherwise.
+- Choose descriptive `snake_case` or language-idiomatic names; avoid abbreviations that are not widely understood.
+- Keep functions and modules focused, and prefer readable code over comments that restate implementation details.
+
+## Testing Guidelines
+
+- Name test files and test cases after the behavior they verify.
+- Cover both success paths and meaningful failure modes.
+- Run the full test suite before requesting review.
+- Add or update tests whenever behavior changes; do not knowingly submit a regression.
+
+## Commit & Pull Request Guidelines
+
+There is no commit history yet, so use concise, imperative commit subjects, such as `Add document parser`. Use a body for nontrivial changes.
+
+Pull requests should include a clear purpose, implementation summary, validation performed, and links to relevant issues. Add screenshots or rendered output for user-visible changes. Keep PRs focused and avoid unrelated refactoring.
+
+## Security & Configuration Tips
+
+Do not commit credentials, tokens, local environment files, or generated secrets. Document required configuration in a README and provide safe example files, such as `.env.example`.

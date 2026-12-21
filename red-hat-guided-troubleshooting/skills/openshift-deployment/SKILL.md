@@ -1,0 +1,30 @@
+---
+name: openshift-deployment
+description: Use alongside troubleshooting for post-install OpenShift workload rollout or cluster configuration issues; examples “The Deployment has zero ready replicas” and “An OpenShift configuration change is not reconciling”.
+---
+
+# OpenShift deployment and configuration adapter
+
+Follow the shared evidence and scope rules: proceed only for Red Hat products, attach provenance to factual claims, cite source titles, excerpts, and exact returned links, and label unsupported checks as general guidance or inference.
+
+Use for application rollout failures and cluster configuration issues after installation. If “deployment” means initial cluster provisioning, use this trigger sentence to add installation context: “Apply OpenShift installer and bootstrap context to this initial cluster provisioning issue.” Ask which meaning is intended when it changes the next check.
+
+## Context to collect
+
+- OpenShift version, namespace, workload/resource kind and name, and whether one workload or many are affected.
+- Symptom class: scheduling, image pull, startup, readiness, route/service reachability, permissions, operator state, or configuration reconciliation.
+- Last known good state, recent image/configuration change, relevant event/log excerpt, impact, user access, and change restrictions.
+
+Request only relevant redacted output; avoid whole logs or configuration containing credentials, internal URLs, or customer data.
+
+## Search and check candidates
+
+Search official docs and troubleshooting results for the OpenShift version, resource/feature, and exact event or error. Check applicability to release, workload type, and network/storage mode. Candidate read-only observations include workload status, affected pod events, and relevant startup/readiness logs. For example, a deployment status query can distinguish rollout state; pod events can separate scheduling, image, and mount symptoms. Cite or label general command syntax before presenting it.
+
+Do not default to rollout restarts, scaling, deleting pods, editing configuration, or changing security settings. Such actions require applicable evidence, a clear impact statement, and user choice. The user executes all commands.
+
+## Escalation context
+
+Offer Red Hat Support or the organization's incident path for widespread production failure, security implications, data-loss risk, or a next check requiring access the user lacks. Summarize release, namespace/component, observed events, recent changes, checks, and source links.
+
+This adapter supplies domain context and candidate checks only. It does not own lifecycle routing or outcome claims. Every technical assertion shown to the user follows the shared evidence rule.

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "red-hat-guided-troubleshooting",
+  "version": "0.1.0",
+  "description": "Guide users through source-backed troubleshooting across Red Hat products.",
+  "author": {
+    "name": "Guided Troubleshooting PoC contributors"
+  },
+  "keywords": [
+    "openshift",
+    "troubleshooting",
+    "red hat"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Red Hat Guided Troubleshooting",
+        "shortDescription": "Troubleshoot Red Hat products",
+        "longDescription": "Coordinate distinct troubleshooting stages across Red Hat products, cite verifiable sources, and guide one user-run step at a time. OpenShift installation and deployment are the first specialized adapters.",
+        "developerName": "Guided Troubleshooting PoC contributors",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Interactive",
+          "Read"
+        ],
+        "defaultPrompt": [
+          "Help me troubleshoot a Red Hat product issue.",
+          "Triage this Red Hat support case and identify what evidence is missing.",
+          "I completed the troubleshooting step. Interpret the result and update the plan."
+        ]
+      }
+    }
+  }
+}
