@@ -50,6 +50,8 @@ compatibility_manifest_dir.mkdir()
 (compatibility_manifest_dir / "plugin.json").write_text(
     json.dumps(compatibility_manifest, indent=2) + "\n", encoding="utf-8"
 )
+# Codex CLI's local marketplace format currently uses "http" for HTTP MCP
+# servers; revisit this mapping if it gains native "streamable-http" support.
 codex_mcp_servers = {
     name: {
         "type": "http",

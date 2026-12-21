@@ -1,6 +1,6 @@
 # Skill evaluation
 
-This document defines how to compare the troubleshooting coordinator, Support capability, and OpenShift adapters with a vanilla agent. Cases are stored beside each retained skill in `evals/evals.json`; lifecycle-stage cases are consolidated in the coordinator suite. The four retained `*-workspace` directories hold earlier evaluation artifacts; new runner output defaults to a temporary directory.
+This document defines how to compare the troubleshooting coordinator, Support capability, and OpenShift adapters with a vanilla agent. Cases are stored beside each retained skill in `evals/evals.json`; lifecycle-stage cases are consolidated in the coordinator suite. The four retained `*-workspace` directories under `evaluation-artifacts/` hold earlier evaluation outputs outside the portable package; new runner output defaults to a temporary directory.
 
 The case content follows the [Agent Skills guide to evaluating skills](https://agentskills.io/skill-creation/evaluating-skills): realistic prompts, expected behavior, and optional files. The score below turns each case's expected behavior into explicit criteria so the two runs can be compared.
 

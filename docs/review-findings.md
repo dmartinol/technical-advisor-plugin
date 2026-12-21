@@ -122,7 +122,7 @@ Overall: no critical or high-severity defects. The consolidation resolved the st
 - **Impact:** Package inflation and potential reviewer confusion. Not a functional defect.
 - **Fix:** Move workspaces out of the package directory (e.g., to a sibling `evaluation-artifacts/` at repo root), or add `*-workspace/` to a packaging exclusion list.
 - **Confidence:** High.
-- [ ] Pending.
+- [x] Applied — moved the four historical workspace directories to repository-root `evaluation-artifacts/` and added a validator check against workspaces reappearing in the package.
 
 #### Finding 5 — Coordinator description examples underrepresent product scope (low; activation gap)
 
@@ -131,7 +131,7 @@ Overall: no critical or high-severity defects. The consolidation resolved the st
 - **Impact:** A user asking about Ansible, Satellite, or middleware hits the right description text ("across product families") but does not match either example. Host matchers that weight examples over prose may underrank the coordinator for those requests.
 - **Fix:** Add a third example covering a non-OpenShift, non-RHEL product, e.g. `"An Ansible Automation Platform job fails after a migration"`.
 - **Confidence:** Medium. Host matching is best-effort; the coordinator body text says "any Red Hat product family," but examples are what matchers weight most.
-- [ ] Pending.
+- [x] Applied — added an Ansible Automation Platform example to the coordinator description.
 
 #### Finding 6 — `prepare_codex_marketplace.py` downgrades transport type silently (low; future risk)
 
@@ -140,7 +140,7 @@ Overall: no critical or high-severity defects. The consolidation resolved the st
 - **Impact:** Currently correct — Codex CLI's local marketplace uses `"http"`. If Codex CLI later adds native `streamable-http` support, the downgrade becomes a silent regression that a future maintainer would not know to revisit.
 - **Fix:** Add a comment at line 56 explaining why the transport type is mapped to `"http"` and when to revisit.
 - **Confidence:** High that the gap exists; impact is future-only.
-- [ ] Pending.
+- [x] Applied — documented the Codex CLI compatibility mapping and when to revisit it.
 
 #### Review limitations (Part 3)
 

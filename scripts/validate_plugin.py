@@ -128,6 +128,15 @@ if isinstance(servers, dict):
         if parsed and parsed.hostname and parsed.hostname.endswith(".example.invalid"):
             placeholder_servers.append(name)
 
+package_workspace_directories = sorted(
+    directory.name
+    for directory in SKILLS_DIR.iterdir()
+    if directory.is_dir() and directory.name.endswith("-workspace")
+) if SKILLS_DIR.is_dir() else []
+check(not package_workspace_directories,
+      "skills/: evaluation workspace directories must be stored outside the portable package: " +
+      ", ".join(package_workspace_directories))
+
 skill_directories = {
     directory.name
     for directory in SKILLS_DIR.iterdir()

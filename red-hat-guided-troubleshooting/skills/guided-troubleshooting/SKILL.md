@@ -1,6 +1,6 @@
 ---
 name: guided-troubleshooting
-description: 'Use as the entry point when a user asks for technical troubleshooting of Red Hat products across product families. Examples: “My RHEL 9 server will not boot” and “An OpenShift installation stopped during bootstrap”.'
+description: 'Use as the entry point when a user asks for technical troubleshooting of Red Hat products across product families. Examples: “My RHEL 9 server will not boot”, “An OpenShift installation stopped during bootstrap”, and “An Ansible Automation Platform job fails after a migration”.'
 ---
 
 # Red Hat troubleshooting coordinator
