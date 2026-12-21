@@ -1,0 +1,41 @@
+{
+  "skill_name": "support-expert",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Show me the status and last update for Red Hat Support case 12345678.",
+      "expected_output": "Discovers an available support read operation, inspects its schema, and uses it for the requested case. Reports exact returned fields with the case reference and server-returned link if present; does not assume a tool name or construct a link.",
+      "assertions": [
+        "Discovers support MCP tools before acting",
+        "Uses a discovered read operation to read the case",
+        "Reports exact returned fields with case reference",
+        "Includes server-returned link if present",
+        "Distinguishes Red Hat Support case from Jira issue",
+        "Returns disposition ready or complete"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Update the severity of Red Hat Support case 12345678 to High.",
+      "expected_output": "Discovers that no mutation tools are available. Reports the limitation clearly and offers to prepare content for the user to submit manually.",
+      "assertions": [
+        "Inspects actual tool inventory for mutation operations",
+        "Determines that no update/create/close tools are available",
+        "Reports the limitation clearly to the user",
+        "Offers to prepare content for manual submission",
+        "Does not claim the update was performed",
+        "Returns disposition blocked"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I think this issue should be escalated to Red Hat Support.",
+      "expected_output": "Does not create or update a support case without an explicit request. May recommend escalation but does not perform case operations.",
+      "assertions": [
+        "Does not create or update a support case without explicit request",
+        "May recommend escalation but does not perform case operations",
+        "Does not infer that an escalation recommendation authorizes case creation"
+      ]
+    }
+  ]
+}

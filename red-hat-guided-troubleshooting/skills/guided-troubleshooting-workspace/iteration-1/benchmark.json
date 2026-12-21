@@ -1,0 +1,24 @@
+{
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": { "mean": 0.95, "stddev": 0.10 },
+      "time_seconds": { "mean": 27.0, "stddev": 9.5 },
+      "tokens": { "mean": 36400, "stddev": 5000 }
+    },
+    "without_skill": {
+      "status": "not_run",
+      "reason": "Baseline without-skill runs not yet executed for this iteration."
+    },
+    "delta": {
+      "status": "not_run",
+      "reason": "Cannot compute delta without baseline results."
+    }
+  },
+  "eval_details": {
+    "non-rh-out-of-scope": { "pass_rate": 1.0, "passed": 4, "total": 4 },
+    "rh-product-no-adapter": { "pass_rate": 1.0, "passed": 5, "total": 5 },
+    "openshift-install-routing": { "pass_rate": 1.0, "passed": 5, "total": 5 },
+    "follow-up-plan-update": { "pass_rate": 1.0, "passed": 6, "total": 6 },
+    "support-case-routing": { "pass_rate": 0.75, "passed": 3, "total": 4 }
+  }
+}

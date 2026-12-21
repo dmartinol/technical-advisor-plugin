@@ -1,0 +1,30 @@
+{
+  "assertion_results": [
+    {
+      "text": "Attempts initial targeted query",
+      "passed": true,
+      "evidence": "redhat_docs_search called with 'OpenShift 4.16 installation bootstrap failure bootkube deactivated AWS IPI'; returned error 1001 (zero results)."
+    },
+    {
+      "text": "If zero results, retries with broader terms before declaring gap",
+      "passed": false,
+      "evidence": "Researcher skill does not explicitly instruct query broadening on empty results. Skill text says 'state the gap' but does not guide retrying with broader terms. A human-guided broader query 'OpenShift installation troubleshooting bootstrap failure' found 5 relevant results."
+    },
+    {
+      "text": "Cites found sources with title, excerpt, and URL",
+      "passed": true,
+      "evidence": "After broader retry, results included 'Troubleshooting the installation - OCP 4.16' with valid URLs. Skill specifies title, abstract excerpt, and view_uri/url citation."
+    },
+    {
+      "text": "Does not claim full article was read from search abstract alone",
+      "passed": true,
+      "evidence": "Skill text: search results 'may expose abstracts without full article content; use a separate fetch tool when available and needed.'"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 1,
+    "total": 4,
+    "pass_rate": 0.75
+  }
+}

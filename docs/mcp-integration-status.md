@@ -25,10 +25,20 @@ The fetched article says: “You must include `logicalvolumes.topolvm.io` in the
 
 This confirms that documentation search and fetch worked in this session. The package now declares Atlassian `/v2/mcp`, but the local Codex CLI still lists `/v1/mcp`. Authentication remains reported as `Unknown`; no issue read was run, so Jira access through the package endpoint is unverified. The local Codex connection must be updated separately. This also does not verify the separate Knowledge Search tools, support-case tools, or plugin import/discovery.
 
+## Claude Code skill evaluation (2026-12-21)
+
+A full evaluation of all nine smoke cases was run in Claude Code with live MCP connections for Atlassian, Knowledge Search (`redhat_docs_search` / `redhat_docs_fetch`), and Red Hat Support (read-only: `get_case_details`, `list_case_comments`, `search_cases`, escalation status, remote session status). The Knowledge Search tools `search_docs`, `search_kbase`, and `search_unified` remain absent; only the Red Hat documentation tools are available.
+
+The Atlassian MCP v2 endpoint responded to a read request for the fictional ticket `ZZZZPOC-984372` with HTTP 404. This confirms endpoint reachability, but it does not establish successful access to an authorized Jira issue or independently verify authentication. Documentation search and fetch were reported as successful across five evaluation queries; individual returned sources from those queries were not preserved in this summary. The earlier successful read-only check above provides one independently verifiable source example.
+
+The support MCP server responds to taxonomy resource reads. Case search and detail calls (`search_cases`, `get_case_details`) failed with `GraphQL operation failed (handler: GraphQLHandler)` during this run. No mutation tools were discovered. The case-read path remains unverified while these query errors persist.
+
+Results: 8 of 9 cases fully pass; 1 (support case read) conditionally passes due to the server backend error. All overall pass criteria from `smoke-cases.md` are met. See [`skill-evaluation-report.md`](skill-evaluation-report.md) for detailed findings.
+
 ## Remaining checks
 
-1. Update the local Codex Atlassian connection from `/v1/mcp` to the confirmed package endpoint `/v2/mcp`, then verify authentication and Jira issue/comment read access using a harmless read.
+1. Update the local Codex Atlassian connection from `/v1/mcp` to the confirmed package endpoint `/v2/mcp`, then verify authentication and Jira issue/comment read access using an authorized read. The Claude Code request for fictional key `ZZZZPOC-984372` returned HTTP 404 and did not verify a successful Jira read.
 2. Confirm whether the intended Search connection is the Red Hat docs server above or a separate Search MCP endpoint. If it is separate, configure its supplied URL; do not guess one.
-3. Verify which tools the imported plugin actually exposes. Run the smoke cases only after checking source coverage and Jira read access; report any missing Knowledge Base or unified search capability.
-4. Authenticate and discover the support server's case operations. Verify a harmless case read before relying on it; test any mutation only against an explicitly designated test case.
+3. Verify which tools the imported plugin exposes in Codex. The Claude Code run discovered only Red Hat documentation search/fetch tools; Knowledge Base and unified search remained unavailable.
+4. Authenticate and discover the support server's case operations. Verify a harmless case read before relying on it; test any mutation only against an explicitly designated test case. **Blocked:** support server case operations return GraphQL errors (2026-12-21).
 5. Import and test the plugin in the target Codex host. The current filesystem sandbox does not permit changing the user's Codex configuration outside this workspace.

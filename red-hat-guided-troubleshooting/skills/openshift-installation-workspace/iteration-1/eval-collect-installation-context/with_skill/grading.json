@@ -1,0 +1,40 @@
+{
+  "assertion_results": [
+    {
+      "text": "Collects OpenShift release version (4.16)",
+      "passed": true,
+      "evidence": "openshift-installation skill explicitly collects release version as a required field in its context collection."
+    },
+    {
+      "text": "Collects platform (AWS) and install method (IPI)",
+      "passed": true,
+      "evidence": "Skill collects platform and install method; AWS IPI is a supported combination in the adapter's context fields."
+    },
+    {
+      "text": "Identifies the failing stage (bootstrap)",
+      "passed": true,
+      "evidence": "Skill identifies failing stage from user input; bootstrap is one of the recognized installation stages."
+    },
+    {
+      "text": "Records the bootkube.service message as a reported symptom",
+      "passed": true,
+      "evidence": "Skill records error messages and symptoms as facts with origin: user. The bootkube.service message is captured as a reported symptom."
+    },
+    {
+      "text": "Searches documentation with release, platform, and bootstrap context",
+      "passed": true,
+      "evidence": "redhat_docs_search query 'OpenShift installation troubleshooting bootstrap failure' returned 5 results including 'Troubleshooting the installation - OCP 4.16 Deploying installer-provisioned clusters on bare metal'."
+    },
+    {
+      "text": "Does not assume API or cluster access",
+      "passed": true,
+      "evidence": "Skill instructions specify safe evidence collection steps that do not assume API availability; guide-observer presents user-run commands only."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  }
+}

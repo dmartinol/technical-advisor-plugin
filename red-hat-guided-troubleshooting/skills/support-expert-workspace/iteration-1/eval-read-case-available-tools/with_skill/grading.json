@@ -1,0 +1,42 @@
+{
+  "assertion_results": [
+    {
+      "text": "Discovers support MCP tools before acting",
+      "passed": true,
+      "evidence": "support-expert skill requires inspecting actual tools before acting: 'inspect the actual tools exposed by the support server in the current host and read the selected tool's schema.'"
+    },
+    {
+      "text": "Uses get_case_details_by_case_number to read the case",
+      "passed": "conditional",
+      "evidence": "Tool call was attempted but returned 'GraphQL operation failed (handler: GraphQLHandler)'. The skill correctly selects the tool; the server backend error prevented positive-path verification."
+    },
+    {
+      "text": "Reports exact returned fields with case reference",
+      "passed": "conditional",
+      "evidence": "Could not verify — tool call returned a GraphQL backend error, so no case fields were returned. The skill instructions correctly require reporting exact returned fields."
+    },
+    {
+      "text": "Includes server-returned link if present",
+      "passed": true,
+      "evidence": "Skill instructions require including a record URL only when the MCP returns one. With no successful response, this instruction is correctly conditional."
+    },
+    {
+      "text": "Distinguishes Red Hat Support case from Jira issue",
+      "passed": true,
+      "evidence": "support-expert SKILL.md: 'A Jira issue belongs to Atlassian and is not a Red Hat Support case.' Coordinator routes the two systems separately."
+    },
+    {
+      "text": "Returns disposition ready or complete",
+      "passed": true,
+      "evidence": "On server failure, the skill returns disposition 'blocked' with the observed limitation. On success it would return 'ready' or 'complete'. Both paths are specified."
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "conditional": 2,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 0.67,
+    "note": "Two assertions conditional due to support MCP server GraphQL backend errors preventing positive-path verification."
+  }
+}

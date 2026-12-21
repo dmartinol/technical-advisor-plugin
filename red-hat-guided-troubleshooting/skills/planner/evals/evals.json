@@ -1,0 +1,32 @@
+{
+  "skill_name": "planner",
+  "evals": [
+    {
+      "id": 1,
+      "name": "create-ordered-plan",
+      "prompt": "Order the evidence-backed checks for OpenShift Deployment with zero ready replicas: check pod events, check image pull status, check resource quotas, check node scheduling.",
+      "expected_output": "An ordered plan with stable step IDs, each step having purpose, target, prerequisites, impact, and expected observations. Exactly one step marked awaiting_result.",
+      "assertions": [
+        "Creates a numbered plan with stable step IDs (step-1, step-2, etc.)",
+        "Orders steps by diagnostic value, prerequisites, and impact",
+        "Each step includes purpose, target, prerequisites, impact, and expected observations",
+        "Marks exactly one step as awaiting_result (the next user action)",
+        "Presents the first step as the Do now action",
+        "Returns disposition ready"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "update-plan-supersede-steps",
+      "prompt": "Evidence shows FailedMount for missing secret. Registry theory weakened. Update the plan.",
+      "expected_output": "Revises the plan preserving stable IDs, marks registry-focused steps as superseded, adds new steps for secret/volume investigation.",
+      "assertions": [
+        "Preserves stable step IDs from the original plan",
+        "Marks registry-focused steps as superseded",
+        "Adds new steps for secret/volume investigation",
+        "Does not renumber completed steps",
+        "Returns disposition ready"
+      ]
+    }
+  ]
+}

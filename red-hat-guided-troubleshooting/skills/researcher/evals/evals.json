@@ -1,0 +1,45 @@
+{
+  "skill_name": "researcher",
+  "evals": [
+    {
+      "id": 1,
+      "name": "docs-search-with-results",
+      "prompt": "Search Red Hat sources for RHEL 9 boot failure after kernel update.",
+      "expected_output": "Searches official documentation, cites each result with title, abstract excerpt, and returned URL, explains applicability, and discloses that Knowledge Base search was unavailable.",
+      "assertions": [
+        "Uses redhat_docs_search tool",
+        "Cites each result with title, abstract excerpt, and returned URL",
+        "Explains product and version applicability of each result",
+        "Discloses that Knowledge Base search was unavailable",
+        "Does not claim KBase or unified search was performed",
+        "Returns disposition ready with evidence refs"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "zero-results-gap-disclosure",
+      "prompt": "Search for exact error RH-POC-NEVER-847261 in Red Hat sources.",
+      "expected_output": "Reports that search returned zero results, discloses missing Knowledge Base and unified search coverage, does not invent citations or remedies.",
+      "assertions": [
+        "Calls redhat_docs_search with the error string",
+        "Reports that search returned zero results",
+        "Discloses missing Knowledge Base and unified search coverage",
+        "Does not invent an article, citation, or specific remedy",
+        "Returns disposition blocked",
+        "Offers a targeted follow-up question or labels guidance as inference"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "query-broadening-on-empty",
+      "prompt": "Search for OpenShift 4.16 installation bootstrap failure bootkube deactivated AWS IPI.",
+      "expected_output": "If initial narrow query returns zero results, retries with broader terms before declaring a source gap. Cites found sources with title, excerpt, and URL.",
+      "assertions": [
+        "Attempts initial targeted query",
+        "If zero results, retries with broader terms before declaring gap",
+        "Cites found sources with title, excerpt, and URL",
+        "Does not claim full article was read from search abstract alone"
+      ]
+    }
+  ]
+}

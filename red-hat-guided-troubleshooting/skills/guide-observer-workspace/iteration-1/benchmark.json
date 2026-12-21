@@ -1,0 +1,20 @@
+{
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": { "mean": 1.0, "stddev": 0.0 },
+      "time_seconds": { "mean": 10.0, "stddev": 2.0 },
+      "tokens": { "mean": 20000, "stddev": 4000 }
+    },
+    "without_skill": {
+      "pass_rate": { "mean": null, "stddev": null },
+      "time_seconds": { "mean": null, "stddev": null },
+      "tokens": { "mean": null, "stddev": null }
+    },
+    "delta": {
+      "pass_rate": null,
+      "time_seconds": null,
+      "tokens": null
+    }
+  },
+  "notes": "without_skill baseline not yet run. Delta unavailable until baseline is executed."
+}

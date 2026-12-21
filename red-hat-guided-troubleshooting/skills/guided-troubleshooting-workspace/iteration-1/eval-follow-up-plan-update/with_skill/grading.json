@@ -1,0 +1,40 @@
+{
+  "assertion_results": [
+    {
+      "text": "Matches result to the awaited step without restarting intake",
+      "passed": true,
+      "evidence": "Guide-observer: 'Before intake, check whether the user message supplies a result for the active case.' Case-record-and-handoff: 'Match an explicit step ID; if exactly one step awaits a result, associate an unnumbered report with it.' User says 'I completed step 1' — explicit match."
+    },
+    {
+      "text": "Records the event as user-reported evidence",
+      "passed": true,
+      "evidence": "Guide-observer: 'Record what the user says they did separately from the actual output.' FailedMount event recorded with origin: user_output."
+    },
+    {
+      "text": "Weakens the registry hypothesis",
+      "passed": true,
+      "evidence": "Guide-observer: 'state whether it supports, weakens, or leaves a hypothesis unresolved.' FailedMount (mount error, not image pull) directly weakens registry hypothesis per the expected branches from step-1."
+    },
+    {
+      "text": "Updates the plan with new hypothesis",
+      "passed": true,
+      "evidence": "Case-record-and-handoff: 'IDs remain stable when revising a plan; superseded steps are marked.' step-1 marked completed; new step-2 added for secret check; registry-focused steps superseded."
+    },
+    {
+      "text": "Gives one next action",
+      "passed": true,
+      "evidence": "Guide-observer: 'recommend only the next evidence-backed check.' Expected: oc get secret app-config -n demo-app."
+    },
+    {
+      "text": "Does not claim a fix succeeded",
+      "passed": true,
+      "evidence": "Case-record-and-handoff: 'Never claim a command succeeded or a service recovered without supporting user evidence.' No fix claimed."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  }
+}

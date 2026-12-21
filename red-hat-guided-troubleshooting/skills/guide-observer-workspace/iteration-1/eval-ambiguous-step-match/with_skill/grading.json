@@ -1,0 +1,25 @@
+{
+  "assertion_results": [
+    {
+      "text": "Associates the unnumbered result with the single awaiting step",
+      "passed": true,
+      "evidence": "Case-record-and-handoff line 58: 'if exactly one step awaits a result, associate an unnumbered report with it.'"
+    },
+    {
+      "text": "Does not ask which step produced the result when only one is awaiting",
+      "passed": true,
+      "evidence": "The contract only requires asking when 'more than one step is plausible.' With one awaiting step, automatic association is correct."
+    },
+    {
+      "text": "Processes the result normally",
+      "passed": true,
+      "evidence": "After association, the guide-observer interprets the result, updates hypotheses, and recommends a next check as it would for an explicitly matched step."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

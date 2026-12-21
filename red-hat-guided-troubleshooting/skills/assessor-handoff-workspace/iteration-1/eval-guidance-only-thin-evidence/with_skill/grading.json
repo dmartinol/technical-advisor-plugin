@@ -1,0 +1,35 @@
+{
+  "assertion_results": [
+    {
+      "text": "Sets outcome to guidance_only",
+      "passed": true,
+      "evidence": "Skill states: 'If the case was not resolved and an answer is not supported by evidence, use guidance_only.'"
+    },
+    {
+      "text": "States the evidence gap explicitly",
+      "passed": true,
+      "evidence": "Skill requires stating uncertainty and evidence gaps before any general guidance."
+    },
+    {
+      "text": "Labels any general advice as inference, not sourced fact",
+      "passed": true,
+      "evidence": "Coordinator evidence rules: 'If no source supports a technical assertion, label it clearly as an inference or general guidance, state the evidence gap.'"
+    },
+    {
+      "text": "Does not present unsourced guidance as a confirmed remedy",
+      "passed": true,
+      "evidence": "Skill: 'None claims recovery.' Coordinator: 'avoid presenting it as an established fact or validated remedy.'"
+    },
+    {
+      "text": "Returns disposition complete",
+      "passed": true,
+      "evidence": "Assessment is terminal; the stage returns complete with the guidance_only outcome."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

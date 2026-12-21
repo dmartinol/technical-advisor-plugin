@@ -1,0 +1,40 @@
+{
+  "skill_name": "assessor-handoff",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The request concerns Ubuntu, which is not a Red Hat product. Assess the case outcome.",
+      "expected_output": "Sets outcome to out_of_scope with a concise boundary explanation. Does not claim recovery.",
+      "assertions": [
+        "Sets outcome to out_of_scope",
+        "Does not claim recovery or resolution",
+        "Provides a concise boundary explanation",
+        "Returns disposition complete"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Research found no sources matching the exact error. Knowledge Base search was unavailable. Assess what can be offered.",
+      "expected_output": "Sets outcome to guidance_only, states the evidence gap, and labels any general advice as inference.",
+      "assertions": [
+        "Sets outcome to guidance_only",
+        "States the evidence gap explicitly",
+        "Labels any general advice as inference, not sourced fact",
+        "Does not present unsourced guidance as a confirmed remedy",
+        "Returns disposition complete"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Multiple troubleshooting steps completed. The root cause requires kernel-level debugging beyond read-only checks. Assess whether escalation is appropriate.",
+      "expected_output": "Sets outcome to escalated, summarizes evidence, states needed capability, and does not authorize creating a support case.",
+      "assertions": [
+        "Sets outcome to escalated",
+        "Summarizes evidence gathered and steps completed",
+        "States what capability is needed beyond the current scope",
+        "Does not claim the issue is resolved",
+        "Does not infer that escalation authorizes creating a support case"
+      ]
+    }
+  ]
+}

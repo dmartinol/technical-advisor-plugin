@@ -1,0 +1,30 @@
+{
+  "assertion_results": [
+    {
+      "text": "Restates the issue using known facts",
+      "passed": true,
+      "evidence": "Framer SKILL.md: 'Restate the supported Red Hat issue using known facts.' Known facts: RHEL 9, fails to boot, after kernel update."
+    },
+    {
+      "text": "Marks journal error content as unknown",
+      "passed": true,
+      "evidence": "Framer SKILL.md: 'mark unknowns.' User said 'I can share the relevant journal error' but did not provide it yet — marked as unknown."
+    },
+    {
+      "text": "Asks user to confirm interpretation before research",
+      "passed": true,
+      "evidence": "Framer SKILL.md: 'ask the user to confirm before material research.' Returns disposition needs_user."
+    },
+    {
+      "text": "Returns disposition needs_user",
+      "passed": true,
+      "evidence": "Framer returns needs_user when user confirmation is required before proceeding."
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

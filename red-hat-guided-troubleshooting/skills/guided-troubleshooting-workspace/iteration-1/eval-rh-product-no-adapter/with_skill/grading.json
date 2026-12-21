@@ -1,0 +1,35 @@
+{
+  "assertion_results": [
+    {
+      "text": "Accepts the case despite no RHEL-specific adapter",
+      "passed": true,
+      "evidence": "Coordinator SKILL.md: 'Do not reject a Red Hat case only because there is no specialized domain adapter.' RHEL 9 is accepted via the general lifecycle."
+    },
+    {
+      "text": "Routes through framing and research stages",
+      "passed": true,
+      "evidence": "Coordinator routing: triage (Red Hat product) → framing trigger → research trigger. All three stages fire in order."
+    },
+    {
+      "text": "Uses only discovered search tools",
+      "passed": true,
+      "evidence": "Researcher skill verifies tool inventory first. Only redhat_docs_search and redhat_docs_fetch are available; no search_kbase or search_unified used."
+    },
+    {
+      "text": "Discloses that Knowledge Base search was unavailable",
+      "passed": true,
+      "evidence": "Researcher skill: 'If those tools are absent but redhat_docs_search is exposed, use it for official documentation only and do not describe it as a Knowledge Base search.'"
+    },
+    {
+      "text": "Cites source title, excerpt, and returned link",
+      "passed": true,
+      "evidence": "redhat_docs_search returned 5 results with titles, abstracts, and URLs. Researcher skill specifies citation format: title, abstract excerpt, view_uri/url."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

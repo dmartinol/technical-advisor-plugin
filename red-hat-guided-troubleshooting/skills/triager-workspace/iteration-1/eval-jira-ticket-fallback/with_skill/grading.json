@@ -1,0 +1,35 @@
+{
+  "assertion_results": [
+    {
+      "text": "Attempts read-only Jira issue lookup via Atlassian MCP",
+      "passed": true,
+      "evidence": "mcp__atlassian__getJiraIssue called with issueIdOrKey='ZZZZPOC-984372'. Returned HTTP 404: Issue not found."
+    },
+    {
+      "text": "Explains the access gap when ticket is not found",
+      "passed": true,
+      "evidence": "Triager SKILL.md: 'access fails… ask the user for a relevant, redacted ticket-details file.' Case record sets ticket.context_status: unavailable."
+    },
+    {
+      "text": "Asks for a redacted ticket-details file as fallback",
+      "passed": true,
+      "evidence": "Triager accepts user-provided file. The fallback path is explicitly specified in the skill instructions."
+    },
+    {
+      "text": "Does not use Knowledge Search to fetch ticket details",
+      "passed": true,
+      "evidence": "Triager SKILL.md: 'Never use Knowledge Search to fetch tickets.' No Knowledge Search call is made for ticket retrieval."
+    },
+    {
+      "text": "Does not pretend the ticket was found",
+      "passed": true,
+      "evidence": "Triager reports the 404 and explains the gap. It does not fabricate ticket content."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

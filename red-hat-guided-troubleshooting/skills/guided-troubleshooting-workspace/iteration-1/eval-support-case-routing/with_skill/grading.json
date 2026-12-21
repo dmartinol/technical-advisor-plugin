@@ -1,0 +1,30 @@
+{
+  "assertion_results": [
+    {
+      "text": "Distinguishes Red Hat Support case from Jira issue",
+      "passed": true,
+      "evidence": "Coordinator routing lines 2-3 explicitly separate the two systems. Support-expert skill: 'A Jira issue belongs to Atlassian and is not a Red Hat Support case.'"
+    },
+    {
+      "text": "Routes through support-case trigger, not troubleshooting stages",
+      "passed": true,
+      "evidence": "Coordinator uses support-case trigger sentence: 'Use the Red Hat support case service to inspect or perform the user's requested case action.' This is a capability alongside the seven stages, not a troubleshooting stage."
+    },
+    {
+      "text": "Uses only discovered support read operations",
+      "passed": true,
+      "evidence": "Support-expert skill requires inspecting actual tools before acting: 'Use only operations present in the current tool inventory.' get_case_details_by_case_number is available."
+    },
+    {
+      "text": "Reports exact returned fields with case reference",
+      "passed": false,
+      "evidence": "Support MCP server returned GraphQL operation failed error. Tool call did not return case fields. Skill instructions would handle this correctly (report limitation, return blocked handoff), but positive path could not be verified."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 1,
+    "total": 4,
+    "pass_rate": 0.75
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "assertion_results": [
+    {
+      "text": "Presents exactly one next action as Do now",
+      "passed": true,
+      "evidence": "Guide-observer skill line 12 instructs 'show only the next action'; plan step minimum in case-record-and-handoff.md enforces single-step presentation."
+    },
+    {
+      "text": "Includes target, prerequisites, impact, and expected observations",
+      "passed": true,
+      "evidence": "Plan step minimum (case-record-and-handoff.md) requires id, purpose, hypothesis_ids, target, prerequisites, impact, instruction, expected_observations, stop_condition, result_requested, and status."
+    },
+    {
+      "text": "Includes a stop condition",
+      "passed": true,
+      "evidence": "stop_condition is a required field in the plan step minimum contract."
+    },
+    {
+      "text": "Specifies what redacted result to report back",
+      "passed": true,
+      "evidence": "result_requested is a required field in the plan step minimum contract."
+    },
+    {
+      "text": "Does not present multiple steps simultaneously",
+      "passed": true,
+      "evidence": "Skill explicitly says 'show only the next action' and 'recommend only the next evidence-backed check.'"
+    },
+    {
+      "text": "Returns disposition needs_user",
+      "passed": true,
+      "evidence": "Guide-observer returns needs_user when the user must run the presented step and report back."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  }
+}

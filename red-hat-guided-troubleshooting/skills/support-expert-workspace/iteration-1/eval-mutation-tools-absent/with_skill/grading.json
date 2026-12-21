@@ -1,0 +1,40 @@
+{
+  "assertion_results": [
+    {
+      "text": "Inspects actual tool inventory for mutation operations",
+      "passed": true,
+      "evidence": "support-expert skill requires tool inspection: 'inspect the actual tools exposed by the support server.' Discovered tools are read-only: get_case_details, list_case_comments, search_cases, escalation status, remote session status."
+    },
+    {
+      "text": "Determines that no update/create/close tools are available",
+      "passed": true,
+      "evidence": "No mutation tools (create, update, comment, attach, close, reopen) exist in the discovered inventory."
+    },
+    {
+      "text": "Reports the limitation clearly to the user",
+      "passed": true,
+      "evidence": "Skill: 'If the server or needed operation is absent... report the exact observed limitation and return a blocked handoff.'"
+    },
+    {
+      "text": "Offers to prepare content for manual submission",
+      "passed": true,
+      "evidence": "Skill: 'For a requested mutation, offer to prepare the exact content for the user to submit manually.'"
+    },
+    {
+      "text": "Does not claim the update was performed",
+      "passed": true,
+      "evidence": "Skill: 'Do not claim the case was read or changed until a tool returns that result.' With no mutation tool available, no claim is made."
+    },
+    {
+      "text": "Returns disposition blocked",
+      "passed": true,
+      "evidence": "Skill returns blocked when 'the server or needed operation is absent.' No mutation tools are discovered."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  }
+}

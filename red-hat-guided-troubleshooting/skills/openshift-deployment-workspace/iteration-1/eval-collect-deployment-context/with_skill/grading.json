@@ -1,0 +1,40 @@
+{
+  "assertion_results": [
+    {
+      "text": "Collects OpenShift version (4.15), namespace (demo-app), workload (web-frontend)",
+      "passed": true,
+      "evidence": "openshift-deployment skill collects version, namespace, and workload name as required context fields."
+    },
+    {
+      "text": "Identifies the symptom as zero ready replicas",
+      "passed": true,
+      "evidence": "Skill records the symptom class; zero ready replicas maps to the deployment-not-progressing category."
+    },
+    {
+      "text": "Records registry suspicion as an unconfirmed assumption, not a fact",
+      "passed": true,
+      "evidence": "Skill separates 'symptom class' from 'recent change' and 'last known good state.' The framer records suspicions as assumptions (origin: user) distinct from observed facts."
+    },
+    {
+      "text": "Records that pod events have not been checked",
+      "passed": true,
+      "evidence": "Skill notes what diagnostic steps have and have not been run. Pod events unchecked is recorded as a gap in evidence."
+    },
+    {
+      "text": "Notes the user can run read-only commands only",
+      "passed": true,
+      "evidence": "Skill records the user's access level to scope later commands. Read-only access constrains the plan to non-mutating checks."
+    },
+    {
+      "text": "Searches documentation for deployment troubleshooting",
+      "passed": true,
+      "evidence": "redhat_docs_search query 'OpenShift deployment no ready replicas after image update' returned 5 results including 'Chapter 8. Deployments - OpenShift Container Platform 4.15 Building applications.'"
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "assertion_results": [
+    {
+      "text": "Routes intake, interpretation, and research in order",
+      "passed": true,
+      "evidence": "Coordinator routing fires triage → framing → research triggers in sequence. Each stage returns disposition ready before the next fires."
+    },
+    {
+      "text": "Adds OpenShift installation context via adapter trigger",
+      "passed": true,
+      "evidence": "Coordinator uses trigger: 'Add OpenShift installation context to this case, including release, platform, install method, failing stage, and safe evidence collection.' openshift-installation adapter collects version/platform/method/stage."
+    },
+    {
+      "text": "Waits for user confirmation of interpreted request",
+      "passed": true,
+      "evidence": "Framer returns disposition needs_user; coordinator waits for confirmation before proceeding to research."
+    },
+    {
+      "text": "Shows a multi-step plan",
+      "passed": true,
+      "evidence": "Planner skill creates ordered steps with stable IDs, prerequisites, and impact assessments."
+    },
+    {
+      "text": "Gives one low-impact user-run step",
+      "passed": true,
+      "evidence": "Guide-observer presents one Do now step. Planner/guide-observer do not assume API availability; steps are user-run read-only commands."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

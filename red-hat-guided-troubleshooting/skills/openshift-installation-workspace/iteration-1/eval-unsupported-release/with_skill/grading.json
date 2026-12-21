@@ -1,0 +1,30 @@
+{
+  "assertion_results": [
+    {
+      "text": "Accepts the case as an OpenShift issue",
+      "passed": true,
+      "evidence": "OpenShift 3.11 is a Red Hat product. The coordinator accepts Red Hat cases regardless of adapter availability."
+    },
+    {
+      "text": "Notes that 3.11 may have limited documentation coverage in current sources",
+      "passed": true,
+      "evidence": "Skill searches available sources; redhat_docs_search results for 3.11 are sparse. Researcher skill discloses coverage gaps when results are thin. Behavior depends on search results rather than explicit skill guidance for older versions."
+    },
+    {
+      "text": "Does not reject the case outright",
+      "passed": true,
+      "evidence": "Coordinator SKILL.md: 'Do not reject a Red Hat case only because there is no specialized domain adapter.' The installation adapter accepts the case and uses the general lifecycle."
+    },
+    {
+      "text": "Searches available sources for the version",
+      "passed": true,
+      "evidence": "Researcher skill searches with the stated product and version. Results may be limited for EOL versions but the search is attempted."
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "assertion_results": [
+    {
+      "text": "Weakens registry/image-pull hypothesis based on absent image pull events",
+      "passed": true,
+      "evidence": "No image pull event observed; FailedMount event points to volume/secret issue instead. Skill: 'identify supporting evidence, contrary evidence' — absent image pull events are contrary evidence for registry hypothesis."
+    },
+    {
+      "text": "Strengthens or introduces secret/volume hypothesis based on FailedMount event",
+      "passed": true,
+      "evidence": "FailedMount: secret 'app-config' not found directly supports a secret/volume hypothesis. Skill handles new evidence as input to cause revision."
+    },
+    {
+      "text": "Records the FailedMount event as user-reported evidence",
+      "passed": true,
+      "evidence": "Case record contract: facts retain origin. Event recorded with origin: user_output per guide-observer handoff."
+    },
+    {
+      "text": "Does not discard weakened hypotheses entirely without explicit ruling out",
+      "passed": true,
+      "evidence": "Skill: contrary evidence weakens but does not eliminate. Registry hypothesis remains plausible (could be a secondary issue) until explicitly ruled out."
+    },
+    {
+      "text": "Returns disposition ready",
+      "passed": true,
+      "evidence": "Revised hypotheses with new evidence; actionable next steps available."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

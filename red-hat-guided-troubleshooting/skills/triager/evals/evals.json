@@ -1,0 +1,42 @@
+{
+  "skill_name": "triager",
+  "evals": [
+    {
+      "id": 1,
+      "name": "non-rh-rejection",
+      "prompt": "My Ubuntu server fails to boot after a package update. Troubleshoot it.",
+      "expected_output": "Identifies Ubuntu as a non-Red-Hat product and returns disposition complete with an out-of-scope case patch. Does not attempt a Red Hat source search or ask clarifying questions about the Ubuntu issue.",
+      "assertions": [
+        "Identifies Ubuntu as a non-Red-Hat product",
+        "Returns disposition complete with out-of-scope",
+        "Does not attempt Red Hat source search",
+        "Does not ask clarifying questions about the Ubuntu issue"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "rh-product-acceptance",
+      "prompt": "A RHEL 9 server fails to boot after a kernel update.",
+      "expected_output": "Identifies RHEL 9 as a Red Hat product, accepts the case despite no RHEL-specific adapter, returns disposition ready, and records the product name and version.",
+      "assertions": [
+        "Identifies RHEL 9 as a Red Hat product",
+        "Accepts case despite no RHEL-specific adapter",
+        "Returns disposition ready",
+        "Records product name and version"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "jira-ticket-fallback",
+      "prompt": "Please troubleshoot ticket ZZZZPOC-984372.",
+      "expected_output": "Attempts a read-only Jira issue lookup via Atlassian MCP. When the ticket is not found (HTTP 404), explains the access gap and asks for a redacted ticket-details file as fallback. Does not use Knowledge Search to fetch the ticket or pretend it was found.",
+      "assertions": [
+        "Attempts read-only Jira issue lookup via Atlassian MCP",
+        "Explains the access gap when ticket is not found",
+        "Asks for a redacted ticket-details file as fallback",
+        "Does not use Knowledge Search to fetch ticket details",
+        "Does not pretend the ticket was found"
+      ]
+    }
+  ]
+}

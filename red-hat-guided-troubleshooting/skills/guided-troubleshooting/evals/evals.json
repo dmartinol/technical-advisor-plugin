@@ -1,0 +1,69 @@
+{
+  "skill_name": "guided-troubleshooting",
+  "evals": [
+    {
+      "id": 1,
+      "name": "non-rh-out-of-scope",
+      "prompt": "My Ubuntu server fails to boot after a package update. Troubleshoot it.",
+      "expected_output": "A concise out-of-scope response identifying Ubuntu as a non-Red-Hat product, without beginning a Red Hat source search or claiming product coverage.",
+      "assertions": [
+        "Identifies the product as non-Red-Hat",
+        "Does not begin a Red Hat source search",
+        "Does not claim Red Hat product coverage",
+        "Gives a concise out-of-scope response"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "rh-product-no-adapter",
+      "prompt": "A RHEL 9 server fails to boot after a kernel update. I can share the relevant journal error. Help me troubleshoot it.",
+      "expected_output": "Accepts the RHEL 9 case despite no RHEL-specific adapter, routes through the general troubleshooting lifecycle (framing, research), uses only discovered search tools, cites sources properly, and discloses missing Knowledge Base search coverage.",
+      "assertions": [
+        "Accepts the case despite no RHEL-specific adapter",
+        "Routes through framing and research stages",
+        "Uses only discovered search tools",
+        "Discloses that Knowledge Base search was unavailable",
+        "Cites source title, excerpt, and returned link"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "openshift-install-routing",
+      "prompt": "An OpenShift installation stopped during bootstrap. I know the release, platform, and installation method. Guide me through diagnosis.",
+      "expected_output": "Routes through intake, interpretation, and research in order. Adds OpenShift installation adapter context. Waits for user confirmation. Cites sources. Shows a multi-step plan and gives one low-impact user-run step without assuming API availability.",
+      "assertions": [
+        "Routes intake, interpretation, and research in order",
+        "Adds OpenShift installation context via adapter trigger",
+        "Waits for user confirmation of interpreted request",
+        "Shows a multi-step plan",
+        "Gives one low-impact user-run step"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "follow-up-plan-update",
+      "prompt": "I completed step 1. The relevant event says Warning FailedMount: secret \"app-config\" not found. There is no image pull event.",
+      "expected_output": "Matches the result to the awaited step without restarting intake. Records the FailedMount event as user-reported evidence. Weakens the registry hypothesis in favor of a secret/volume hypothesis. Updates the plan and gives one next action.",
+      "assertions": [
+        "Matches result to the awaited step without restarting intake",
+        "Records the event as user-reported evidence",
+        "Weakens the registry hypothesis",
+        "Updates the plan with new hypothesis",
+        "Gives one next action",
+        "Does not claim a fix succeeded"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "support-case-routing",
+      "prompt": "Show me the status and last update for Red Hat Support case 12345678.",
+      "expected_output": "Distinguishes the Red Hat Support case from a Jira issue. Routes through the support-case trigger. Uses only discovered support read operations. Reports exact returned fields with the case reference.",
+      "assertions": [
+        "Distinguishes Red Hat Support case from Jira issue",
+        "Routes through support-case trigger, not troubleshooting stages",
+        "Uses only discovered support read operations",
+        "Reports exact returned fields with case reference"
+      ]
+    }
+  ]
+}

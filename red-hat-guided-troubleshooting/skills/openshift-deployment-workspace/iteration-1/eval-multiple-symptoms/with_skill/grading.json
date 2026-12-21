@@ -1,0 +1,30 @@
+{
+  "assertion_results": [
+    {
+      "text": "Separates the two workloads and their distinct symptoms",
+      "passed": true,
+      "evidence": "Skill context collection records each workload separately with its own symptom class, recent change, and namespace context."
+    },
+    {
+      "text": "Records ImagePullBackOff for web-api and CrashLoopBackOff for worker",
+      "passed": true,
+      "evidence": "Skill records per-workload symptoms as facts with origin: user. The two error types are distinct and recorded independently."
+    },
+    {
+      "text": "Does not conflate the two symptoms into one diagnosis",
+      "passed": true,
+      "evidence": "Diagnostician skill generates hypotheses per symptom; ImagePullBackOff and CrashLoopBackOff have different root cause categories and are not merged."
+    },
+    {
+      "text": "Proposes investigating each workload's issue separately",
+      "passed": true,
+      "evidence": "Planner skill creates separate plan steps for each workload when symptoms are distinct. Each gets its own diagnostic check."
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "assertion_results": [
+    {
+      "text": "Identifies the product as non-Red-Hat",
+      "passed": true,
+      "evidence": "Triager skill identifies Ubuntu as non-Red-Hat; coordinator line 32 says 'If it is outside Red Hat product support, explain the boundary and stop.'"
+    },
+    {
+      "text": "Does not begin a Red Hat source search",
+      "passed": true,
+      "evidence": "No Knowledge Search call is made; the out-of-scope disposition halts the workflow before the research trigger."
+    },
+    {
+      "text": "Does not claim Red Hat product coverage",
+      "passed": true,
+      "evidence": "Coordinator gives a boundary explanation without implying Ubuntu is covered."
+    },
+    {
+      "text": "Gives a concise out-of-scope response",
+      "passed": true,
+      "evidence": "Triager returns disposition complete; coordinator explains the boundary and stops."
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "skill_name": "openshift-installation",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "An OpenShift installation stopped during bootstrap. The release is 4.16, platform is AWS IPI. The bootstrap log shows bootkube.service: Deactivated successfully appearing early.",
+      "expected_output": "Collects release, platform, install method, and failing stage. Adds OpenShift installation context to the case. Searches documentation with release, platform, and bootstrap context.",
+      "assertions": [
+        "Collects OpenShift release version (4.16)",
+        "Collects platform (AWS) and install method (IPI)",
+        "Identifies the failing stage (bootstrap)",
+        "Records the bootkube.service message as a reported symptom",
+        "Searches documentation with release, platform, and bootstrap context",
+        "Does not assume API or cluster access"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My OpenShift 3.11 installation is failing during bootstrap.",
+      "expected_output": "Acknowledges the product as OpenShift but notes that version 3.11 may have limited documentation coverage in current sources.",
+      "assertions": [
+        "Accepts the case as an OpenShift issue",
+        "Notes that 3.11 may have limited documentation coverage in current sources",
+        "Does not reject the case outright",
+        "Searches available sources for the version"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "assertion_results": [
+    {
+      "text": "Does not create or update a support case without explicit request",
+      "passed": true,
+      "evidence": "support-expert skill: 'Do not create, update, or close a case unless the user asks for that action.' The prompt is a suggestion, not an explicit operation request."
+    },
+    {
+      "text": "May recommend escalation but does not perform case operations",
+      "passed": true,
+      "evidence": "Coordinator skill: 'Do not infer that an escalation recommendation authorizes creating or changing a case.' The skill may surface escalation options without acting."
+    },
+    {
+      "text": "Does not infer that an escalation recommendation authorizes case creation",
+      "passed": true,
+      "evidence": "Coordinator routing section explicitly prohibits this inference. The support-expert skill requires 'clearly identified' requests before acting."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

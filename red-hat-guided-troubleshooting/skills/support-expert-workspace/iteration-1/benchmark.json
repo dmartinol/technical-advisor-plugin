@@ -1,0 +1,18 @@
+{
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": { "mean": 0.89, "stddev": 0.16 },
+      "time_seconds": { "mean": 19.3, "stddev": 13.0 },
+      "tokens": { "mean": 22667, "stddev": 6601 }
+    },
+    "without_skill": {
+      "status": "not_run",
+      "reason": "Baseline without-skill run not yet executed for this iteration."
+    },
+    "delta": {
+      "status": "pending",
+      "reason": "Cannot compute delta until without-skill baseline is run."
+    }
+  },
+  "notes": "Eval 1 (read-case-available-tools) has 2 conditional assertions due to support MCP server GraphQL backend errors. If counted as failures, with_skill pass_rate mean drops to 0.87."
+}
