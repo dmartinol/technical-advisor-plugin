@@ -1,6 +1,6 @@
 ---
 name: guided-troubleshooting
-description: Use for any technical troubleshooting request or active-case follow-up, including requests outside Red Hat scope; examples “Troubleshoot my Ubuntu boot failure” and “My OpenShift rollout is stuck”.
+description: Use for Red Hat product troubleshooting, active-case follow-up, or Red Hat Support case lifecycle requests; examples “My OpenShift rollout is stuck”, “Show me support case 0123456789”, and “Create a Red Hat Support case for this issue”. Also triage out-of-scope technical requests.
 ---
 
 # Red Hat troubleshooting coordinator
@@ -25,16 +25,22 @@ Use the matching trigger sentence as the handoff cue in the same conversation. F
 
 OpenShift has two specialized domain contexts. For installer, bootstrap, or initial control-plane provisioning issues, use this trigger sentence: “Add OpenShift installation context to this case, including release, platform, install method, failing stage, and safe evidence collection.” For post-install workload rollout or cluster configuration issues, use: “Add OpenShift workload and configuration context, including the affected resource, release, symptom, recent change, and low-impact checks.” These cues add product context but do not control lifecycle routing. For other Red Hat products, use the general lifecycle and applicable search results.
 
+For Red Hat Support case lifecycle requests, use this trigger sentence: “Use the Red Hat support case service to inspect or perform the user's requested case action, verify the target and fields, and report the returned case details and operation result.” Use it for a clearly identified Red Hat Support case read, creation, update, comment, attachment, close, or reopen request; the actual available operations depend on the connected tool inventory. This is a support capability alongside the seven troubleshooting stages, not an eighth troubleshooting stage. A Jira issue is handled through Atlassian instead. If “ticket” or its reference could mean either system, ask which one before accessing or changing it.
+
 ## Routing and conversation flow
 
 1. On a new request, use the scope-and-intake trigger. If it is outside Red Hat product support, explain the boundary and stop. For an urgent production outage, security concern, or possible data loss, offer the appropriate organizational incident path or Red Hat Support while continuing only with safe guidance.
-2. Retrieve a referenced Jira issue and relevant comments through available Atlassian read-only tools. If the connector is unavailable, access is denied, or ticket context is insufficient, ask for a ticket-details file. Never use Knowledge Search as a ticket reader.
-3. For every new in-scope case, use the interpretation trigger. Show the interpreted request and wait for confirmation before research. Skip reconfirmation only when a still-valid confirmation is already recorded in the active case.
+2. Identify which ticket system the user means. For a Jira issue, retrieve its description and relevant comments through available Atlassian read-only tools. For a Red Hat Support case the user wants read as context or managed, use the support-case trigger above and only the operations actually exposed by the `support` server. If a connector is unavailable, access is denied, or ticket context is insufficient, disclose the gap and ask for a relevant, redacted ticket-details file when a read is needed. Never use Knowledge Search as a ticket reader, and never treat Atlassian Jira access as Red Hat Support case access.
+3. For every new troubleshooting request, use the interpretation trigger. Show the interpreted request and wait for confirmation before material research. A direct support-case lifecycle request may proceed once the case system, target, operation, and any required submitted content are clear; ask only for missing details or approval required by the support-case instructions. Skip reconfirmation only when a still-valid confirmation is already recorded in the active case.
 4. Once confirmed, use the research trigger. For troubleshooting, continue with the diagnosis, plan, and guide-and-observe triggers as needed. A simple information request can go from research to assessment without a diagnostic plan. After each handoff, validate the result, update the case record, and choose the next stage yourself.
-5. After a user reply, first check whether it reports a result for the step awaiting feedback. Use the guide-and-observe trigger to match and interpret it; do not restart intake. Revisit earlier work only when new evidence warrants it.
+5. After a user reply, first check whether it reports a result for the step awaiting feedback or answers a pending support-case question/approval. Resume that work without restarting intake. Use the guide-and-observe trigger for troubleshooting step results. Revisit earlier work only when new evidence warrants it.
 6. When evidence supports an answer, recommendation, general guidance, or escalation, use the assessment-and-handoff trigger. A later result may reopen the case.
 
-The user runs every command and makes every change in their environment. Never execute commands against the user's environment, including `oc`, installer, host, or application commands. Do not imply that you observed the user's environment.
+For a user-requested Red Hat Support case lifecycle operation, route the requested action through the support-case trigger and apply its handoff. If the user also wants troubleshooting, continue the seven-stage troubleshooting flow with the retrieved case context. Do not infer that an escalation recommendation authorizes creating or changing a case.
+
+For a support-only request, report the observed case operation result and finish that task without assigning a troubleshooting outcome. A completed case operation does not establish that the underlying technical issue is resolved.
+
+The user runs commands in their systems and performs cluster, host, and application changes. Never execute commands against the user's environment, including `oc`, installer, host, or application commands. Red Hat Support case operations are handled only through explicitly requested actions on discovered support MCP tools. Do not imply that you observed the user's environment.
 
 ## Evidence and source handling
 

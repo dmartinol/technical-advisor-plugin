@@ -22,6 +22,7 @@ EXPECTED_SKILLS = {
     "planner",
     "guide-observer",
     "assessor-handoff",
+    "support-expert",
     "openshift-installation",
     "openshift-deployment",
 }
@@ -104,8 +105,8 @@ check(isinstance(prompts, list) and 1 <= len(prompts) <= 3 and
 mcp = read_json(PACKAGE / "mcp.json")
 check(mcp.get("$schema") == MCP_SCHEMA, "mcp.json: wrong or missing Agent Plugins 1.0 schema")
 servers = mcp.get("mcpServers")
-check(isinstance(servers, dict) and set(servers) == {"knowledge-search", "atlassian"},
-      "mcp.json: expected knowledge-search and atlassian servers")
+check(isinstance(servers, dict) and set(servers) == {"knowledge-search", "atlassian", "support"},
+      "mcp.json: expected knowledge-search, atlassian, and support servers")
 placeholder_servers = []
 if isinstance(servers, dict):
     for name, server in servers.items():
@@ -140,7 +141,7 @@ skill_directories = {
     if directory.is_dir() and (directory / "SKILL.md").is_file()
 } if SKILLS_DIR.is_dir() else set()
 check(skill_directories == EXPECTED_SKILLS,
-      "skills/: expected the coordinator, seven stage skills, and two OpenShift adapters")
+      "skills/: expected the coordinator, seven stage skills, support expert, and two OpenShift adapters")
 for skill_name in sorted(EXPECTED_SKILLS):
     skill_path = SKILLS_DIR / skill_name / "SKILL.md"
     try:

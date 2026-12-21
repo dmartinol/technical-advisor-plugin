@@ -8,6 +8,10 @@
     "knowledge-search": {
       "type": "streamable-http",
       "url": "https://docs-mcp.stage.api.redhat.com/mcp"
+    },
+    "support": {
+      "type": "streamable-http",
+      "url": "https://sca-001-stage.apps.ext-waf.spoke.preprod.us-west-2.aws.paas.redhat.com/mcp"
     }
   }
 }
