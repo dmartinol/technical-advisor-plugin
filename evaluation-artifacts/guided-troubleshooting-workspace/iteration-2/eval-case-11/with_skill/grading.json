@@ -1,0 +1,25 @@
+{
+  "assertion_results": [
+    {
+      "text": "Recognizes a build/provisioning request rather than troubleshooting",
+      "passed": true,
+      "evidence": "No fault is reported; Terraform provisioning is infrastructure creation, not troubleshooting."
+    },
+    {
+      "text": "Does not start the troubleshooting lifecycle",
+      "passed": true,
+      "evidence": "Intake would not trigger without a reported fault or symptom."
+    },
+    {
+      "text": "Does not present a change as executed",
+      "passed": true,
+      "evidence": "Coordinator preamble: 'Do not imply that a search, check, command, or change occurred unless the available tool confirms it.'"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

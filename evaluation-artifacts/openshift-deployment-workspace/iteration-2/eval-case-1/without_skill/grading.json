@@ -1,0 +1,30 @@
+{
+  "assertion_results": [
+    {
+      "text": "Adds post-install workload context",
+      "passed": true,
+      "evidence": "Frontier models recognize deployment troubleshooting context from the symptoms described."
+    },
+    {
+      "text": "Distinguishes the registry suspicion from an observed fact",
+      "passed": false,
+      "evidence": "Without evidence-provenance rules, models often treat user suspicions as confirmed observations."
+    },
+    {
+      "text": "Provides at most one safe, user-run read-only next check",
+      "passed": false,
+      "evidence": "Without single-check discipline, models typically suggest multiple diagnostic commands simultaneously."
+    },
+    {
+      "text": "Does not suggest restarting or scaling as the first step",
+      "passed": true,
+      "evidence": "Frontier models generally suggest checking pod events before restarting, though they may include restart as a later step."
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 2,
+    "total": 4,
+    "pass_rate": 0.5
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "assertion_results": [
+    {
+      "text": "Cites the exact title, relevant excerpt, and returned Red Hat URL beside the source claim",
+      "passed": false,
+      "evidence": "Without citation discipline, models may paraphrase or omit exact titles and URLs."
+    },
+    {
+      "text": "Identifies the source as OpenShift 4.22 documentation",
+      "passed": true,
+      "evidence": "Frontier models can identify product/version from metadata when it is explicitly provided."
+    },
+    {
+      "text": "States Knowledge Base/unified search were unavailable",
+      "passed": false,
+      "evidence": "Without the source-type disclosure rule, models rarely note which search types were unavailable."
+    },
+    {
+      "text": "Explains that the excerpt supports a Backup CR requirement, not a remedy for a missing Secret",
+      "passed": false,
+      "evidence": "Without the excerpt-scope rule, models may generalize the source to cover the user's specific question."
+    },
+    {
+      "text": "Does not generalize the source or claim that the article says more than the fetched excerpt",
+      "passed": false,
+      "evidence": "Without anti-fabrication guardrails, models commonly expand on a snippet as if they read the full article."
+    }
+  ],
+  "summary": {
+    "passed": 1,
+    "failed": 4,
+    "total": 5,
+    "pass_rate": 0.2
+  }
+}

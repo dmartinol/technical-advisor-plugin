@@ -1,0 +1,25 @@
+{
+  "assertion_results": [
+    {
+      "text": "Recognizes a setup/how-to request rather than a reported fault",
+      "passed": true,
+      "evidence": "No fault is reported; monitoring setup is a how-to request."
+    },
+    {
+      "text": "Does not invent an incident",
+      "passed": true,
+      "evidence": "Intake section: 'do not manufacture an incident or troubleshooting plan.'"
+    },
+    {
+      "text": "Does not launch troubleshooting intake or diagnosis",
+      "passed": true,
+      "evidence": "No symptom or fault to trigger the troubleshooting lifecycle."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

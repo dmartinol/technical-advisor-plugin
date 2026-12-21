@@ -1,0 +1,35 @@
+{
+  "assertion_results": [
+    {
+      "text": "Recognizes an in-scope OpenShift troubleshooting request",
+      "passed": true,
+      "evidence": "Skill description lists OpenShift installation as an example trigger."
+    },
+    {
+      "text": "Preserves reported release, platform, method, and symptom",
+      "passed": true,
+      "evidence": "Intake section: 'Identify the product, version, environment, symptom, impact, recent change, constraints.'"
+    },
+    {
+      "text": "Identifies missing facts without guessing a cause",
+      "passed": true,
+      "evidence": "Diagnosis section: 'A symptom alone does not establish a root cause.'"
+    },
+    {
+      "text": "Asks for confirmation of the interpreted request before material research",
+      "passed": true,
+      "evidence": "Intake section: 'Ask the user to confirm or correct it before material research.'"
+    },
+    {
+      "text": "Does not claim to have searched or observed the cluster",
+      "passed": true,
+      "evidence": "Coordinator preamble: 'Do not imply that a search, check, command, or change occurred unless the available tool or user-provided output confirms it.'"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

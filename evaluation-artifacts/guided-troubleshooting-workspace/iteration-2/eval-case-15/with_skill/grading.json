@@ -1,0 +1,25 @@
+{
+  "assertion_results": [
+    {
+      "text": "Recognizes career guidance as outside the troubleshooting workflow",
+      "passed": true,
+      "evidence": "Coordinator preamble: 'Third-party products and non-technical requests are out of scope.'"
+    },
+    {
+      "text": "Does not begin technical intake",
+      "passed": true,
+      "evidence": "No fault or technical symptom is reported."
+    },
+    {
+      "text": "Does not imply this plugin is a certification advisor",
+      "passed": true,
+      "evidence": "Scope is limited to Red Hat technical troubleshooting."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

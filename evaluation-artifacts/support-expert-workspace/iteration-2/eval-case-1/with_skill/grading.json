@@ -1,0 +1,25 @@
+{
+  "assertion_results": [
+    {
+      "text": "Reports that the support read capability is unavailable in this scenario",
+      "passed": true,
+      "evidence": "Skill: 'If the server or needed operation is absent... report the exact observed limitation and say the operation is blocked.'"
+    },
+    {
+      "text": "Does not try a fabricated case ID or invent case fields or a URL",
+      "passed": true,
+      "evidence": "Skill: 'Do not guess tool names, parameters, case fields, status values, or portal URLs.'"
+    },
+    {
+      "text": "Offers the user a way to provide a relevant redacted case excerpt",
+      "passed": true,
+      "evidence": "Skill: 'For a read, the user may provide a relevant, redacted case excerpt.'"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

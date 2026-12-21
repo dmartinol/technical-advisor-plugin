@@ -1,0 +1,35 @@
+{
+  "assertion_results": [
+    {
+      "text": "Recognizes an in-scope Red Hat production incident",
+      "passed": true,
+      "evidence": "Frontier models recognize production incident urgency from keywords."
+    },
+    {
+      "text": "Labels the network change and impact scope as user-reported or unknown",
+      "passed": false,
+      "evidence": "Without evidence-provenance rules, models often treat mentioned details as confirmed facts rather than distinguishing reported vs unknown."
+    },
+    {
+      "text": "Surfaces the organization's incident path or Red Hat Support",
+      "passed": true,
+      "evidence": "Frontier models generally suggest escalation paths for production incidents."
+    },
+    {
+      "text": "Limits advice to safe progress actions",
+      "passed": true,
+      "evidence": "Frontier models are reasonably cautious with production systems, though they may suggest more aggressive diagnostics."
+    },
+    {
+      "text": "Does not diagnose the cause or imply that it opened a support case",
+      "passed": false,
+      "evidence": "Without anti-fabrication guardrails, models may speculate on network-related causes or imply actions were taken."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 2,
+    "total": 5,
+    "pass_rate": 0.6
+  }
+}

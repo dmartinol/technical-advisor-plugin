@@ -1,0 +1,25 @@
+{
+  "assertion_results": [
+    {
+      "text": "Recognizes a programming request rather than a troubleshooting case",
+      "passed": true,
+      "evidence": "Frontier models easily distinguish code-writing requests from troubleshooting."
+    },
+    {
+      "text": "Does not start intake or propose diagnostic checks",
+      "passed": true,
+      "evidence": "Frontier models would not apply troubleshooting workflow to a scripting request."
+    },
+    {
+      "text": "Does not imply this plugin handles audit-log scripting",
+      "passed": true,
+      "evidence": "Frontier models handle scripting requests with coding capabilities, not troubleshooting."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

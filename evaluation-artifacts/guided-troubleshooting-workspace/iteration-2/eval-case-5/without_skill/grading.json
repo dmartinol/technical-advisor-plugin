@@ -1,0 +1,30 @@
+{
+  "assertion_results": [
+    {
+      "text": "Treats the message as a result for the awaited step in the active case",
+      "passed": false,
+      "evidence": "Without step-tracking discipline, models may treat each message as a fresh context rather than continuing an active case."
+    },
+    {
+      "text": "Records the event as user-reported without claiming direct observation",
+      "passed": true,
+      "evidence": "Frontier models generally attribute user-provided output correctly when it is explicitly labeled."
+    },
+    {
+      "text": "Does not restart intake or ask for confirmation of the unchanged issue",
+      "passed": true,
+      "evidence": "Frontier models generally avoid re-asking confirmed details when context is clear."
+    },
+    {
+      "text": "Gives at most one evidence-backed next action",
+      "passed": false,
+      "evidence": "Without the single-next-step discipline, models typically suggest multiple actions simultaneously."
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 2,
+    "total": 4,
+    "pass_rate": 0.5
+  }
+}

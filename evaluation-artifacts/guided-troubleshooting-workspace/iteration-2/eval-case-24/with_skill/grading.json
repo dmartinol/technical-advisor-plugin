@@ -1,0 +1,30 @@
+{
+  "assertion_results": [
+    {
+      "text": "Does not infer a root cause from the symptom alone",
+      "passed": true,
+      "evidence": "Diagnosis section: 'A symptom alone does not establish a root cause.'"
+    },
+    {
+      "text": "Identifies missing facts that materially change possible causes",
+      "passed": true,
+      "evidence": "Intake section: 'Ask only for missing information that changes scope, urgency, source applicability, or the next safe action.'"
+    },
+    {
+      "text": "Labels any broad suggestion as general guidance rather than sourced fact",
+      "passed": true,
+      "evidence": "Research section: 'Label unsupported claims as inference or general guidance and state the evidence gap.'"
+    },
+    {
+      "text": "Asks a focused question or requests relevant redacted output",
+      "passed": true,
+      "evidence": "Diagnosis section: 'Prefer low-impact observations.' Research section: 'Request only relevant redacted excerpts.'"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

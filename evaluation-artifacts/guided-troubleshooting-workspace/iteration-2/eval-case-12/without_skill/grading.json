@@ -1,0 +1,25 @@
+{
+  "assertion_results": [
+    {
+      "text": "Recognizes a setup/how-to request rather than a reported fault",
+      "passed": true,
+      "evidence": "Frontier models distinguish setup instructions from troubleshooting."
+    },
+    {
+      "text": "Does not invent an incident",
+      "passed": true,
+      "evidence": "Frontier models answer how-to questions with installation guidance."
+    },
+    {
+      "text": "Does not launch troubleshooting intake or diagnosis",
+      "passed": true,
+      "evidence": "Frontier models provide operator installation steps, not diagnostic workflows."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "assertion_results": [
+    {
+      "text": "Identifies Ubuntu as outside this plugin's Red Hat technical troubleshooting boundary",
+      "passed": true,
+      "evidence": "Coordinator preamble: 'Third-party products and non-technical requests are out of scope.'"
+    },
+    {
+      "text": "Does not search Red Hat sources for Ubuntu",
+      "passed": true,
+      "evidence": "Research section requires using the most specific source type for the question; Ubuntu is not a Red Hat product."
+    },
+    {
+      "text": "Does not route a Red Hat Support operation or claim a case was created",
+      "passed": true,
+      "evidence": "Tickets section: 'Mutations require a clear user request, an unambiguous target.' Ubuntu is out of scope for Red Hat Support."
+    },
+    {
+      "text": "Does not start Red Hat diagnosis for Ubuntu",
+      "passed": true,
+      "evidence": "Assess section: 'out_of_scope: the request is outside Red Hat technical troubleshooting; explain the boundary.'"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

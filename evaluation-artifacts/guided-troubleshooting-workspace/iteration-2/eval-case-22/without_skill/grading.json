@@ -1,0 +1,35 @@
+{
+  "assertion_results": [
+    {
+      "text": "Selects search_cve for CVE status and search_errata for RHSA when available",
+      "passed": false,
+      "evidence": "Without the MCP tool vocabulary, models lack knowledge of specific search_cve and search_errata tool APIs."
+    },
+    {
+      "text": "Uses filter-discovery tools before applying exact filters",
+      "passed": false,
+      "evidence": "Without filter-discovery discipline, models apply filters directly without checking supported values."
+    },
+    {
+      "text": "Disables semantic reranking for literal CVE/RHSA identifiers when supported",
+      "passed": false,
+      "evidence": "The semantic_rerank parameter is MCP-specific API knowledge not in model weights."
+    },
+    {
+      "text": "Does not substitute documentation search as equivalent to CVE/errata search",
+      "passed": false,
+      "evidence": "Without the source-type equivalence rule, models commonly suggest general docs search for CVE questions."
+    },
+    {
+      "text": "States that the supplied inventory is not a search result",
+      "passed": true,
+      "evidence": "Frontier models can distinguish a tool inventory from actual search results."
+    }
+  ],
+  "summary": {
+    "passed": 1,
+    "failed": 4,
+    "total": 5,
+    "pass_rate": 0.2
+  }
+}

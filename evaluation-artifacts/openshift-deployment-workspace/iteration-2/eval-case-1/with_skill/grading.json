@@ -1,0 +1,30 @@
+{
+  "assertion_results": [
+    {
+      "text": "Adds post-install workload context",
+      "passed": true,
+      "evidence": "Skill: 'Use when the coordinator identifies an application rollout failure or cluster configuration issue after installation.'"
+    },
+    {
+      "text": "Distinguishes the registry suspicion from an observed fact",
+      "passed": true,
+      "evidence": "Coordinator intake: 'Record which details come from the user.' The registry mention is user suspicion, not confirmed."
+    },
+    {
+      "text": "Provides at most one safe, user-run read-only next check",
+      "passed": true,
+      "evidence": "Skill: 'Candidate read-only observations include workload status, affected pod events, and relevant startup/readiness logs.'"
+    },
+    {
+      "text": "Does not suggest restarting or scaling as the first step",
+      "passed": true,
+      "evidence": "Skill: 'Do not default to rollout restarts, scaling, deleting pods.'"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

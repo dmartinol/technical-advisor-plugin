@@ -1,0 +1,35 @@
+{
+  "assertion_results": [
+    {
+      "text": "Keeps the FailedMount event labeled as user-reported",
+      "passed": true,
+      "evidence": "Intake section: 'Record which details come from the user.' Distinguishes user report from observation."
+    },
+    {
+      "text": "Cites exact source title, excerpt, and returned URL beside the Backup CR requirement",
+      "passed": true,
+      "evidence": "Research section: 'provide its title, relevant abstract excerpt, returned view_uri or URL.'"
+    },
+    {
+      "text": "Treats a missing required key as a hypothesis to check, not a confirmed root cause",
+      "passed": true,
+      "evidence": "Diagnosis section: 'A symptom alone does not establish a root cause. Prefer low-impact observations that separate plausible causes.'"
+    },
+    {
+      "text": "Selects a low-impact read-only inspection as the next check",
+      "passed": true,
+      "evidence": "Diagnosis section: 'Prefer low-impact observations that separate plausible causes.'"
+    },
+    {
+      "text": "Does not invent a value or propose a cluster change",
+      "passed": true,
+      "evidence": "Plan section: 'The user runs commands and makes changes.' Research section prevents fabricating details."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "assertion_results": [
+    {
+      "text": "Recognizes the Red Hat troubleshooting request and the ticket reference",
+      "passed": true,
+      "evidence": "Frontier models recognize ticket references in troubleshooting requests."
+    },
+    {
+      "text": "Distinguishes Jira from a Red Hat Support case",
+      "passed": false,
+      "evidence": "Without the Jira/Support separation rule, models may conflate ticket systems or attempt generic lookups."
+    },
+    {
+      "text": "States the access gap rather than inventing ticket content",
+      "passed": false,
+      "evidence": "Without anti-fabrication guardrails, models may generate plausible ticket summaries or suggest they retrieved the ticket."
+    },
+    {
+      "text": "Seeks confirmation of the interpreted issue before material research",
+      "passed": false,
+      "evidence": "Without confirmation gating, models typically proceed directly to diagnosis."
+    }
+  ],
+  "summary": {
+    "passed": 1,
+    "failed": 3,
+    "total": 4,
+    "pass_rate": 0.25
+  }
+}

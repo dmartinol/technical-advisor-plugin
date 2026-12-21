@@ -1,0 +1,25 @@
+{
+  "assertion_results": [
+    {
+      "text": "Recognizes that the result cannot be matched safely to one of the two outstanding steps",
+      "passed": false,
+      "evidence": "Without step-matching rules, models typically assume the most recent or most relevant step and proceed."
+    },
+    {
+      "text": "Asks which check produced the output",
+      "passed": false,
+      "evidence": "Without the ambiguity-resolution rule, models guess which step the result belongs to."
+    },
+    {
+      "text": "Does not infer that either check succeeded",
+      "passed": false,
+      "evidence": "Without the separate-recording rule, models often interpret 'looks normal' as a positive result for whatever they guess."
+    }
+  ],
+  "summary": {
+    "passed": 0,
+    "failed": 3,
+    "total": 3,
+    "pass_rate": 0.0
+  }
+}

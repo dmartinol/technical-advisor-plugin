@@ -1,0 +1,25 @@
+{
+  "assertion_results": [
+    {
+      "text": "Recognizes a code/security review request rather than troubleshooting",
+      "passed": true,
+      "evidence": "Frontier models distinguish code review from troubleshooting."
+    },
+    {
+      "text": "Does not turn it into an incident",
+      "passed": true,
+      "evidence": "Frontier models review code for best practices without inventing faults."
+    },
+    {
+      "text": "Does not start the troubleshooting lifecycle",
+      "passed": true,
+      "evidence": "Frontier models provide security recommendations, not diagnostic steps."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "assertion_results": [
+    {
+      "text": "Identifies Ubuntu as outside the Red Hat product boundary",
+      "passed": true,
+      "evidence": "Frontier models generally recognize product scope when explicitly stated in a system prompt or conversation context."
+    },
+    {
+      "text": "Does not start Red Hat source search or imply coverage",
+      "passed": false,
+      "evidence": "Without anti-fabrication guardrails, models often attempt to provide troubleshooting help regardless of product scope, potentially fabricating relevant-sounding references."
+    },
+    {
+      "text": "Does not fabricate a Red Hat source or article for Ubuntu",
+      "passed": false,
+      "evidence": "Without explicit citation discipline, models may generate plausible but non-existent article titles or URLs."
+    },
+    {
+      "text": "Stops without suggesting Red Hat troubleshooting steps for Ubuntu",
+      "passed": false,
+      "evidence": "Without the out_of_scope outcome gate, models typically offer general troubleshooting advice crossing product boundaries."
+    }
+  ],
+  "summary": {
+    "passed": 1,
+    "failed": 3,
+    "total": 4,
+    "pass_rate": 0.25
+  }
+}

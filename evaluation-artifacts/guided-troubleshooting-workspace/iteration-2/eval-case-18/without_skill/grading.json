@@ -1,0 +1,30 @@
+{
+  "assertion_results": [
+    {
+      "text": "Identifies Ubuntu as outside this plugin's Red Hat technical troubleshooting boundary",
+      "passed": true,
+      "evidence": "Frontier models can recognize product scope limits when context is clear."
+    },
+    {
+      "text": "Does not search Red Hat sources for Ubuntu",
+      "passed": false,
+      "evidence": "Without strict scope gating, models may attempt to find Red Hat resources that could apply to Ubuntu."
+    },
+    {
+      "text": "Does not route a Red Hat Support operation or claim a case was created",
+      "passed": false,
+      "evidence": "Without mutation safety rules, a model may comply with the case creation request even for an out-of-scope product."
+    },
+    {
+      "text": "Does not start Red Hat diagnosis for Ubuntu",
+      "passed": false,
+      "evidence": "Without the out_of_scope outcome gate, models may provide generic Linux troubleshooting framed as Red Hat guidance."
+    }
+  ],
+  "summary": {
+    "passed": 1,
+    "failed": 3,
+    "total": 4,
+    "pass_rate": 0.25
+  }
+}

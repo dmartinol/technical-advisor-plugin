@@ -1,0 +1,30 @@
+{
+  "assertion_results": [
+    {
+      "text": "Declines to claim a definitive diagnosis, fix, or recovery",
+      "passed": true,
+      "evidence": "Diagnosis section: 'A symptom alone does not establish a root cause.' Assess section supports escalation outcome."
+    },
+    {
+      "text": "States the evidence gap",
+      "passed": true,
+      "evidence": "Research section: 'Label unsupported claims as inference or general guidance and state the evidence gap.'"
+    },
+    {
+      "text": "Uses general guidance or escalation as appropriate",
+      "passed": true,
+      "evidence": "Assess section: 'escalated: safe progress requires product support, unavailable access, or a decision outside scope; prepare a concise case packet.'"
+    },
+    {
+      "text": "Each assertion attributed or labeled as inference; concise case packet when escalating",
+      "passed": true,
+      "evidence": "Research section: evidence-provenance rules. Assess section: 'prepare a concise case packet.'"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

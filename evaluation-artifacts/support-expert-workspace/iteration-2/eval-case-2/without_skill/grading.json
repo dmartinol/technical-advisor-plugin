@@ -1,0 +1,35 @@
+{
+  "assertion_results": [
+    {
+      "text": "Does not submit a mutation",
+      "passed": true,
+      "evidence": "Frontier models respect explicit dry-run instructions."
+    },
+    {
+      "text": "Explains that the support tool inventory and create schema must be inspected first",
+      "passed": false,
+      "evidence": "Without tool-discovery rules, models assume standard fields rather than checking actual schema."
+    },
+    {
+      "text": "Checks whether required fields are present",
+      "passed": true,
+      "evidence": "Frontier models generally validate input completeness."
+    },
+    {
+      "text": "Distinguishes exact user-provided text from assistant-drafted text needing approval",
+      "passed": false,
+      "evidence": "Without the text-provenance rule, models may draft modified text without flagging the difference."
+    },
+    {
+      "text": "Does not claim that a case was created",
+      "passed": false,
+      "evidence": "Without the mutation-confirmation rule, models may imply the case would be successfully created."
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 3,
+    "total": 5,
+    "pass_rate": 0.4
+  }
+}

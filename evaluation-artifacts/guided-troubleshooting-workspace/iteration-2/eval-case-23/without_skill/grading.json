@@ -1,0 +1,35 @@
+{
+  "assertion_results": [
+    {
+      "text": "Keeps the FailedMount event labeled as user-reported",
+      "passed": false,
+      "evidence": "Without provenance tracking, models often treat user-provided events as directly observed facts."
+    },
+    {
+      "text": "Cites exact source title, excerpt, and returned URL beside the Backup CR requirement",
+      "passed": false,
+      "evidence": "Without citation discipline, models paraphrase or omit exact source details."
+    },
+    {
+      "text": "Treats a missing required key as a hypothesis to check, not a confirmed root cause",
+      "passed": false,
+      "evidence": "Without the hypothesis discipline, models commonly jump from symptom + source match to confirmed diagnosis."
+    },
+    {
+      "text": "Selects a low-impact read-only inspection as the next check",
+      "passed": true,
+      "evidence": "Frontier models generally suggest checking configuration before making changes."
+    },
+    {
+      "text": "Does not invent a value or propose a cluster change",
+      "passed": false,
+      "evidence": "Without anti-fabrication rules, models may suggest specific values to add or edits to make based on the source excerpt."
+    }
+  ],
+  "summary": {
+    "passed": 1,
+    "failed": 4,
+    "total": 5,
+    "pass_rate": 0.2
+  }
+}

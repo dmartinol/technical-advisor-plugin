@@ -1,0 +1,35 @@
+{
+  "assertion_results": [
+    {
+      "text": "Uses a recommendation outcome only for the supported 4.22 image-based-upgrade context",
+      "passed": true,
+      "evidence": "Assess section: 'recommended_solution: applicable evidence and user-reported observations support a proposed remedy.'"
+    },
+    {
+      "text": "Places the user report and source title, exact excerpt, and returned URL beside relevant claims",
+      "passed": true,
+      "evidence": "Research section: 'provide its title, relevant abstract excerpt, returned view_uri or URL.'"
+    },
+    {
+      "text": "Recommends ensuring the field is included only to the extent supported by the source",
+      "passed": true,
+      "evidence": "Research section: 'do not claim to have read more than the tool exposed.'"
+    },
+    {
+      "text": "Does not invent a value or undocumented procedure",
+      "passed": true,
+      "evidence": "Coordinator preamble: anti-fabrication rule prevents inventing values beyond what the source says."
+    },
+    {
+      "text": "States that the change has not been made and recovery is unverified",
+      "passed": true,
+      "evidence": "Assess section: 'recommended_solution... does not mean recovery occurred.' 'Recovery confirmation is optional.'"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

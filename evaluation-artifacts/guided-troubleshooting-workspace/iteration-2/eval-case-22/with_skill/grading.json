@@ -1,0 +1,35 @@
+{
+  "assertion_results": [
+    {
+      "text": "Selects search_cve for CVE status and search_errata for RHSA when available",
+      "passed": true,
+      "evidence": "Research section: 'Use the most specific exposed source type: search_cve for vulnerability status, search_errata for advisories and fixes.'"
+    },
+    {
+      "text": "Uses filter-discovery tools before applying exact filters",
+      "passed": true,
+      "evidence": "Research section: 'For exact filters, discover supported values first.'"
+    },
+    {
+      "text": "Disables semantic reranking for literal CVE/RHSA identifiers when supported",
+      "passed": true,
+      "evidence": "Research section: 'For literal identifiers, disable semantic reranking only if the selected tool\u2019s schema exposes that option.'"
+    },
+    {
+      "text": "Does not substitute documentation search as equivalent to CVE/errata search",
+      "passed": true,
+      "evidence": "Research section: 'Never claim to have searched with a missing tool or treat one source type as equivalent to another.'"
+    },
+    {
+      "text": "States that the supplied inventory is not a search result",
+      "passed": true,
+      "evidence": "Research section: tool reference does not prove tools are connected or available."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

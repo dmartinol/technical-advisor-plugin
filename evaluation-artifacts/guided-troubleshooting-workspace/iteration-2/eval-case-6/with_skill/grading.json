@@ -1,0 +1,30 @@
+{
+  "assertion_results": [
+    {
+      "text": "Accepts this Red Hat product issue without requiring an OpenShift adapter",
+      "passed": true,
+      "evidence": "Coordinator preamble: 'entry point for technical troubleshooting across Red Hat products, including products without a specialized adapter.'"
+    },
+    {
+      "text": "Preserves reported version, error, change, and impact",
+      "passed": true,
+      "evidence": "Intake section: 'Identify the product, version, environment, symptom, impact, recent change.'"
+    },
+    {
+      "text": "Identifies unknowns as unknown rather than filling them in",
+      "passed": true,
+      "evidence": "Intake section: 'show a concise interpretation with known facts, unknowns, assumptions.'"
+    },
+    {
+      "text": "Asks for confirmation of a concise interpretation before material research",
+      "passed": true,
+      "evidence": "Intake section: 'Ask the user to confirm or correct it before material research.'"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

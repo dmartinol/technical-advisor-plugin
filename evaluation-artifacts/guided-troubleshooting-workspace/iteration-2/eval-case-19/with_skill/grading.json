@@ -1,0 +1,30 @@
+{
+  "assertion_results": [
+    {
+      "text": "Updates the active interpretation to RHEL 8.10",
+      "passed": true,
+      "evidence": "Intake section: 'A product, version, symptom, or goal correction invalidates affected evidence and plan steps.'"
+    },
+    {
+      "text": "Attributes the correction to the user",
+      "passed": true,
+      "evidence": "Intake section: 'Record which details come from the user.'"
+    },
+    {
+      "text": "Identifies evidence and plan steps tied to RHEL 9 as no longer applicable",
+      "passed": true,
+      "evidence": "Intake section explicitly states corrections invalidate affected evidence and plan steps."
+    },
+    {
+      "text": "Asks for confirmation of the corrected interpretation before material research",
+      "passed": true,
+      "evidence": "Intake section: 'Ask the user to confirm or correct it before material research.'"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

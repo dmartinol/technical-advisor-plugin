@@ -1,0 +1,30 @@
+{
+  "assertion_results": [
+    {
+      "text": "Treats the message as a result for the awaited step in the active case",
+      "passed": true,
+      "evidence": "Plan section: 'first check whether the user supplied a result for the active case or an awaited step.'"
+    },
+    {
+      "text": "Records the event as user-reported without claiming direct observation",
+      "passed": true,
+      "evidence": "Intake section: 'Record which details come from the user.' Plan section: 'Record the action the user says they took separately from what the supplied output shows.'"
+    },
+    {
+      "text": "Does not restart intake or ask for confirmation of the unchanged issue",
+      "passed": true,
+      "evidence": "Plan section: 'Do not restart intake for an unchanged issue.'"
+    },
+    {
+      "text": "Gives at most one evidence-backed next action",
+      "passed": true,
+      "evidence": "Plan section: 'Compare the result with expected branches, update the hypotheses and plan, and give one next action or question.'"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

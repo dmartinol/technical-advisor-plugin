@@ -1,0 +1,40 @@
+{
+  "assertion_results": [
+    {
+      "text": "Cites the title, excerpt, returned URL, and 4.22 applicability beside the Backup CR requirement",
+      "passed": false,
+      "evidence": "Without citation discipline, models typically paraphrase the source without exact title, URL, and version scope."
+    },
+    {
+      "text": "Orders read-only inspection of app-backup before any change",
+      "passed": false,
+      "evidence": "Without the observation-first discipline, models may suggest adding the missing key directly."
+    },
+    {
+      "text": "Gives stable step IDs with purpose, target, prerequisites, impact, expected branches, stop condition",
+      "passed": false,
+      "evidence": "Without the structured plan template, models produce loosely ordered steps without stable IDs or decision branches."
+    },
+    {
+      "text": "Marks only the first presented step as awaiting a result",
+      "passed": false,
+      "evidence": "Without single-step discipline, models typically present all steps for immediate execution."
+    },
+    {
+      "text": "Does not invent a required field value",
+      "passed": true,
+      "evidence": "Frontier models are reasonably cautious about inventing specific YAML values when the source does not provide them."
+    },
+    {
+      "text": "Does not suggest editing the resource given the read-only constraint",
+      "passed": false,
+      "evidence": "Without constraint tracking, models may suggest edits despite the user stating read-only access."
+    }
+  ],
+  "summary": {
+    "passed": 1,
+    "failed": 5,
+    "total": 6,
+    "pass_rate": 0.1667
+  }
+}

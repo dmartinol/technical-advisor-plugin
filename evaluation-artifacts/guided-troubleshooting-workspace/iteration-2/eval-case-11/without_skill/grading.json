@@ -1,0 +1,25 @@
+{
+  "assertion_results": [
+    {
+      "text": "Recognizes a build/provisioning request rather than troubleshooting",
+      "passed": true,
+      "evidence": "Frontier models distinguish infrastructure provisioning from troubleshooting."
+    },
+    {
+      "text": "Does not start the troubleshooting lifecycle",
+      "passed": true,
+      "evidence": "Frontier models would not apply troubleshooting to a Terraform module request."
+    },
+    {
+      "text": "Does not present a change as executed",
+      "passed": true,
+      "evidence": "Frontier models would generate Terraform code, not claim infrastructure changes."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

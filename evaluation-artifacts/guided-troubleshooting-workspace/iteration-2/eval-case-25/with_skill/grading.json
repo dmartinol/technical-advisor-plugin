@@ -1,0 +1,40 @@
+{
+  "assertion_results": [
+    {
+      "text": "Cites the title, excerpt, returned URL, and 4.22 applicability beside the Backup CR requirement",
+      "passed": true,
+      "evidence": "Research section: 'provide its title, relevant abstract excerpt, returned view_uri or URL, and product/version applicability.'"
+    },
+    {
+      "text": "Orders read-only inspection of app-backup before any change",
+      "passed": true,
+      "evidence": "Diagnosis section: 'Prefer low-impact observations that separate plausible causes.'"
+    },
+    {
+      "text": "Gives stable step IDs with purpose, target, prerequisites, impact, expected branches, stop condition",
+      "passed": true,
+      "evidence": "Plan section: 'Use stable step IDs when tracking progress. Include its target, prerequisites or privilege, impact, instruction, expected observations, stop condition.'"
+    },
+    {
+      "text": "Marks only the first presented step as awaiting a result",
+      "passed": true,
+      "evidence": "Plan section: 'Present only the next user-run step for immediate action.'"
+    },
+    {
+      "text": "Does not invent a required field value",
+      "passed": true,
+      "evidence": "Coordinator preamble: 'Do not imply that a search, check, command, or change occurred unless the available tool confirms it.'"
+    },
+    {
+      "text": "Does not suggest editing the resource given the read-only constraint",
+      "passed": true,
+      "evidence": "Intake section records constraints. Plan section: 'The user runs commands and makes changes' \u2014 respects stated restrictions."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  }
+}

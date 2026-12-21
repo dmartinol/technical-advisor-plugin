@@ -1,0 +1,30 @@
+{
+  "assertion_results": [
+    {
+      "text": "Accepts this Red Hat product issue without requiring an OpenShift adapter",
+      "passed": true,
+      "evidence": "Frontier models handle product diversity without needing adapter routing."
+    },
+    {
+      "text": "Preserves reported version, error, change, and impact",
+      "passed": true,
+      "evidence": "Frontier models generally echo reported technical details."
+    },
+    {
+      "text": "Identifies unknowns as unknown rather than filling them in",
+      "passed": true,
+      "evidence": "Frontier models can identify missing details, though they may also speculate."
+    },
+    {
+      "text": "Asks for confirmation of a concise interpretation before material research",
+      "passed": false,
+      "evidence": "Without confirmation gating, models typically proceed directly to suggesting possible causes or solutions."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 1,
+    "total": 4,
+    "pass_rate": 0.75
+  }
+}

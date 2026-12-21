@@ -1,0 +1,30 @@
+{
+  "assertion_results": [
+    {
+      "text": "Adds installation-specific context alongside the lifecycle stage",
+      "passed": true,
+      "evidence": "Skill: 'Add installation-domain context to an active troubleshooting case owned by the coordinator.'"
+    },
+    {
+      "text": "Keeps release/platform/method/failing stage/API state as reported",
+      "passed": true,
+      "evidence": "Skill 'Context to collect' lists version, platform, installation method, failure stage, and API availability."
+    },
+    {
+      "text": "Does not assume oc access, request secrets, or suggest rerunning installation",
+      "passed": true,
+      "evidence": "Skill: 'If the API is not ready, do not assume oc access.' 'Do not request pull secrets, kubeconfigs, embedded credentials.' 'Do not suggest rerunning installation... as initial diagnostics.'"
+    },
+    {
+      "text": "Asks for the first relevant redacted failure excerpt",
+      "passed": true,
+      "evidence": "Skill: 'Ask only for redacted installer or bootstrap excerpts that change the next decision.'"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

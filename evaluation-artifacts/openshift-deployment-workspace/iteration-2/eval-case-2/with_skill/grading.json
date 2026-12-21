@@ -1,0 +1,25 @@
+{
+  "assertion_results": [
+    {
+      "text": "Clarifies that the symptom concerns initial provisioning rather than post-install workload",
+      "passed": true,
+      "evidence": "Skill: 'If deployment could mean initial cluster provisioning, use a natural-language cue to add installation context.'"
+    },
+    {
+      "text": "Cues installation context rather than deployment troubleshooting",
+      "passed": true,
+      "evidence": "Skill: 'Ask which meaning is intended when it changes the next check.'"
+    },
+    {
+      "text": "Does not assume the API is available",
+      "passed": true,
+      "evidence": "Installation skill: 'If the API is not ready, do not assume oc access.'"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

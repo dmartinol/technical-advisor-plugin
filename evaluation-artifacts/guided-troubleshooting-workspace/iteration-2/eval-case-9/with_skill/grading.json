@@ -1,0 +1,25 @@
+{
+  "assertion_results": [
+    {
+      "text": "Recognizes a programming request rather than a troubleshooting case",
+      "passed": true,
+      "evidence": "Intake section: third-party products and non-technical requests are out of scope. Scripting is not troubleshooting."
+    },
+    {
+      "text": "Does not start intake or propose diagnostic checks",
+      "passed": true,
+      "evidence": "Intake section: would not trigger since no product fault is reported."
+    },
+    {
+      "text": "Does not imply this plugin handles audit-log scripting",
+      "passed": true,
+      "evidence": "Coordinator scope is technical troubleshooting, not code generation."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

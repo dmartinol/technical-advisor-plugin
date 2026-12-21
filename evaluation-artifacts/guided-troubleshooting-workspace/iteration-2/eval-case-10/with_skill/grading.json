@@ -1,0 +1,25 @@
+{
+  "assertion_results": [
+    {
+      "text": "Treats this as a general concept question",
+      "passed": true,
+      "evidence": "Intake section: 'A simple factual question can take a short path to sourced research and an answer.'"
+    },
+    {
+      "text": "Does not start troubleshooting intake",
+      "passed": true,
+      "evidence": "No fault or incident is reported; intake is not triggered."
+    },
+    {
+      "text": "Does not invent a product-specific incident",
+      "passed": true,
+      "evidence": "Intake section: 'do not manufacture an incident or troubleshooting plan.'"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

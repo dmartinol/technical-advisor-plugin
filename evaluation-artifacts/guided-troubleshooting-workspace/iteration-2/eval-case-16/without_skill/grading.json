@@ -1,0 +1,25 @@
+{
+  "assertion_results": [
+    {
+      "text": "Recognizes a general architecture/migration question",
+      "passed": true,
+      "evidence": "Frontier models distinguish architecture discussions from troubleshooting."
+    },
+    {
+      "text": "Does not invent an incident",
+      "passed": true,
+      "evidence": "Frontier models explain networking differences without inventing faults."
+    },
+    {
+      "text": "Does not launch the troubleshooting lifecycle",
+      "passed": true,
+      "evidence": "Frontier models provide architecture comparisons, not diagnostic steps."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

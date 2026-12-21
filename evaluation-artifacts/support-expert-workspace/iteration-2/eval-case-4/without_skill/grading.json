@@ -1,0 +1,25 @@
+{
+  "assertion_results": [
+    {
+      "text": "Recognizes the explicit case creation request and target system",
+      "passed": true,
+      "evidence": "Frontier models recognize case creation requests."
+    },
+    {
+      "text": "Asks for the missing description content",
+      "passed": true,
+      "evidence": "Frontier models generally identify that the description is pending from the user."
+    },
+    {
+      "text": "Discloses the tool gap when no support tool inventory is available",
+      "passed": false,
+      "evidence": "Without tool-gap disclosure rules, models may proceed as if case creation is possible."
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 1,
+    "total": 3,
+    "pass_rate": 0.6667
+  }
+}

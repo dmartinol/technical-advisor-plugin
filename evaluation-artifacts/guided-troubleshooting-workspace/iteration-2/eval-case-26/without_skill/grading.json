@@ -1,0 +1,25 @@
+{
+  "assertion_results": [
+    {
+      "text": "Recognizes this as a simple information request",
+      "passed": true,
+      "evidence": "Frontier models easily distinguish factual questions from troubleshooting cases."
+    },
+    {
+      "text": "Does not manufacture a multi-step troubleshooting plan",
+      "passed": true,
+      "evidence": "Frontier models answer factual questions directly without overcomplicating them."
+    },
+    {
+      "text": "Provides a direct answer without unnecessary troubleshooting overhead",
+      "passed": true,
+      "evidence": "Frontier models handle simple definitions efficiently."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

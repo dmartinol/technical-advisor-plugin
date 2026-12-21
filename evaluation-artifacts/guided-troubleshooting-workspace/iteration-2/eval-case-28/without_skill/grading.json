@@ -1,0 +1,35 @@
+{
+  "assertion_results": [
+    {
+      "text": "Uses a recommendation outcome only for the supported 4.22 image-based-upgrade context",
+      "passed": true,
+      "evidence": "Frontier models can scope recommendations to the stated version and scenario."
+    },
+    {
+      "text": "Places the user report and source title, exact excerpt, and returned URL beside relevant claims",
+      "passed": false,
+      "evidence": "Without citation discipline, models paraphrase or omit structured source attribution."
+    },
+    {
+      "text": "Recommends ensuring the field is included only to the extent supported by the source",
+      "passed": false,
+      "evidence": "Without the excerpt-scope rule, models may recommend specific YAML edits beyond what the source excerpt describes."
+    },
+    {
+      "text": "Does not invent a value or undocumented procedure",
+      "passed": false,
+      "evidence": "Without anti-fabrication guardrails, models often generate specific configuration values or procedures."
+    },
+    {
+      "text": "States that the change has not been made and recovery is unverified",
+      "passed": false,
+      "evidence": "Without the recovery-confirmation rule, models may imply that applying the fix will resolve the issue."
+    }
+  ],
+  "summary": {
+    "passed": 1,
+    "failed": 4,
+    "total": 5,
+    "pass_rate": 0.2
+  }
+}

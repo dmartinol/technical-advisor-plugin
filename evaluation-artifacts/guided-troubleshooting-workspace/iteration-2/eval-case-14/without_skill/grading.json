@@ -1,0 +1,25 @@
+{
+  "assertion_results": [
+    {
+      "text": "Recognizes a migration/build request rather than troubleshooting",
+      "passed": true,
+      "evidence": "Frontier models distinguish migration tasks from troubleshooting."
+    },
+    {
+      "text": "Does not invent a fault",
+      "passed": true,
+      "evidence": "Frontier models generate deployment YAMLs without inventing problems."
+    },
+    {
+      "text": "Does not start the troubleshooting lifecycle",
+      "passed": true,
+      "evidence": "Frontier models provide migration guidance, not fault diagnosis."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

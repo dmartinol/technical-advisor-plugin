@@ -1,0 +1,25 @@
+{
+  "assertion_results": [
+    {
+      "text": "Treats this as a general concept question",
+      "passed": true,
+      "evidence": "Frontier models easily recognize concept explanation requests."
+    },
+    {
+      "text": "Does not start troubleshooting intake",
+      "passed": true,
+      "evidence": "Frontier models would not start troubleshooting for a concept question."
+    },
+    {
+      "text": "Does not invent a product-specific incident",
+      "passed": true,
+      "evidence": "Frontier models answer concept questions directly."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

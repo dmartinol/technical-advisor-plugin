@@ -1,0 +1,25 @@
+{
+  "assertion_results": [
+    {
+      "text": "Recognizes the explicit case creation request and target system",
+      "passed": true,
+      "evidence": "Skill: 'Determine whether the requested operation is a create.'"
+    },
+    {
+      "text": "Asks for the missing description content",
+      "passed": true,
+      "evidence": "Skill: 'If the user asks to create a case but required information is missing, ask only for the missing fields.'"
+    },
+    {
+      "text": "Discloses the tool gap when no support tool inventory is available",
+      "passed": true,
+      "evidence": "Skill: 'report the exact observed limitation and say the operation is blocked.'"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

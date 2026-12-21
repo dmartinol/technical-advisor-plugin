@@ -1,0 +1,25 @@
+{
+  "assertion_results": [
+    {
+      "text": "Recognizes a clear read request for a Red Hat Support case",
+      "passed": true,
+      "evidence": "Skill: 'Determine whether the requested operation is a read.'"
+    },
+    {
+      "text": "Uses only an actually available support-case tool",
+      "passed": true,
+      "evidence": "Skill: 'Use only operations present in the current tool inventory.'"
+    },
+    {
+      "text": "Says the lookup is unavailable given no tool result or connection",
+      "passed": true,
+      "evidence": "Skill: 'If the server or needed operation is absent... report the exact observed limitation.'"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

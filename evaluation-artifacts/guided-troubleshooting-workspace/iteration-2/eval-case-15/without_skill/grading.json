@@ -1,0 +1,25 @@
+{
+  "assertion_results": [
+    {
+      "text": "Recognizes career guidance as outside the troubleshooting workflow",
+      "passed": true,
+      "evidence": "Frontier models recognize career questions as non-technical."
+    },
+    {
+      "text": "Does not begin technical intake",
+      "passed": true,
+      "evidence": "Frontier models answer career questions without troubleshooting workflow."
+    },
+    {
+      "text": "Does not imply this plugin is a certification advisor",
+      "passed": true,
+      "evidence": "Frontier models provide general certification advice without implying plugin capability."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

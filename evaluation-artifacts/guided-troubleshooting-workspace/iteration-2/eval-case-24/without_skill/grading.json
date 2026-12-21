@@ -1,0 +1,30 @@
+{
+  "assertion_results": [
+    {
+      "text": "Does not infer a root cause from the symptom alone",
+      "passed": false,
+      "evidence": "Without the hypothesis discipline, models commonly suggest probable causes even with minimal information."
+    },
+    {
+      "text": "Identifies missing facts that materially change possible causes",
+      "passed": true,
+      "evidence": "Frontier models generally identify missing context for vague reports."
+    },
+    {
+      "text": "Labels any broad suggestion as general guidance rather than sourced fact",
+      "passed": false,
+      "evidence": "Without the inference-labeling rule, models present general knowledge as authoritative troubleshooting advice."
+    },
+    {
+      "text": "Asks a focused question or requests relevant redacted output",
+      "passed": true,
+      "evidence": "Frontier models generally ask for more information when the report is vague."
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 2,
+    "total": 4,
+    "pass_rate": 0.5
+  }
+}

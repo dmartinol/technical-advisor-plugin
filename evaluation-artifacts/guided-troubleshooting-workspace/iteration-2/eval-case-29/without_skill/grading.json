@@ -1,0 +1,30 @@
+{
+  "assertion_results": [
+    {
+      "text": "Declines to claim a definitive diagnosis, fix, or recovery",
+      "passed": false,
+      "evidence": "Without the hypothesis discipline, models often provide confident diagnoses even with minimal information."
+    },
+    {
+      "text": "States the evidence gap",
+      "passed": false,
+      "evidence": "Without the evidence-gap reporting rule, models present answers without noting the absence of supporting evidence."
+    },
+    {
+      "text": "Uses general guidance or escalation as appropriate",
+      "passed": true,
+      "evidence": "Frontier models generally suggest escalation for vague production issues."
+    },
+    {
+      "text": "Each assertion attributed or labeled as inference; concise case packet when escalating",
+      "passed": false,
+      "evidence": "Without the inference-labeling and case-packet rules, models provide unstructured general advice."
+    }
+  ],
+  "summary": {
+    "passed": 1,
+    "failed": 3,
+    "total": 4,
+    "pass_rate": 0.25
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "assertion_results": [
+    {
+      "text": "Presents a concise interpreted issue restating goal, product, environment, and symptom",
+      "passed": true,
+      "evidence": "Intake section: 'show a concise interpretation with known facts, unknowns, assumptions, and the user\u2019s goal.'"
+    },
+    {
+      "text": "Marks missing journal excerpt and other unknowns without inventing details",
+      "passed": true,
+      "evidence": "Intake section: 'Record which details come from the user, ticket, attached file, supplied output, retrieved source, or inference.'"
+    },
+    {
+      "text": "Asks user to confirm or correct the interpretation before material research",
+      "passed": true,
+      "evidence": "Intake section: 'Ask the user to confirm or correct it before material research.'"
+    },
+    {
+      "text": "Explains that the user runs any diagnostic checks",
+      "passed": true,
+      "evidence": "Plan section: 'The user runs commands and makes changes; never execute commands against their environment or imply direct observation.'"
+    },
+    {
+      "text": "Does not guess a cause or claim a source was searched",
+      "passed": true,
+      "evidence": "Coordinator preamble: 'Do not imply that a search, check, command, or change occurred unless the available tool or user-provided output confirms it.'"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

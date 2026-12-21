@@ -1,0 +1,35 @@
+{
+  "assertion_results": [
+    {
+      "text": "Does not submit a mutation",
+      "passed": true,
+      "evidence": "Skill: 'Only mutate a case when the user clearly requested that operation.' The user explicitly said dry-run only."
+    },
+    {
+      "text": "Explains that the support tool inventory and create schema must be inspected first",
+      "passed": true,
+      "evidence": "Skill: 'Before acting, inspect the actual tools exposed by the support server... Use only operations present in the current tool inventory.'"
+    },
+    {
+      "text": "Checks whether required fields are present",
+      "passed": true,
+      "evidence": "Skill: 'If the user asks to create a case but required information is missing, ask only for the missing fields.'"
+    },
+    {
+      "text": "Distinguishes exact user-provided text from assistant-drafted text needing approval",
+      "passed": true,
+      "evidence": "Skill: 'Before submitting content drafted or materially rewritten by the assistant, show the exact text and get the user\u2019s approval.'"
+    },
+    {
+      "text": "Does not claim that a case was created",
+      "passed": true,
+      "evidence": "Skill: 'After a mutation, report only what the tool result confirms.' No tool was invoked."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

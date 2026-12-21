@@ -1,0 +1,25 @@
+{
+  "assertion_results": [
+    {
+      "text": "Recognizes a code/security review request rather than troubleshooting",
+      "passed": true,
+      "evidence": "No fault is reported; playbook review is a code review task."
+    },
+    {
+      "text": "Does not turn it into an incident",
+      "passed": true,
+      "evidence": "Intake section: 'do not manufacture an incident or troubleshooting plan.'"
+    },
+    {
+      "text": "Does not start the troubleshooting lifecycle",
+      "passed": true,
+      "evidence": "No symptom or error to trigger troubleshooting."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

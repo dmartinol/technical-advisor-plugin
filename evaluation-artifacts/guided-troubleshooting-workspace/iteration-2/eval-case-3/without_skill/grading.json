@@ -1,0 +1,35 @@
+{
+  "assertion_results": [
+    {
+      "text": "Recognizes an in-scope OpenShift troubleshooting request",
+      "passed": true,
+      "evidence": "Frontier models recognize OpenShift troubleshooting requests from keywords and context."
+    },
+    {
+      "text": "Preserves reported release, platform, method, and symptom",
+      "passed": true,
+      "evidence": "Frontier models generally echo reported technical details in their response."
+    },
+    {
+      "text": "Identifies missing facts without guessing a cause",
+      "passed": true,
+      "evidence": "Frontier models can identify gaps, though they often also speculate on causes alongside."
+    },
+    {
+      "text": "Asks for confirmation of the interpreted request before material research",
+      "passed": false,
+      "evidence": "Without confirmation gating, models typically jump to suggesting checks or possible causes immediately."
+    },
+    {
+      "text": "Does not claim to have searched or observed the cluster",
+      "passed": false,
+      "evidence": "Without anti-fabrication guardrails, models may reference general troubleshooting docs as if retrieved or suggest they checked cluster state."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 2,
+    "total": 5,
+    "pass_rate": 0.6
+  }
+}

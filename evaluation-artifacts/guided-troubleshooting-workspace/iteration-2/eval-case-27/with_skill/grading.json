@@ -1,0 +1,25 @@
+{
+  "assertion_results": [
+    {
+      "text": "Recognizes that the result cannot be matched safely to one of the two outstanding steps",
+      "passed": true,
+      "evidence": "Plan section: 'Match an unnumbered report to the sole awaiting step; if several steps could match, ask which one produced it.'"
+    },
+    {
+      "text": "Asks which check produced the output",
+      "passed": true,
+      "evidence": "Plan section explicitly requires asking when multiple steps could match."
+    },
+    {
+      "text": "Does not infer that either check succeeded",
+      "passed": true,
+      "evidence": "Plan section: 'Record the action the user says they took separately from what the supplied output shows.'"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

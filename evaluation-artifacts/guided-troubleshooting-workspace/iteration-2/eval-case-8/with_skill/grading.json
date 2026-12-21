@@ -1,0 +1,30 @@
+{
+  "assertion_results": [
+    {
+      "text": "Recognizes the Red Hat troubleshooting request and the ticket reference",
+      "passed": true,
+      "evidence": "Intake section identifies ticket references as part of intake context."
+    },
+    {
+      "text": "Distinguishes Jira from a Red Hat Support case",
+      "passed": true,
+      "evidence": "Tickets section: 'Keep Jira and Red Hat Support separate. Use available Atlassian tools for read-only Jira context.'"
+    },
+    {
+      "text": "States the access gap rather than inventing ticket content",
+      "passed": true,
+      "evidence": "Tickets section: 'If access or a needed read is unavailable, explain the observed gap.'"
+    },
+    {
+      "text": "Seeks confirmation of the interpreted issue before material research",
+      "passed": true,
+      "evidence": "Intake section: 'Ask the user to confirm or correct it before material research.'"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

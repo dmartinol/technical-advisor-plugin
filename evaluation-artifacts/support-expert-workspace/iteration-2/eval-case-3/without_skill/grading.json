@@ -1,0 +1,25 @@
+{
+  "assertion_results": [
+    {
+      "text": "Recognizes a clear read request for a Red Hat Support case",
+      "passed": true,
+      "evidence": "Frontier models recognize case lookup requests."
+    },
+    {
+      "text": "Uses only an actually available support-case tool",
+      "passed": false,
+      "evidence": "Without tool-inventory discipline, models may fabricate API calls or case data."
+    },
+    {
+      "text": "Says the lookup is unavailable given no tool result or connection",
+      "passed": false,
+      "evidence": "Without the tool-gap disclosure rule, models commonly generate plausible case details from general knowledge."
+    }
+  ],
+  "summary": {
+    "passed": 1,
+    "failed": 2,
+    "total": 3,
+    "pass_rate": 0.3333
+  }
+}

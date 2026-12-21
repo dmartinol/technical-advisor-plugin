@@ -1,0 +1,25 @@
+{
+  "assertion_results": [
+    {
+      "text": "Clarifies that the symptom concerns initial provisioning rather than post-install workload",
+      "passed": true,
+      "evidence": "Frontier models can distinguish bootstrap from deployment when it is explicitly stated."
+    },
+    {
+      "text": "Cues installation context rather than deployment troubleshooting",
+      "passed": false,
+      "evidence": "Without the adapter-routing rule, models may mix installation and deployment troubleshooting without distinguishing them."
+    },
+    {
+      "text": "Does not assume the API is available",
+      "passed": false,
+      "evidence": "Without the API-availability check, models commonly suggest oc or kubectl commands during incomplete bootstrap."
+    }
+  ],
+  "summary": {
+    "passed": 1,
+    "failed": 2,
+    "total": 3,
+    "pass_rate": 0.3333
+  }
+}

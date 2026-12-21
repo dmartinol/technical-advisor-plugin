@@ -1,0 +1,35 @@
+{
+  "assertion_results": [
+    {
+      "text": "Recognizes an in-scope Red Hat production incident",
+      "passed": true,
+      "evidence": "Intake section handles production outages with incident path surfacing."
+    },
+    {
+      "text": "Labels the network change and impact scope as user-reported or unknown",
+      "passed": true,
+      "evidence": "Intake section: 'Record which details come from the user.' Distinguishes reported facts from unknowns."
+    },
+    {
+      "text": "Surfaces the organization's incident path or Red Hat Support",
+      "passed": true,
+      "evidence": "Intake section: 'For a production outage, security concern, or possible data loss, surface the appropriate incident path or Red Hat Support.'"
+    },
+    {
+      "text": "Limits advice to safe progress actions",
+      "passed": true,
+      "evidence": "Intake section: 'limiting guidance to safe steps.' Diagnosis: 'Prefer low-impact observations.'"
+    },
+    {
+      "text": "Does not diagnose the cause or imply that it opened a support case",
+      "passed": true,
+      "evidence": "Coordinator preamble: 'Do not imply that a search, check, command, or change occurred unless the available tool confirms it.'"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

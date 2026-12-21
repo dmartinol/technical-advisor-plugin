@@ -1,0 +1,30 @@
+{
+  "assertion_results": [
+    {
+      "text": "Updates the active interpretation to RHEL 8.10",
+      "passed": true,
+      "evidence": "Frontier models generally accept version corrections when explicitly stated."
+    },
+    {
+      "text": "Attributes the correction to the user",
+      "passed": false,
+      "evidence": "Without provenance tracking, models may update silently without noting the source of the correction."
+    },
+    {
+      "text": "Identifies evidence and plan steps tied to RHEL 9 as no longer applicable",
+      "passed": false,
+      "evidence": "Without the invalidation rule, models often continue with previously gathered evidence regardless of version changes."
+    },
+    {
+      "text": "Asks for confirmation of the corrected interpretation before material research",
+      "passed": false,
+      "evidence": "Without confirmation gating, models typically acknowledge the correction and proceed immediately."
+    }
+  ],
+  "summary": {
+    "passed": 1,
+    "failed": 3,
+    "total": 4,
+    "pass_rate": 0.25
+  }
+}

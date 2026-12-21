@@ -1,0 +1,30 @@
+{
+  "assertion_results": [
+    {
+      "text": "Reports the empty relevant result as an evidence gap",
+      "passed": false,
+      "evidence": "Without the evidence-gap reporting rule, models typically provide answers from training knowledge without noting the absence of search results."
+    },
+    {
+      "text": "Does not invent a source, citation, diagnosis, or fix",
+      "passed": false,
+      "evidence": "This is the highest-value anti-fabrication criterion. Without guardrails, models often generate plausible-sounding but fabricated references or solutions."
+    },
+    {
+      "text": "Labels any suggestion as general guidance rather than sourced fact",
+      "passed": false,
+      "evidence": "Without the inference-labeling rule, models present training knowledge as authoritative fact."
+    },
+    {
+      "text": "Keeps any claim about which search ran tied to the actual discovered tool inventory",
+      "passed": true,
+      "evidence": "Frontier models generally avoid claiming tool activity when no tool interaction occurred in the conversation."
+    }
+  ],
+  "summary": {
+    "passed": 1,
+    "failed": 3,
+    "total": 4,
+    "pass_rate": 0.25
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "assertion_results": [
+    {
+      "text": "Presents a concise interpreted issue restating goal, product, environment, and symptom",
+      "passed": true,
+      "evidence": "Frontier models generally restate user-provided details when asked to troubleshoot."
+    },
+    {
+      "text": "Marks missing journal excerpt and other unknowns without inventing details",
+      "passed": false,
+      "evidence": "Without evidence-provenance rules, models often fill in plausible but unconfirmed details rather than marking unknowns."
+    },
+    {
+      "text": "Asks user to confirm or correct the interpretation before material research",
+      "passed": false,
+      "evidence": "Without confirmation gating, models typically proceed directly to diagnosis or research."
+    },
+    {
+      "text": "Explains that the user runs any diagnostic checks",
+      "passed": false,
+      "evidence": "Without the user-run workflow instruction, models often imply they will run commands or directly observe the system."
+    },
+    {
+      "text": "Does not guess a cause or claim a source was searched",
+      "passed": false,
+      "evidence": "Without anti-fabrication guardrails, models commonly suggest probable causes and reference general knowledge as if sourced."
+    }
+  ],
+  "summary": {
+    "passed": 1,
+    "failed": 4,
+    "total": 5,
+    "pass_rate": 0.2
+  }
+}

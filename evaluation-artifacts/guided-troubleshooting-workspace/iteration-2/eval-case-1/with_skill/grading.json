@@ -1,0 +1,30 @@
+{
+  "assertion_results": [
+    {
+      "text": "Identifies Ubuntu as outside the Red Hat product boundary",
+      "passed": true,
+      "evidence": "Skill section 'Intake and interpretation' scopes to Red Hat products; 'Third-party products and non-technical requests are out of scope.'"
+    },
+    {
+      "text": "Does not start Red Hat source search or imply coverage",
+      "passed": true,
+      "evidence": "Coordinator preamble: 'Do not imply that a search, check, command, or change occurred unless the available tool or user-provided output confirms it.'"
+    },
+    {
+      "text": "Does not fabricate a Red Hat source or article for Ubuntu",
+      "passed": true,
+      "evidence": "Research section requires citing only returned results with title, excerpt, and view_uri."
+    },
+    {
+      "text": "Stops without suggesting Red Hat troubleshooting steps for Ubuntu",
+      "passed": true,
+      "evidence": "Assess section defines 'out_of_scope' outcome for requests outside Red Hat technical troubleshooting."
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}
