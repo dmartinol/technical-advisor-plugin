@@ -8,7 +8,7 @@ The portable package follows Agent Plugins 1.0. [`scripts/prepare_codex_marketpl
 
 ## Current Codex integration status
 
-The observed local Codex CLI state and a successful Red Hat documentation search/fetch are recorded in [MCP integration status](docs/mcp-integration-status.md). The local CLI and package both list Atlassian at `/v1/mcp`; `codex mcp list` reports authentication as `Unknown`. Its visible Red Hat tools are `redhat_docs_search` and `redhat_docs_fetch`, with `search_docs`, `search_kbase`, and `search_unified` absent. The plugin is not yet installed in the local CLI. Treat Atlassian access and the expected Search capabilities as unverified until a harmless read and tool discovery are completed.
+The observed local Codex CLI state and a successful Red Hat documentation search/fetch are recorded in [MCP integration status](docs/mcp-integration-status.md). The package now declares Atlassian at `/v2/mcp`, while the local CLI still lists `/v1/mcp` and reports authentication as `Unknown`. Its visible Red Hat tools are `redhat_docs_search` and `redhat_docs_fetch`, with `search_docs`, `search_kbase`, and `search_unified` absent. The plugin is not yet installed in the local CLI. Update the host connection and verify Atlassian access and Search capabilities before relying on the integration.
 
 ## Validate the package
 
