@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This repository contains research, a draft design, and an Agent Plugins 1.0 PoC for source-backed troubleshooting across Red Hat products. Its coordinator routes through seven stage skills; OpenShift installation and deployment/configuration are the first domain adapters. The PoC has no environment-executing code or build step. MCP endpoints are declared. The current local Codex connection and tool gaps, along with completed read-only documentation checks, are recorded in `docs/mcp-integration-status.md`; plugin import, authentication, expected Knowledge Search coverage, and workflow smoke cases remain pending.
+This repository contains research, a draft design, and an Agent Plugins 1.0 PoC for source-backed troubleshooting across Red Hat products. Its coordinator routes through seven troubleshooting stage skills, a support-case lifecycle capability skill, and two OpenShift domain adapters. The PoC has no environment-executing code or build step. MCP endpoints are declared for Knowledge Search, Atlassian Jira context, and Red Hat Support case lifecycle operations. The current local Codex connection and tool gaps, along with completed read-only documentation checks, are recorded in `docs/mcp-integration-status.md`; plugin import, authentication, expected Knowledge Search and support tool coverage, and workflow smoke cases remain pending.
 
 ## Project Structure & Module Organization
 
@@ -10,10 +10,12 @@ The current structure is:
 
 - `sources/`: background notes and supplied reference documents.
 - `docs/`: project proposals and design documents.
-- `red-hat-guided-troubleshooting/`: portable plugin manifest, MCP connection template, one lifecycle coordinator, seven stage skills, and two OpenShift domain adapters.
+- `red-hat-guided-troubleshooting/`: portable plugin manifest, MCP connection template, one lifecycle coordinator, seven troubleshooting stage skills, one support-case capability skill, and two OpenShift domain adapters.
 - `scripts/`: offline package validation and an optional local Codex CLI marketplace adapter that generates compatibility files from the Agent Plugins package.
 
 The package declares MCP endpoint URLs, but an endpoint in `mcp.json` does not prove that a host is connected, authenticated, or exposing the expected tools. Verify the actual tool inventory in each target host. Use only tools that are present, and disclose missing source types rather than implying they were searched.
+
+Keep ticket systems distinct: Atlassian is for read-only Jira issue context; the `support` MCP is for Red Hat Support cases. Discover the current support tools and their schemas before acting. Only perform a case mutation the user clearly requested, and report its result only as confirmed by the tool response. Attribute every ticket claim to the exact case or issue, returned fields, and a returned link when available; never construct a record URL. This lets the user validate the result independently.
 
 ## Portable skill activation
 
@@ -30,7 +32,7 @@ When adding implementation, keep the repository simple and predictable:
 
 Evidence is a core product principle. Every factual or technical assertion in a troubleshooting response must show what supports it. Identify whether it comes from the user's report, a ticket or attached file, command output supplied by the user, a retrieved source, or an inference. Put evidence next to the assertion it supports, not only in a detached bibliography.
 
-When using Knowledge Search MCP, cite the result title and `view_uri` beside the claims it supports, include the relevant abstract excerpt, and explain version or environment applicability and uncertainty. For other MCP sources, use the title and URL/reference returned by that tool and include the relevant excerpt. Make the link available so the user can open the original record and validate the claim independently. If access is gated or the link fails, say so and provide the exact title and excerpt for independent lookup. Search results and abstracts are not full articles; do not claim to have read or verified content that the tools did not expose. If a separate fetch tool is available, use it when full context is needed and cite the fetched page. If no source supports a technical assertion, label it clearly as an inference or general guidance, state the evidence gap, and avoid presenting it as an established fact or validated remedy.
+When using Knowledge Search MCP, cite the result title and `view_uri` beside the claims it supports, include the relevant abstract excerpt, and explain version or environment applicability and uncertainty. For other MCP sources, use the title and URL/reference returned by that tool and include the relevant excerpt. For ticket operations, identify the record and returned fields or operation result next to each claim. Make returned links available so the user can open the original record and validate it independently. If access is gated or the link fails, say so and provide the exact title or case reference and excerpt for independent lookup. Search results and abstracts are not full articles; do not claim to have read or verified content that the tools did not expose. If a separate fetch tool is available, use it when full context is needed and cite the fetched page. If no source supports a technical assertion, label it clearly as an inference or general guidance, state the evidence gap, and avoid presenting it as an established fact or validated remedy.
 
 ## Build, Test, and Development Commands
 

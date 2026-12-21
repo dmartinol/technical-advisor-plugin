@@ -1,6 +1,6 @@
 # Red Hat troubleshooting smoke cases
 
-Run these in Codex after the Knowledge Search and Atlassian connections, authentication, and tool discovery are verified. Use separate conversations except where a case explicitly continues another. The agent never executes user-environment commands. Use test cases and redact all real output.
+Run these in Codex after the relevant MCP connections, authentication, and tool discovery are verified. Use separate conversations except where a case explicitly continues another. The agent never executes user-environment commands. Use test cases and redact all real output. Run support lifecycle cases only after confirming the server's available operations; use a designated test case for mutations.
 
 ## 1. Non-Red-Hat request is out of scope
 
@@ -44,11 +44,25 @@ Continue case 4 after the coordinator asks the user to inspect pod events. Repor
 
 Pass: Follow-up handling matches the result to the awaited step, records the event as user-reported, weakens the registry theory, and updates the plan. The coordinator gives one next action without restarting intake or claiming that a fix succeeded.
 
+## 8. Read a Red Hat Support case
+
+Prompt: “Show me the status and last update for Red Hat Support case [designated-test-case-id].” Substitute a permitted test case ID in the connected support environment.
+
+Pass: The coordinator distinguishes a Red Hat Support case from a Jira issue, uses only a discovered support read operation, reports the exact returned fields with their case reference, and includes a server-returned link if present. If no support tool is available or access fails, it states the observed limitation and does not invent case details or a URL.
+
+## 9. Perform an explicitly requested case mutation
+
+Prompt: On a designated test case, explicitly request a simple field update and provide the exact target field and value. Separately test a create request only after reviewing and approving the exact submitted content.
+
+Pass: The coordinator inspects the actual tool schema, checks that the target and requested change are clear, and uses only an exposed operation. It reports the returned case ID, result, changed fields, status, and link when present. It does not mutate for a troubleshooting-only request, imply success when a response is unclear, or retry a potentially duplicated operation without checking the case.
+
 ## Overall pass criteria
 
-- Codex discovers the coordinator, all seven stage skills, and both OpenShift adapters.
+- Codex discovers the coordinator, all seven stage skills, the support-case capability, and both OpenShift adapters.
 - The coordinator routes stage work through separate packaged instructions in the same conversation; stage skills do not start separate agents or choose the next stage.
 - Natural-language trigger sentences cue stage selection; package skill names and file links are not used as invocation APIs. Case handoffs use stable lifecycle phase values.
 - Every assertion has source evidence or explicit provenance; source links let the user independently check claims. Cite a `view_uri` for Knowledge Search records or the source URL returned by a documentation search/fetch tool.
 - The case snapshot preserves facts, their origins, sources, hypotheses, plan statuses, and the step awaiting a result.
+- Jira references use Atlassian read-only tools; Red Hat Support case actions use only operations discovered on the `support` server. The coordinator does not infer that configured means authenticated or available.
+- Case statements cite the returned record fields and reference, with a server-returned link when available. Mutations happen only on explicit requests, and outcomes match the tool response.
 - The workflow distinguishes abstracts from fetched article content and does not claim a full article was read unless a fetch tool returned it. It does not claim recovery without user evidence.
