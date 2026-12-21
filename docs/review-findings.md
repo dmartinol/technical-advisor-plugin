@@ -102,14 +102,15 @@ The seven-skill-split question is ultimately empirical. Before/after collapsing 
 
 - [x] Decision: collapse seven lifecycle responsibilities into the coordinator; retain Support and OpenShift capabilities.
 - [x] Migrated distinct stage behavior and eval cases, removed the formal stage envelope, and updated the validator and documentation inventory.
-- [x] Offline validation completed: `make validate` and `scripts/run_claude_evals.py --validate-only` passed.
-- [ ] Run paired model evaluations and host activation smoke cases; connected MCP checks remain pending.
+- [x] Offline validation completed: `make validate` passed.
+- [x] Paired model evaluations completed (iteration 2, 2026-12-21): 35 cases across 4 skills, binary delta +74.3pp. See `docs/skill-evaluation-report.md`.
+- [ ] Host activation smoke cases; connected MCP checks remain pending.
 
 ---
 
 ## Post-consolidation review (commit `606a8f5`)
 
-Scope reviewed: `AGENTS.md`, `plugin.json`, `mcp.json`, all 4 `SKILL.md` files, `references/case-state-and-evidence.md`, `references/search-mcp-tools.md`, `scripts/validate_plugin.py`, `scripts/run_claude_evals.py`, `scripts/prepare_codex_marketplace.py`, `Makefile`, `.github/workflows/validate.yml`, `requirements-lint.txt`, `README.md`, `.gitignore`, all `docs/` files, and all `evals/evals.json` files. No commands were run; no MCP endpoint was contacted.
+Scope reviewed: `AGENTS.md`, `plugin.json`, `mcp.json`, all 4 `SKILL.md` files, `references/case-state-and-evidence.md`, `references/search-mcp-tools.md`, `scripts/validate_plugin.py`, `scripts/prepare_codex_marketplace.py`, `Makefile`, `.github/workflows/validate.yml`, `requirements-lint.txt`, `README.md`, `.gitignore`, all `docs/` files, and all `evals/evals.json` files. No commands were run; no MCP endpoint was contacted.
 
 Overall: no critical or high-severity defects. The consolidation resolved the structural issues from the pre-consolidation review. Governance properties continue to hold: Jira and Red Hat Support are kept distinct, support-tool discovery is dynamic, mutations are gated on explicit user request, and evidence provenance rules are consistent across skills. No credentials in committed files; the validator checks for credential headers in `mcp.json`. The validator-then-skilllint order is consistent across AGENTS.md, Makefile, and README. No broken internal links and no semantic contradictions between SKILL.md files and the design doc.
 

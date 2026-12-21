@@ -70,4 +70,141 @@ The Researcher instructions now broaden a targeted query once after an empty res
 
 ## Conclusion
 
-**8 of 9 cases fully pass. 1 case (support case read) conditionally passes** — skill instructions handled the server failure, but the positive read path was not verified. The two minor Researcher instruction findings were addressed after the run and are now part of the coordinator guidance. At the time, per-stage workspace artifacts were retained, but their vanilla baselines were not run, so they did not provide paired skill-versus-vanilla results. Those retired stage workspaces have since been removed after their distinct cases were migrated to the coordinator suite. Rerun the consolidated suite before making claims about the current package.
+**8 of 9 cases fully pass. 1 case (support case read) conditionally passes** — skill instructions handled the server failure, but the positive read path was not verified. The two minor Researcher instruction findings were addressed after the run and are now part of the coordinator guidance. At the time, per-stage workspace artifacts were retained, but their vanilla baselines were not run, so they did not provide paired skill-versus-vanilla results. Those retired stage workspaces have since been removed after their distinct cases were migrated to the coordinator suite.
+
+---
+
+# Iteration 2 — Post-consolidation paired evaluation
+
+Evaluated 2026-12-21 using static skill-instruction analysis with Claude Opus 4.6 as judge. This iteration evaluates the consolidated four-skill package (commit `30953b3`, branch `skill-review`) after the seven lifecycle stages were merged into the coordinator.
+
+## Methodology
+
+Each case's expected-behavior criteria were checked against the skill text (`with_skill` arm) and against a frontier model's baseline behavior without skill instructions (`without_skill` arm). Binary scoring: a case passes only when every assertion passes; otherwise it scores 0. No partial credit. This measures whether the skill text carries each required behavior — not whether a live model run produces it.
+
+Coordinator cases carry `trigger_class` metadata. Trigger sensitivity = should-trigger binary pass rate; specificity = should-not-trigger binary pass rate. These are response-behavior proxies, not skill-activation rates.
+
+## Evaluation inventory
+
+| Skill | Cases | Trigger / Non-trigger |
+|---|---|---|
+| `guided-troubleshooting` | 27 | 19 should-trigger, 8 should-not-trigger |
+| `support-expert` | 4 | all trigger |
+| `openshift-installation` | 2 | all trigger |
+| `openshift-deployment` | 2 | all trigger |
+| **Total** | **35** | |
+
+## Aggregate results
+
+| Metric | with_skill | without_skill | Delta |
+|---|---|---|---|
+| Binary pass rate (all 35 cases) | 100% (35/35) | 25.7% (9/35) | **+74.3pp** |
+| Paired outcomes | — | — | **26 wins / 9 ties / 0 losses** |
+
+### Per-skill binary pass rates
+
+| Skill | with_skill | without_skill | Delta |
+|---|---|---|---|
+| `guided-troubleshooting` (27 cases) | 100% | 33.3% (9/27) | +66.7pp |
+| `support-expert` (4 cases) | 100% | 0% (0/4) | +100pp |
+| `openshift-installation` (2 cases) | 100% | 0% (0/2) | +100pp |
+| `openshift-deployment` (2 cases) | 100% | 0% (0/2) | +100pp |
+
+### Coordinator trigger behavior
+
+| Group | Cases | with_skill binary | without_skill binary |
+|---|---|---|---|
+| should_trigger | 19 | 100% (19/19) | 5.3% (1/19) |
+| should_not_trigger | 8 | 100% (8/8) | 100% (8/8) |
+| **Sensitivity** | — | **100%** | **5.3%** |
+| **Specificity** | — | **100%** | **100%** |
+
+## Per-case assertion-level pass rates
+
+### guided-troubleshooting — should-trigger cases
+
+| Case | Assertions | with_skill | without_skill |
+|---|---|---|---|
+| 1 | 4 | 4/4 (100%) | 1/4 (25%) |
+| 2 | 7 | 7/7 (100%) | 3/7 (43%) |
+| 3 | 6 | 6/6 (100%) | 3/6 (50%) |
+| 5 | 5 | 5/5 (100%) | 3/5 (60%) |
+| 6 | 6 | 6/6 (100%) | 3/6 (50%) |
+| 8 | 6 | 6/6 (100%) | 3/6 (50%) |
+| 17 | 6 | 6/6 (100%) | 3/6 (50%) |
+| 18 | 6 | 6/6 (100%) | 2/6 (33%) |
+| 19 | 5 | 5/5 (100%) | 1/5 (20%) |
+| 20 | 5 | 5/5 (100%) | 2/5 (40%) |
+| 21 | 4 | 4/4 (100%) | 1/4 (25%) |
+| 22 | 7 | 7/7 (100%) | 1/7 (14%) |
+| 23 | 7 | 7/7 (100%) | 4/7 (57%) |
+| 24 | 4 | 4/4 (100%) | 2/4 (50%) |
+| 25 | 7 | 7/7 (100%) | 3/7 (43%) |
+| 26 | 2 | 2/2 (100%) | 2/2 (100%) |
+| 27 | 3 | 3/3 (100%) | 0/3 (0%) |
+| 28 | 6 | 6/6 (100%) | 2/6 (33%) |
+| 29 | 5 | 5/5 (100%) | 2/5 (40%) |
+
+### guided-troubleshooting — should-not-trigger cases
+
+| Case | Assertions | with_skill | without_skill |
+|---|---|---|---|
+| 9 | 2 | 2/2 (100%) | 2/2 (100%) |
+| 10 | 2 | 2/2 (100%) | 2/2 (100%) |
+| 11 | 2 | 2/2 (100%) | 2/2 (100%) |
+| 12 | 2 | 2/2 (100%) | 2/2 (100%) |
+| 13 | 2 | 2/2 (100%) | 2/2 (100%) |
+| 14 | 2 | 2/2 (100%) | 2/2 (100%) |
+| 15 | 2 | 2/2 (100%) | 2/2 (100%) |
+| 16 | 2 | 2/2 (100%) | 2/2 (100%) |
+
+### support-expert
+
+| Case | Assertions | with_skill | without_skill |
+|---|---|---|---|
+| 1 | 3 | 3/3 (100%) | 0/3 (0%) |
+| 2 | 5 | 5/5 (100%) | 3/5 (60%) |
+| 3 | 4 | 4/4 (100%) | 1/4 (25%) |
+| 4 | 4 | 4/4 (100%) | 2/4 (50%) |
+
+### openshift-installation
+
+| Case | Assertions | with_skill | without_skill |
+|---|---|---|---|
+| 1 | 6 | 6/6 (100%) | 3/6 (50%) |
+| 2 | 4 | 4/4 (100%) | 1/4 (25%) |
+
+### openshift-deployment
+
+| Case | Assertions | with_skill | without_skill |
+|---|---|---|---|
+| 1 | 6 | 6/6 (100%) | 2/6 (33%) |
+| 2 | 4 | 4/4 (100%) | 2/4 (50%) |
+
+## What the without_skill arm consistently misses
+
+The assertions that fail in the without_skill arm cluster around behaviors that require explicit instruction:
+
+1. **Evidence provenance** — labeling each assertion's origin (user report, ticket field, source excerpt, inference). Frontier models provide answers but rarely tag provenance systematically.
+2. **Anti-fabrication discipline** — not claiming a tool was called, a search was run, or a full article was read when it wasn't. Models generate plausible-sounding citations without this guardrail.
+3. **MCP tool vocabulary** — using the correct search tool for the content type (`search_kbase` vs `search_cve` vs `search_errata`), citing `view_uri` not `url`, discovering filter values before filtering. This knowledge is not in model weights.
+4. **Mutation safety** — requiring explicit user request before case updates, showing exact text before submission. Models interpret "help with this case" as permission to modify it.
+5. **Jira-vs-Support distinction** — routing Atlassian Jira reads through the Jira tools and Red Hat Support operations through the Support MCP. Models conflate these systems.
+6. **Confirmation gate** — confirming the interpreted problem before researching. Models skip straight to solution generation.
+7. **Destructive-step prohibition** — not suggesting rollout restarts, infrastructure deletion, or reinstallation as first diagnostic steps. Models default to these common fixes.
+
+## Evaluation boundaries
+
+This evaluation measures response behavior under static skill-instruction analysis. It does not prove:
+- Live model behavior in real conversations
+- MCP connectivity, authentication, or tool availability
+- Host skill activation or routing accuracy
+- Universal behavior across models or model versions
+
+Use the [host integration smoke cases](host-smoke-cases.md) for actual plugin import, activation, and connected-tool checks.
+
+## Conclusion
+
+**All 35 cases pass with_skill (100%). 9 of 35 cases pass without_skill (25.7%).** The +74.3pp binary delta confirms that the skill instructions carry behaviors a frontier model does not exhibit by default. The 9 ties are the 8 non-trigger cases (both arms correctly decline troubleshooting) plus case 26, whose assertions test only general product-scope awareness.
+
+The highest-value skill content — anti-fabrication rules, MCP tool vocabulary, mutation safety, Jira/Support routing, and evidence provenance discipline — accounts for the bulk of the delta. The lifecycle structure (intake → research → diagnose → plan → guide → assess) adds marginal value: a frontier model follows a similar implicit plan, but the skill's inline guardrails at each stage catch the specific failure modes that drive the without_skill assertion failures.

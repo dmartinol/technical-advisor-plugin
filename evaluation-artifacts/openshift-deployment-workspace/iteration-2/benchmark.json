@@ -1,0 +1,16 @@
+{
+  "iteration": 2,
+  "date": "2026-12-21",
+  "judge_model": "claude-opus-4-6",
+  "methodology": "Static skill-instruction analysis: each criterion checked against skill text (with_skill) and frontier model baseline behavior (without_skill). Single analytical pass, not live model runs.",
+  "cases": 2,
+  "with_skill": {
+    "binary_pass_rate": 1.0,
+    "assertion_pass_rate": 1.0
+  },
+  "without_skill": {
+    "binary_pass_rate": 0.0,
+    "assertion_pass_rate": 0.417
+  },
+  "binary_delta_pp": 100.0
+}

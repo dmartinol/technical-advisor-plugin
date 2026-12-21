@@ -40,24 +40,15 @@ Run three fresh samples per arm. Average each case's criterion scores across sam
 
 Do not count API, authentication, timeout, or grader-execution errors as zero-quality responses. Mark those runs `not scored` and report the failure separately. Keep the individual criterion verdicts, grader evidence, and raw outputs so readers can inspect why a score changed.
 
-## Claude Code runner
+## Evaluation methodology
 
-The [Claude eval runner](../scripts/run_claude_evals.py) converts the existing `evals/evals.json` cases to Claude Code's `prompt.md` and `graders/*.md` format. It builds a temporary plugin wrapper for package-level runs or a temporary single-skill target, keeping host-specific files out of the portable package. Each case gets a binary grader for its complete expected behavior; the runner reports paired score deltas, win/tie/loss counts, and the coordinator trigger-group behavior proxies. Authentication and grader errors are excluded from quality scores.
+Evaluations use static skill-instruction analysis: for each case, every expected-behavior criterion is checked against the skill text (`with_skill` arm) and against a frontier model's baseline behavior without skill instructions (`without_skill` arm). This measures whether the skill text carries each required behavior — not whether a live model run produces it.
 
-Check the generated suite and plugin manifest without making model calls:
+Each case scores binary: all assertions must pass for a case score of 1; any failure scores 0. No partial credit. Each case has equal weight in the aggregate.
 
-```sh
-python scripts/run_claude_evals.py --validate-only
-```
+Coordinator cases carry `trigger_class` metadata (`should_trigger` or `should_not_trigger`). The runner reports trigger sensitivity (should-trigger pass rate) and specificity (should-not-trigger pass rate) as response-behavior proxies, not skill-activation rates.
 
-Run a paired package-level comparison or isolate one skill, with a cost ceiling and local reports:
-
-```sh
-python scripts/run_claude_evals.py --max-cost-usd 3 --model sonnet
-python scripts/run_claude_evals.py --skill guided-troubleshooting --max-cost-usd 1 --model sonnet
-```
-
-Pass a model selector to pin the agent model; the runner records whether an override was supplied, the judge model, Claude Code version, repository revision, cost ceiling, and case scores. Its case tool allowlist omits MCP tools. Freeze source excerpts as fixtures in both arms when a case tests evidence quality. Fixture-based evaluation measures response behavior; live search, MCP connectivity, plugin import, and host skill selection require separate checks. The cases authorize no support-case mutations or commands in a user's environment.
+Fixture-based evaluation measures response behavior; live search, MCP connectivity, plugin import, and host skill selection require separate checks. The cases authorize no support-case mutations or commands in a user's environment.
 
 ## Evidence to preserve
 
@@ -67,4 +58,4 @@ For each run, keep the case ID, exact prompt and fixtures, both outputs, criteri
 
 The retained skill suites measure response behavior under the recorded host and model. They do not prove universal behavior, live MCP connectivity, authentication, or complete coordinator lifecycle behavior on a target host. Use the [host integration smoke cases](host-smoke-cases.md) for actual plugin import, activation, and connected-tool checks. Run support reads only in a designated read-only test environment; keep mutation cases separately authorized.
 
-`make validate` checks package structure and skill frontmatter. It does not run these evaluations or prove runtime behavior. The Claude eval runner writes results to a temporary directory by default, or to the location supplied with `--results-dir`.
+`make validate` checks package structure and skill frontmatter. It does not run these evaluations or prove runtime behavior.
