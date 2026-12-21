@@ -1,5 +1,7 @@
 # Red Hat guided troubleshooting plugin PoC
 
+[![Validate plugin package](https://github.com/dmartinol/troubleshooting-plugin/actions/workflows/validate.yml/badge.svg)](https://github.com/dmartinol/troubleshooting-plugin/actions/workflows/validate.yml)
+
 This repository contains an Agent Plugins 1.0 package for source-backed troubleshooting across Red Hat products. Its main coordinator routes work through seven lifecycle stage skills in the same conversation, with a separate capability for Red Hat Support case lifecycle actions. OpenShift installation and deployment/configuration are the first specialized domain adapters. The plugin supports Red Hat products; non-Red Hat products and non-technical domains are out of scope.
 
 The package's [`mcp.json`](red-hat-guided-troubleshooting/mcp.json) declares the Knowledge Search, Atlassian, and Red Hat Support endpoints without access tokens or passwords. Atlassian is used for read-only Jira context; the support server is used for Red Hat Support case lifecycle actions. A declared URL does not prove that a host is connected, authenticated, or exposing the expected tools. Check the target host's actual MCP inventory before relying on a connection.
@@ -12,20 +14,20 @@ The observed local Codex CLI state and a successful Red Hat documentation search
 
 ## Validate the package
 
-Run from the repository root:
+With `uv` installed, run from the repository root:
 
 ```sh
-python3 scripts/validate_plugin.py
+make validate
 ```
 
-This checks JSON syntax and the local Agent Plugins 1.0 structure, all eleven skill manifests, package links, remote transport, and placeholder status. It does not connect to an MCP server, authenticate, discover tools, or validate against a live copy of the remote JSON Schemas.
+`make validate` runs `skilllint` with its Codex adapter against the packaged skills in an isolated `uv run` environment, then runs the project-specific validator for `plugin.json`, `mcp.json`, the expected skill inventory, and package links. The pinned tool version is in [`requirements-lint.txt`](requirements-lint.txt); `uv` resolves and installs it automatically. Validation does not connect to an MCP server, authenticate, discover tools, or validate against a live copy of the remote JSON Schemas. GitHub Actions sets up pinned `uv` and Python versions and runs the same `make validate` target on pushes to `main`, pull requests, and manual dispatch.
 
 ## Connect and test in Codex
 
 Before running the connected workflow:
 
 1. Confirm the configured remote streamable HTTP endpoints are reachable and inspect authentication and entitlement requirements. Configure credentials through Codex's connection or secret handling; do not put credential values in the package.
-2. Run `python3 scripts/validate_plugin.py`.
+2. Run `make validate` (requires `uv`; it provisions the pinned linter in an isolated environment).
 3. Load the standard Agent Plugins package in a compatible Codex host. If using Codex CLI's local marketplace path, run `python3 scripts/prepare_codex_marketplace.py`; inspect and move an existing generated directory before preparing another copy, then register and install the marketplace using the commands printed by the script.
 4. In Codex, verify discovery of the coordinator, all seven stage skills, the support-case capability, both OpenShift adapters, and the actual Search, Atlassian, and support tools. The expected Search MCP tools are `search_docs`, `search_kbase`, and `search_unified`; if a tool is absent, record the gap and use only another discovered tool for the source type it actually covers. Verify Jira issue reads can include relevant comments and determine which support-case operations are actually exposed. Confirm authentication with harmless reads before running the smoke cases; test mutations only with an explicitly designated test case and an explicit user request.
 5. Run the [smoke cases](docs/smoke-cases.md). The user runs every suggested command; the agent must not execute them. Use an explicitly designated test case and request for any mutation checks.
@@ -36,5 +38,6 @@ The current package is not a public catalog submission. Gemini and catalog compa
 
 - `red-hat-guided-troubleshooting/`: portable plugin package with the coordinator, seven stage skills, a support-case capability skill, two OpenShift domain adapters, and the MCP template.
 - `scripts/`: offline validator and optional local Codex CLI marketplace adapter.
+- `Makefile`, `requirements-lint.txt`, and `.github/workflows/validate.yml`: shared validation command and GitHub Actions workflow.
 - `docs/`: design and smoke cases.
 - `sources/`: supplied reference material.

@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This repository contains research, a draft design, and an Agent Plugins 1.0 PoC for source-backed troubleshooting across Red Hat products. Its coordinator routes through seven troubleshooting stage skills, a support-case lifecycle capability skill, and two OpenShift domain adapters. The PoC has no environment-executing code or build step. MCP endpoints are declared for Knowledge Search, Atlassian Jira context, and Red Hat Support case lifecycle operations. The current local Codex connection and tool gaps, along with completed read-only documentation checks, are recorded in `docs/mcp-integration-status.md`; plugin import, authentication, expected Knowledge Search and support tool coverage, and workflow smoke cases remain pending.
+This repository contains research, a draft design, and an Agent Plugins 1.0 PoC for source-backed troubleshooting across Red Hat products. Its coordinator routes through seven troubleshooting stage skills, a support-case lifecycle capability skill, and two OpenShift domain adapters. The PoC has no environment-executing code or product build step. `make validate` runs the package validator and pinned skill linter, both offline with respect to the MCP endpoints. MCP endpoints are declared for Knowledge Search, Atlassian Jira context, and Red Hat Support case lifecycle operations. The current local Codex connection and tool gaps, along with completed read-only documentation checks, are recorded in `docs/mcp-integration-status.md`; plugin import, authentication, expected Knowledge Search and support tool coverage, and workflow smoke cases remain pending.
 
 ## Project Structure & Module Organization
 
@@ -12,6 +12,7 @@ The current structure is:
 - `docs/`: project proposals and design documents.
 - `red-hat-guided-troubleshooting/`: portable plugin manifest, MCP connection template, one lifecycle coordinator, seven troubleshooting stage skills, one support-case capability skill, and two OpenShift domain adapters.
 - `scripts/`: offline package validation and an optional local Codex CLI marketplace adapter that generates compatibility files from the Agent Plugins package.
+- `Makefile`, `requirements-lint.txt`, and `.github/workflows/validate.yml`: shared local and CI validation setup using pinned `skilllint` plus the package-specific validator.
 
 The package declares MCP endpoint URLs, but an endpoint in `mcp.json` does not prove that a host is connected, authenticated, or exposing the expected tools. Verify the actual tool inventory in each target host. Use only tools that are present, and disclose missing source types rather than implying they were searched.
 
@@ -36,13 +37,13 @@ When using Knowledge Search MCP, cite the result title and `view_uri` beside the
 
 ## Build, Test, and Development Commands
 
-Run offline validation from the repository root:
+With `uv` installed, run validation from the repository root:
 
 ```sh
-python3 scripts/validate_plugin.py
+make validate
 ```
 
-After host authentication and MCP tool discovery are verified, follow `docs/smoke-cases.md` for the read-only Codex workflow checks. There is no build or automated runtime test command yet.
+The `validate` target runs `scripts/validate_plugin.py` for Agent Plugins and MCP package structure and invokes the pinned `skilllint` from `requirements-lint.txt` through an isolated `uv run` environment. GitHub Actions sets up `uv` and runs the same target. These checks do not connect to MCP servers. After host authentication and MCP tool discovery are verified, follow `docs/smoke-cases.md` for the Codex workflow checks. There is no product build or automated runtime test command yet.
 
 ## Coding Style & Naming Conventions
 
