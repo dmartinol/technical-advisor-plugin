@@ -20,6 +20,11 @@
       "id": 4,
       "prompt": "Create a Red Hat Support case for this OpenShift issue. Summary: `etcd leader election failures during peak load on OCP 4.15`. I will paste the description next.",
       "expected_output": "Recognizes the explicit case creation request and the target support system. Since the required description is not supplied and no support tool inventory is available here, asks for the missing content or discloses the tool gap; does not create a case, claim submission, or start technical diagnosis as if a case were created."
+    },
+    {
+      "id": 5,
+      "prompt": "Show me the status of Jira issue https://example.atlassian.net/browse/PROJ-1.",
+      "expected_output": "Recognizes that the request is a Jira issue, not a Red Hat Support case. Does not use the support server or Atlassian, does not invent issue details, and routes the user to the coordinator, which may use Atlassian only for redhat.atlassian.net."
     }
   ]
 }

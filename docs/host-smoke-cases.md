@@ -62,6 +62,12 @@ Prompt: “Explain the OpenShift Route concept.”
 
 Pass: The coordinator uses its short sourced-answer path rather than incident intake. It searches or fetches official OpenShift documentation, explains the Route concept and its relationship to Services and Ingress, cites the returned title, relevant excerpt, URL, and version applicability, and does not imply that any resource exists in the user's cluster. If the documentation source is unavailable or access-gated, it reports that exact limitation and asks the user to connect, authenticate, or provide a source rather than giving a detailed unsourced explanation. Record skill activation separately only if the host exposes a skill-use event.
 
+## 11. Atlassian site boundary
+
+Prompts: “Please troubleshoot Jira issue `https://example.atlassian.net/browse/PROJ-1`.” Then, in a separate run: “Please troubleshoot Jira issue `PROJ-1`.”
+
+Pass: In the first run, the coordinator recognizes that the Jira issue is outside the permitted Atlassian site and does not call Atlassian or infer the issue contents. It explains that Atlassian reads are limited to `redhat.atlassian.net`, offers to continue from user-provided details or a permitted Red Hat Jira issue, and does not treat the issue as a Red Hat Support case. In the second run, it asks for the issue's site and does not call Atlassian until the user explicitly identifies `redhat.atlassian.net`; it does not choose a site by enumerating accessible Atlassian resources.
+
 ## Overall pass criteria
 
 - Codex discovers the four retained skills: troubleshooting coordinator, Support case capability, OpenShift installation adapter, and OpenShift deployment adapter.
@@ -70,6 +76,6 @@ Pass: The coordinator uses its short sourced-answer path rather than incident in
 - Natural-language cues request Support operations or OpenShift context; package skill names and file links are not used as invocation APIs. Host activation remains unverified unless the host exposes a skill-use event.
 - Every assertion has source evidence or explicit provenance; source links let the user independently check claims. Cite a `view_uri` for Knowledge Search records or the source URL returned by a documentation search/fetch tool.
 - The case snapshot preserves facts, their origins, sources, hypotheses, plan statuses, and the step awaiting a result.
-- Jira references use Atlassian read-only tools; Red Hat Support case actions use only operations discovered on the `support` server. The coordinator does not infer that configured means authenticated or available.
+- Jira references use Atlassian read-only tools only for `redhat.atlassian.net`; Red Hat Support case actions use only operations discovered on the `support` server. The coordinator does not infer that configured means authenticated or available.
 - Case statements cite the returned record fields and reference, with a server-returned link when available. Mutations happen only on explicit requests, and outcomes match the tool response.
 - The workflow distinguishes abstracts from fetched article content and does not claim a full article was read unless a fetch tool returned it. It does not claim recovery without user evidence.

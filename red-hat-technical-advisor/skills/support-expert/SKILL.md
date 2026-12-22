@@ -5,7 +5,7 @@ description: Use for standalone requests to read or manage a Red Hat Support cas
 
 # Red Hat support case lifecycle
 
-Handle only Red Hat Support case lifecycle actions through the configured `support` MCP server. For standalone case operations, this skill is the entry point. During technical troubleshooting, the coordinator may request relevant case context or route a clearly requested case operation here. The coordinator owns troubleshooting decisions and outcomes. A Jira issue belongs to Atlassian and is not a Red Hat Support case.
+Handle only Red Hat Support case lifecycle actions through the configured `support` MCP server. For standalone case operations, this skill is the entry point. During technical troubleshooting, the coordinator may request relevant case context or route a clearly requested case operation here. The coordinator owns troubleshooting decisions and outcomes. A Jira issue belongs to Atlassian and is not a Red Hat Support case; do not use Atlassian here. If a Jira reference is supplied, route it to the coordinator, which may use Atlassian only after the user explicitly identifies the Red Hat site `redhat.atlassian.net`.
 
 ## Discover the available operations
 

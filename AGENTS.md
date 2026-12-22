@@ -16,7 +16,7 @@ The current structure is:
 
 The package declares MCP endpoint URLs, but an endpoint in `mcp.json` does not prove that a host is connected, authenticated, or exposing the expected tools. Verify the actual tool inventory in each target host. Use only tools that are present, and disclose missing source types rather than implying they were searched.
 
-Keep ticket systems distinct: Atlassian is for read-only Jira issue context; the `support` MCP is for Red Hat Support cases. Discover the current support tools and their schemas before acting. Only perform a case mutation the user clearly requested, and report its result only as confirmed by the tool response. Attribute every ticket claim to the exact case or issue, returned fields, and a returned link when available; never construct a record URL. This lets the user validate the result independently.
+Keep ticket systems and sites distinct: Atlassian is for read-only Jira issue context only when the user explicitly identifies `redhat.atlassian.net` with an issue URL or site/cloud ID; never use it for another site, to infer a target from a bare issue key, or for Red Hat Support case operations. The `support` MCP is for Red Hat Support cases. Discover the current support tools and their schemas before acting. Only perform a case mutation the user clearly requested, and report its result only as confirmed by the tool response. Attribute every ticket claim to the exact case or issue, returned fields, and a returned link when available; never construct a record URL. This lets the user validate the result independently.
 
 ## Portable skill activation
 
