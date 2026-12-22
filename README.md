@@ -41,7 +41,7 @@ Load the archive for one Claude Code session with:
 claude --plugin-dir dist/claude/red-hat-technical-advisor.zip
 ```
 
-Packaging and strict validation do not connect to, authenticate with, or discover tools from the declared MCP servers. GitHub Actions runs `make claude-plugin` on pushes to `main`, pull requests, manual dispatches, and published releases. Every run uploads `red-hat-technical-advisor.zip` as the `red-hat-technical-advisor-plugin` Actions artifact; a published release also attaches the same ZIP to the release. Actions artifacts use a seven-day retention period, while release assets remain available with the release.
+Packaging and strict validation do not connect to, authenticate with, or discover tools from the declared MCP servers. GitHub Actions runs `make claude-plugin` on pushes to `main`, pull requests, manual dispatches, and published releases. Every run uploads `red-hat-technical-advisor.zip` as the `red-hat-technical-advisor-plugin` Actions artifact. Pushes to `main` also update the rolling `latest` GitHub release, and a published release attaches the same ZIP to its tag. Actions artifacts use a seven-day retention period, while release assets remain available with the release.
 
 ## Connect and test in Codex
 

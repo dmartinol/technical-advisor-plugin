@@ -51,7 +51,7 @@ To generate the Claude Code compatibility package and ZIP, run:
 make claude-plugin
 ```
 
-The target depends on `validate`, reads only `red-hat-technical-advisor/`, writes to ignored `dist/claude/`, and runs `claude plugin validate --strict` before publishing the expanded directory and archive. GitHub Actions invokes this target on pushes to `main`, pull requests, manual dispatches, and published releases; every run uploads the ZIP as an Actions artifact, and published releases also attach it as a release asset. Packaging and strict validation do not connect to the declared MCP servers.
+The target depends on `validate`, reads only `red-hat-technical-advisor/`, writes to ignored `dist/claude/`, and runs `claude plugin validate --strict` before publishing the expanded directory and archive. GitHub Actions invokes this target on pushes to `main`, pull requests, manual dispatches, and published releases; every run uploads the ZIP as an Actions artifact, pushes to `main` also update the rolling `latest` release, and published releases attach the same ZIP to their release. Packaging and strict validation do not connect to the declared MCP servers.
 
 ## Coding Style & Naming Conventions
 
