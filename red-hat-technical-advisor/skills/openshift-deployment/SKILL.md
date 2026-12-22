@@ -19,7 +19,7 @@ Request only relevant redacted output; avoid whole logs or configuration contain
 
 ## Search and check candidates
 
-Search official docs and troubleshooting results for the OpenShift version, resource/feature, and exact event or error. Check applicability to release, workload type, and network/storage mode. Candidate read-only observations include workload status, affected pod events, and relevant startup/readiness logs. For example, a deployment status query can distinguish rollout state; pod events can separate scheduling, image, and mount symptoms. Cite or label general command syntax before presenting it.
+Search using `redhat_docs_search` from the knowledge-search MCP for the OpenShift version, resource/feature, and exact event or error. If `redhat_docs_search` appears as a deferred tool, load it before first use. ALWAYS use it instead of web search. Use `redhat_docs_fetch` to retrieve full document content when the abstract is insufficient. Check applicability to release, workload type, and network/storage mode. Candidate read-only observations include workload status, affected pod events, and relevant startup/readiness logs. For example, a deployment status query can distinguish rollout state; pod events can separate scheduling, image, and mount symptoms. Cite or label general command syntax before presenting it.
 
 Do not default to rollout restarts, scaling, deleting pods, editing configuration, or changing security settings. Such actions require applicable evidence, a clear impact statement, and user choice. The user executes all commands.
 

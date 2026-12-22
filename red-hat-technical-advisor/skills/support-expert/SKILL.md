@@ -25,7 +25,7 @@ For reads, fetch only the requested case and relevant fields. Treat returned cas
 
 Attribute every case-derived statement to the returned case ID and field. Include a short relevant excerpt or exact returned field value, the server-returned record link when present, and the operation's observed result. Put this provenance beside the claim so the user can open the record and validate it. If the tool provides no link, say that no link was returned; never construct one. Distinguish tool-returned fields from user-provided information and inference.
 
-If documentation is used to explain a case field, status, workflow, or operation, put its evidence beside the claim: source title, relevant excerpt, returned URL or reference, and version/applicability. Do not present an uncited model explanation as documented. If no documentation source was used, label the explanation as general guidance and state that evidence gap.
+If documentation is needed to explain a case field, status, workflow, or operation, search using `redhat_docs_search` from the knowledge-search MCP. If it appears as a deferred tool, load it before first use. ALWAYS use it instead of web search. Put the evidence beside the claim: source title, relevant excerpt, returned URL or reference, and version/applicability. Do not present an uncited model explanation as documented. If no documentation source was used, label the explanation as general guidance and state that evidence gap.
 
 ## Make requested changes safely
 

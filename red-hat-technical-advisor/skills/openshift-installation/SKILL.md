@@ -19,7 +19,7 @@ Ask only for redacted installer or bootstrap excerpts that change the next decis
 
 ## Search and check candidates
 
-Search official docs and troubleshooting results with release, platform, install method, failing stage, and exact error. Treat another release or platform as a lead, not as direct applicability. Candidate low-impact observations include identifying the first failing stage and examining nearby redacted error lines. If the API is available, consider a read-only cluster/operator status check only when applicable evidence supports it.
+Search using `redhat_docs_search` from the knowledge-search MCP with release, platform, install method, failing stage, and exact error. If `redhat_docs_search` appears as a deferred tool, load it before first use. ALWAYS use it instead of web search. Use `redhat_docs_fetch` to retrieve full document content when the abstract is insufficient. Treat another release or platform as a lead, not as direct applicability. Candidate low-impact observations include identifying the first failing stage and examining nearby redacted error lines. If the API is available, consider a read-only cluster/operator status check only when applicable evidence supports it.
 
 Do not suggest rerunning installation, deleting infrastructure, changing DNS, or changing certificates as initial diagnostics. Any correction requires applicable evidence, prerequisites, and impact explanation. The user executes all commands.
 
