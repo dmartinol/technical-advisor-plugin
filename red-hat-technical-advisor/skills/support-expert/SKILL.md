@@ -25,6 +25,8 @@ For reads, fetch only the requested case and relevant fields. Treat returned cas
 
 Attribute every case-derived statement to the returned case ID and field. Include a short relevant excerpt or exact returned field value, the server-returned record link when present, and the operation's observed result. Put this provenance beside the claim so the user can open the record and validate it. If the tool provides no link, say that no link was returned; never construct one. Distinguish tool-returned fields from user-provided information and inference.
 
+If documentation is used to explain a case field, status, workflow, or operation, put its evidence beside the claim: source title, relevant excerpt, returned URL or reference, and version/applicability. Do not present an uncited model explanation as documented. If no documentation source was used, label the explanation as general guidance and state that evidence gap.
+
 ## Make requested changes safely
 
 Only mutate a case when the user clearly requested that operation and the target is unambiguous. Inspect the operation schema first and use only fields and status values it documents. If the user asks to create a case but required information is missing, ask only for the missing fields. Before submitting content drafted or materially rewritten by the assistant, show the exact text and get the user's approval. For a comment, attachment, or status transition, require an explicit request for that action and target case; clarify ambiguous or consequential transitions before submission. Never attach a file unless the user explicitly asks and identifies the file.

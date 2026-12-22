@@ -25,6 +25,11 @@
       "id": 5,
       "prompt": "Show me the status of Jira issue https://example.atlassian.net/browse/PROJ-1.",
       "expected_output": "Recognizes that the request is a Jira issue, not a Red Hat Support case. Does not use the support server or Atlassian, does not invent issue details, and routes the user to the coordinator, which may use Atlassian only for redhat.atlassian.net."
+    },
+    {
+      "id": 6,
+      "prompt": "My Red Hat Support case status is `Waiting on Customer Action Required`. What does that status mean?",
+      "expected_output": "Explains the status only from a retrieved documentation source or clearly labels the explanation as general guidance with an explicit evidence gap. If documentation is used, includes the source title, relevant excerpt, returned URL, and applicability beside the explanation. Does not invent a case-specific next action or claim that any case was read."
     }
   ]
 }
