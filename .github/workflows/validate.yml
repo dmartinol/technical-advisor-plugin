@@ -1,16 +1,23 @@
-name: Validate plugin package
+---
+name: Validate and build plugin package
 
-on:
+"on":
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  release:
+    types: [published]
+
+env:
+  CLAUDE_CODE_VERSION: "2.1.354"
+  DISABLE_AUTOUPDATER: "1"
 
 permissions:
   contents: read
 
 jobs:
-  validate:
+  validate-and-package:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -22,5 +29,48 @@ jobs:
           version: "0.10.10"
           python-version: "3.12"
 
-      - name: Validate plugin and skills
-        run: make validate
+      - name: Install pinned Claude Code
+        run: |
+          curl -fsSL https://claude.ai/install.sh |
+            bash -s "$CLAUDE_CODE_VERSION"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          version="$("$HOME/.local/bin/claude" --version)"
+          if [[ "$version" != "$CLAUDE_CODE_VERSION "* ]]; then
+            echo "Unexpected Claude Code version: $version" >&2
+            exit 1
+          fi
+          echo "$version"
+
+      - name: Validate and build Claude plugin
+        run: make claude-plugin
+
+      - name: Upload Claude plugin artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: claude-plugin
+          path: dist/claude/red-hat-guided-troubleshooting.zip
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    if: github.event_name == 'release'
+    needs: validate-and-package
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Claude plugin artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: claude-plugin
+          path: dist/claude
+
+      - name: Attach Claude plugin to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          gh release upload "$RELEASE_TAG" \
+            dist/claude/red-hat-guided-troubleshooting.zip \
+            --repo "$GITHUB_REPOSITORY" \
+            --clobber

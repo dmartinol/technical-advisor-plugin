@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This repository contains research, a draft design, and an Agent Plugins 1.0 PoC for source-backed troubleshooting across Red Hat products. One coordinator owns the troubleshooting lifecycle, with a separate Support case capability and two OpenShift domain adapters. The PoC has no environment-executing code or product build step. `make validate` runs the package validator and pinned skill linter, both offline with respect to the MCP endpoints. MCP endpoints are declared for Knowledge Search, Atlassian Jira context, and Red Hat Support case lifecycle operations. Evaluation case definitions live beside each of the four retained skills. Historical workspace outputs are kept under `evaluation-artifacts/`, outside the portable plugin package. Actual host skill activation and connected workflow checks remain unverified. The current local Codex connection and tool gaps, along with completed read-only documentation checks, are recorded in `docs/mcp-integration-status.md`; plugin import, authentication, expected Knowledge Search and support tool coverage, and host workflow smoke cases remain pending.
+This repository contains research, a draft design, and an Agent Plugins 1.0 PoC for source-backed troubleshooting across Red Hat products. One coordinator owns the troubleshooting lifecycle, with a separate Support case capability and two OpenShift domain adapters. The PoC has no environment-executing code or application build step. `make validate` runs the package validator and pinned skill linter, both offline with respect to the MCP endpoints. `make claude-plugin` additionally converts only the portable package to Claude Code's plugin layout, runs Claude's strict validator, and creates a ZIP artifact. MCP endpoints are declared for Knowledge Search, Atlassian Jira context, and Red Hat Support case lifecycle operations. Evaluation case definitions live beside each of the four retained skills. Historical workspace outputs are kept under `evaluation-artifacts/`, outside the portable plugin package. Actual host skill activation and connected workflow checks remain unverified. The current local Codex connection and tool gaps, along with completed read-only documentation checks, are recorded in `docs/mcp-integration-status.md`; plugin import, authentication, expected Knowledge Search and support tool coverage, and host workflow smoke cases remain pending.
 
 ## Project Structure & Module Organization
 
@@ -11,8 +11,8 @@ The current structure is:
 - `sources/`: background notes and supplied reference documents.
 - `docs/`: project proposals and design documents.
 - `red-hat-guided-troubleshooting/`: portable plugin manifest, MCP connection template, one troubleshooting coordinator, one Support case capability, two OpenShift domain adapters, a bundled Search MCP reference, and per-skill evaluation cases.
-- `scripts/`: offline package validation and an optional local Codex CLI marketplace adapter that generates compatibility files from the Agent Plugins package.
-- `Makefile`, `requirements-lint.txt`, and `.github/workflows/validate.yml`: shared local and CI validation setup using pinned `skilllint` plus the package-specific validator.
+- `scripts/`: offline package validation, an optional local Codex CLI marketplace adapter, and an optional Claude Code plugin adapter that generates compatibility files from the Agent Plugins package.
+- `Makefile`, `requirements-lint.txt`, and `.github/workflows/validate.yml`: shared local and CI validation and Claude packaging setup using pinned `skilllint`, the package-specific validator, and Claude Code.
 
 The package declares MCP endpoint URLs, but an endpoint in `mcp.json` does not prove that a host is connected, authenticated, or exposing the expected tools. Verify the actual tool inventory in each target host. Use only tools that are present, and disclose missing source types rather than implying they were searched.
 
@@ -43,7 +43,15 @@ With `uv` installed, run validation from the repository root:
 make validate
 ```
 
-The `validate` target runs `scripts/validate_plugin.py` for Agent Plugins and MCP package structure and invokes the pinned `skilllint` from `requirements-lint.txt` through an isolated `uv run` environment. GitHub Actions sets up `uv` and runs the same target. These checks do not connect to MCP servers or run the per-skill evaluations. Coordinator cases classify expected trigger behavior; their sensitivity and specificity figures are response proxies, not skill-activation rates. Run the paired comparison described in `docs/smoke-cases.md` to compare skill-versus-vanilla responses; this does not connect MCP servers. After host authentication and MCP tool discovery are verified, follow `docs/host-smoke-cases.md` for Codex integration checks. There is no product build step.
+The `validate` target runs `scripts/validate_plugin.py` for Agent Plugins and MCP package structure and invokes the pinned `skilllint` from `requirements-lint.txt` through an isolated `uv run` environment. GitHub Actions sets up `uv` and runs the same target. These checks do not connect to MCP servers or run the per-skill evaluations. Coordinator cases classify expected trigger behavior; their sensitivity and specificity figures are response proxies, not skill-activation rates. Run the paired comparison described in `docs/smoke-cases.md` to compare skill-versus-vanilla responses; this does not connect MCP servers. After host authentication and MCP tool discovery are verified, follow `docs/host-smoke-cases.md` for Codex integration checks. There is no application build step.
+
+To generate the Claude Code compatibility package and ZIP, run:
+
+```sh
+make claude-plugin
+```
+
+The target depends on `validate`, reads only `red-hat-guided-troubleshooting/`, writes to ignored `dist/claude/`, and runs `claude plugin validate --strict` before publishing the expanded directory and archive. GitHub Actions invokes this target on pushes to `main`, pull requests, manual dispatches, and published releases; every run uploads the ZIP as an Actions artifact, and published releases also attach it as a release asset. Packaging and strict validation do not connect to the declared MCP servers.
 
 ## Coding Style & Naming Conventions
 

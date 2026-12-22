@@ -5,6 +5,8 @@ __pycache__/
 .env.*
 !.env.example
 *.log
+*.swp
+dist/
 .local-marketplace/
 .claude/
 .codex/
