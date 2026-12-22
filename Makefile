@@ -2,8 +2,11 @@ PYTHON ?= python3
 UV ?= uv
 CLAUDE ?= claude
 PLUGIN_DIR := red-hat-technical-advisor
+CLAUDE_ARCHIVE := dist/claude/claude-red-hat-technical-advisor.zip
+CODEX_MARKETPLACE := dist/codex/red-hat-technical-advisor
+CODEX_ARCHIVE := dist/codex/codex-red-hat-technical-advisor.zip
 
-.PHONY: validate validate-plugin validate-skills claude-plugin
+.PHONY: validate validate-plugin validate-skills claude-plugin codex-plugin
 
 validate: validate-plugin validate-skills
 
@@ -15,3 +18,8 @@ validate-skills:
 
 claude-plugin: validate
 	$(PYTHON) scripts/prepare_claude_plugin.py --claude "$(CLAUDE)"
+
+codex-plugin: validate
+	$(PYTHON) scripts/prepare_codex_marketplace.py \
+		--output "$(CODEX_MARKETPLACE)" \
+		--archive "$(CODEX_ARCHIVE)"

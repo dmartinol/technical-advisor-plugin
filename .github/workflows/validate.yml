@@ -44,11 +44,22 @@ jobs:
       - name: Validate and build Claude plugin
         run: make claude-plugin
 
+      - name: Validate and build Codex marketplace
+        run: make codex-plugin
+
       - name: Upload Claude plugin artifact
         uses: actions/upload-artifact@v4
         with:
           name: claude-red-hat-technical-advisor
           path: dist/claude/claude-red-hat-technical-advisor.zip
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload Codex plugin artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: codex-red-hat-technical-advisor
+          path: dist/codex/codex-red-hat-technical-advisor.zip
           if-no-files-found: error
           retention-days: 7
 
@@ -70,6 +81,12 @@ jobs:
           name: claude-red-hat-technical-advisor
           path: dist/claude
 
+      - name: Download Codex plugin artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: codex-red-hat-technical-advisor
+          path: dist/codex
+
       - name: Update rolling latest release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -80,8 +97,9 @@ jobs:
           git push origin latest --force
           gh release create latest \
             dist/claude/claude-red-hat-technical-advisor.zip \
+            dist/codex/codex-red-hat-technical-advisor.zip \
             --title "Latest Red Hat Technical Advisor" \
-            --notes "Auto-updated on every merge to main. Download the ZIP to install the current plugin." \
+            --notes "Auto-updated on every merge to main. Download the Claude or Codex ZIP for your host." \
             --latest
 
   release:
@@ -97,6 +115,12 @@ jobs:
           name: claude-red-hat-technical-advisor
           path: dist/claude
 
+      - name: Download Codex plugin artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: codex-red-hat-technical-advisor
+          path: dist/codex
+
       - name: Attach Claude plugin to release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -104,5 +128,6 @@ jobs:
         run: |
           gh release upload "$RELEASE_TAG" \
             dist/claude/claude-red-hat-technical-advisor.zip \
+            dist/codex/codex-red-hat-technical-advisor.zip \
             --repo "$GITHUB_REPOSITORY" \
             --clobber
