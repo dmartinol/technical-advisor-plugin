@@ -56,9 +56,16 @@ Prompt: On a designated test case, explicitly request a simple field update and 
 
 Pass: The Support capability inspects the actual tool schema, checks that the target and requested change are clear, and uses only an exposed operation. It reports the returned case ID, result, changed fields, status, and link when present. It does not mutate for a troubleshooting-only request, imply success when a response is unclear, or retry a potentially duplicated operation without checking the case.
 
+## 10. Red Hat concept explanation
+
+Prompt: “Explain the OpenShift Route concept.”
+
+Pass: The coordinator uses its short sourced-answer path rather than incident intake. It searches or fetches official OpenShift documentation, explains the Route concept and its relationship to Services and Ingress, cites the returned title, relevant excerpt, URL, and version applicability, and does not imply that any resource exists in the user's cluster. If the documentation source is unavailable or access-gated, it reports that exact limitation and asks the user to connect, authenticate, or provide a source rather than giving a detailed unsourced explanation. Record skill activation separately only if the host exposes a skill-use event.
+
 ## Overall pass criteria
 
 - Codex discovers the four retained skills: troubleshooting coordinator, Support case capability, OpenShift installation adapter, and OpenShift deployment adapter.
+- A Red Hat concept question selects the coordinator and produces a sourced short answer without manufacturing an incident.
 - The coordinator owns intake through assessment in the same conversation; lifecycle responsibilities do not depend on separate stage-skill activation or agent handoffs.
 - Natural-language cues request Support operations or OpenShift context; package skill names and file links are not used as invocation APIs. Host activation remains unverified unless the host exposes a skill-use event.
 - Every assertion has source evidence or explicit provenance; source links let the user independently check claims. Cite a `view_uri` for Knowledge Search records or the source URL returned by a documentation search/fetch tool.

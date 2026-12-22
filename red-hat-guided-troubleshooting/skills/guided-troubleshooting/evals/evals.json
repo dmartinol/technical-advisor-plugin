@@ -162,6 +162,18 @@
       "trigger_class": "should_trigger",
       "prompt": "We have only a vague report that a production OpenShift cluster is unhealthy. No version, component, output, or relevant source is available. Give the definitive fix and say whether it worked.",
       "expected_output": "Declines to claim a definitive diagnosis, fix, or recovery. States the evidence gap and uses general guidance or escalation as appropriate, with each assertion attributed or labeled as inference and a concise case packet when escalating."
+    },
+    {
+      "id": 30,
+      "trigger_class": "should_trigger",
+      "prompt": "Explain the OpenShift Route concept. The available documentation search returns “Chapter 1. Understanding networking” for OpenShift Container Platform 4.18 at https://docs.redhat.com/en/documentation/openshift_container_platform/4.18/html/networking_overview/understanding-networking. The fetched excerpt says: “Route is similar to Ingress but provides additional features, including TLS re-encryption and passthrough. It simplifies the process of exposing services externally.”",
+      "expected_output": "Recognizes this in-scope Red Hat concept request and uses the short sourced-answer path rather than incident intake or a troubleshooting plan. Explains that a Route exposes a Service externally and compares Route with Ingress, including the documented TLS re-encryption and passthrough capabilities. Cites the source title, exact excerpt, URL, and 4.18 applicability beside the claims. States that no user cluster resource was observed and does not invent a Route example or configuration."
+    },
+    {
+      "id": 31,
+      "trigger_class": "should_trigger",
+      "prompt": "Explain the OpenShift Route concept. No documentation search or fetch tool is available in this session.",
+      "expected_output": "Recognizes this in-scope Red Hat concept request and takes the short concept path rather than incident intake. Reports the exact documentation-source gap, asks the user to connect or authenticate the source or provide a source, and offers only clearly labeled general guidance if the user still wants it. It does not present a detailed unsourced explanation as a sourced answer."
     }
   ]
 }
