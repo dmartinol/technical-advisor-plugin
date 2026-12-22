@@ -22,7 +22,7 @@ make validate
 
 `make validate` runs the project-specific validator for `plugin.json`, `mcp.json`, the expected four-skill inventory, and packaged Markdown links, then runs `skilllint` with its Codex adapter in an isolated `uv run` environment. The pinned tool version is in [`requirements-lint.txt`](requirements-lint.txt); `uv` resolves and installs it automatically. Validation does not connect to an MCP server, authenticate, discover tools, or validate against a live copy of the remote JSON Schemas.
 
-## Build host plugin packages
+## Build plugin packages
 
 With `uv` and Claude Code installed, run from the repository root:
 
@@ -32,7 +32,6 @@ make claude-plugin
 
 The target validates the standard package, converts only `red-hat-technical-advisor/` to Claude Code's `.claude-plugin/plugin.json` and `.mcp.json` layout, copies the skills unchanged, runs `claude plugin validate --strict`, and creates:
 
-- `dist/claude/red-hat-technical-advisor/`
 - `dist/claude/claude-red-hat-technical-advisor.zip`
 
 To generate the Codex CLI local-marketplace package and archive, run:
@@ -43,7 +42,18 @@ make codex-plugin
 
 This creates:
 
-- `dist/codex/red-hat-technical-advisor/`
+- `dist/codex/codex-red-hat-technical-advisor.zip`
+
+To generate all three archives with one command, run:
+
+```sh
+make build
+```
+
+This creates:
+
+- `dist/standard/red-hat-technical-advisor.zip`
+- `dist/claude/claude-red-hat-technical-advisor.zip`
 - `dist/codex/codex-red-hat-technical-advisor.zip`
 
 Load the archive for one Claude Code session with:
@@ -52,7 +62,7 @@ Load the archive for one Claude Code session with:
 claude --plugin-dir dist/claude/claude-red-hat-technical-advisor.zip
 ```
 
-Packaging and strict validation do not connect to, authenticate with, or discover tools from the declared MCP servers. GitHub Actions runs both targets on pushes to `main`, pull requests, manual dispatches, and published releases. Every run uploads both ZIPs as Actions artifacts. Pushes to `main` also update the rolling `latest` GitHub release, and a published release attaches both ZIPs to its tag. Actions artifacts use a seven-day retention period, while release assets remain available with the release.
+Packaging and strict validation do not connect to, authenticate with, or discover tools from the declared MCP servers. GitHub Actions runs `make build` on pushes to `main`, pull requests, manual dispatches, and published releases. Every run uploads all three ZIPs as Actions artifacts. Pushes to `main` also update the rolling `latest` GitHub release, and a published release attaches all three ZIPs to its tag. Actions artifacts use a seven-day retention period, while release assets remain available with the release.
 
 ## Connect and test in Codex
 
@@ -60,7 +70,7 @@ Before running the connected workflow:
 
 1. Confirm the configured remote streamable HTTP endpoints are reachable and inspect authentication and entitlement requirements. Configure credentials through Codex's connection or secret handling; do not put credential values in the package.
 2. Run `make validate` (requires `uv`; it provisions the pinned linter in an isolated environment).
-3. Load the standard Agent Plugins package in a compatible Codex host. If using Codex CLI's local marketplace path, run `make codex-plugin`, register `dist/codex/red-hat-technical-advisor`, and install the marketplace using the commands printed by the script.
+3. Load the standard Agent Plugins package in a compatible Codex host. If using Codex CLI's local marketplace path, run `python3 scripts/prepare_codex_marketplace.py`, then register and install the generated `.local-marketplace` using the commands printed by the script.
 4. In Codex, verify discovery of the troubleshooting coordinator, the Support case capability, both OpenShift adapters, and the actual Search, Atlassian, and support tools. The expected Search MCP tools are `search_docs`, `search_kbase`, and `search_unified`; if a tool is absent, record the gap and use only another discovered tool for the source type it actually covers. Verify Jira issue reads can include relevant comments and determine which support-case operations are actually exposed. Confirm authentication with harmless reads before running the host smoke cases; test mutations only with an explicitly designated test case and an explicit user request.
 5. Follow the [skill evaluation guide](docs/smoke-cases.md) to compare realistic cases with and without the skills, and record the host, model, MCP inventory, outputs, and evaluator notes. Then run the [host integration smoke cases](docs/host-smoke-cases.md) to check import, routing, and live MCP behavior. The user runs every suggested command; the agent must not execute them. Use an explicitly designated test case and request for any mutation checks.
 

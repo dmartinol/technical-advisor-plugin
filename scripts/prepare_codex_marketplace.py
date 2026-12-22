@@ -144,6 +144,8 @@ def create_archive(marketplace_root, archive_path):
         archive.writestr(zip_info(marketplace_root.name + "/", 0o755), b"")
         for path in sorted(marketplace_root.rglob("*")):
             relative_path = path.relative_to(marketplace_root)
+            if relative_path.as_posix() == MARKER_NAME:
+                continue
             archive_name = f"{marketplace_root.name}/{relative_path.as_posix()}"
             if path.is_dir():
                 archive.writestr(zip_info(archive_name + "/", 0o755), b"")
@@ -163,13 +165,15 @@ def remove_generated_output(output):
     shutil.rmtree(output)
 
 
-def publish_outputs(stage_root, marketplace_root, output, staged_archive_path, archive_path):
+def publish_outputs(marketplace_root, output, staged_archive_path, archive_path):
     if output.exists():
         remove_generated_output(output)
-    os.replace(marketplace_root, output)
-    if archive_path.exists():
-        archive_path.unlink()
-    os.replace(staged_archive_path, archive_path)
+    if archive_path:
+        if archive_path.exists():
+            archive_path.unlink()
+        os.replace(staged_archive_path, archive_path)
+    else:
+        os.replace(marketplace_root, output)
 
 
 def main():
@@ -195,7 +199,6 @@ def main():
             create_archive(marketplace_root, archive_path) if archive_path else None
         )
         publish_outputs(
-            stage_root,
             marketplace_root,
             output,
             staged_archive_path,
@@ -204,11 +207,12 @@ def main():
     finally:
         shutil.rmtree(stage_root, ignore_errors=True)
 
-    print(f"Created local Codex marketplace: {output}")
-    print(f"Register: codex plugin marketplace add {output}")
-    print("Install: codex plugin add red-hat-technical-advisor@red-hat-technical-advisor-local")
     if archive_path:
         print(f"Created Codex marketplace archive: {archive_path}")
+    else:
+        print(f"Created local Codex marketplace: {output}")
+        print(f"Register: codex plugin marketplace add {output}")
+        print("Install: codex plugin add red-hat-technical-advisor@red-hat-technical-advisor-local")
 
 
 if __name__ == "__main__":

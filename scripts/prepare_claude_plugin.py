@@ -154,21 +154,24 @@ def create_plugin_zip(plugin_root, zip_path):
 
 
 def publish_outputs(staged_plugin_root, staged_zip_path):
-    final_plugin_root = OUTPUT_ROOT / PACKAGE.name
     final_zip_path = OUTPUT_ROOT / CLAUDE_ARCHIVE_NAME
     legacy_zip_path = OUTPUT_ROOT / f"{PACKAGE.name}.zip"
+    expanded_plugin_path = OUTPUT_ROOT / PACKAGE.name
 
     OUTPUT_ROOT.mkdir(parents=True, exist_ok=True)
-    if final_plugin_root.exists():
-        shutil.rmtree(final_plugin_root)
+    if expanded_plugin_path.is_symlink() or (
+        expanded_plugin_path.exists() and not expanded_plugin_path.is_dir()
+    ):
+        raise PreparationError(f"Refusing to replace non-directory: {expanded_plugin_path}")
+    if expanded_plugin_path.exists():
+        shutil.rmtree(expanded_plugin_path)
     if legacy_zip_path.exists():
         legacy_zip_path.unlink()
-    os.replace(staged_plugin_root, final_plugin_root)
     if final_zip_path.exists():
         final_zip_path.unlink()
     os.replace(staged_zip_path, final_zip_path)
 
-    return final_plugin_root, final_zip_path
+    return final_zip_path
 
 
 def main():
@@ -183,17 +186,13 @@ def main():
         validate_with_claude(arguments.claude, staged_plugin_root)
         staged_zip_path = stage_root / f"{PACKAGE.name}.zip"
         create_plugin_zip(staged_plugin_root, staged_zip_path)
-        final_plugin_root, final_zip_path = publish_outputs(
-            staged_plugin_root,
-            staged_zip_path,
-        )
+        final_zip_path = publish_outputs(staged_plugin_root, staged_zip_path)
     except PreparationError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
     finally:
         shutil.rmtree(stage_root, ignore_errors=True)
 
-    print(f"Created Claude plugin: {final_plugin_root}")
     print(f"Created Claude plugin archive: {final_zip_path}")
     return 0
 

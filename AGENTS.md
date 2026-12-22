@@ -45,14 +45,15 @@ make validate
 
 The `validate` target runs `scripts/validate_plugin.py` for Agent Plugins and MCP package structure and invokes the pinned `skilllint` from `requirements-lint.txt` through an isolated `uv run` environment. GitHub Actions sets up `uv` and runs the same target. These checks do not connect to MCP servers or run the per-skill evaluations. Coordinator cases classify expected trigger behavior; their sensitivity and specificity figures are response proxies, not skill-activation rates. Run the paired comparison described in `docs/smoke-cases.md` to compare skill-versus-vanilla responses; this does not connect MCP servers. After host authentication and MCP tool discovery are verified, follow `docs/host-smoke-cases.md` for Codex integration checks. There is no application build step.
 
-To generate host compatibility packages and ZIPs, run:
+To generate the standard package and host compatibility ZIPs, run:
 
 ```sh
 make claude-plugin
 make codex-plugin
+make build
 ```
 
-The Claude target depends on `validate`, reads only `red-hat-technical-advisor/`, writes to ignored `dist/claude/`, and runs `claude plugin validate --strict` before publishing the expanded directory and archive. The Codex target also depends on `validate`, reads only the same package, and writes the local-marketplace layout and archive under ignored `dist/codex/`. GitHub Actions invokes both targets on pushes to `main`, pull requests, manual dispatches, and published releases; every run uploads both ZIPs as Actions artifacts, pushes to `main` also update the rolling `latest` release, and published releases attach both ZIPs to their release. Packaging and strict validation do not connect to the declared MCP servers.
+The Claude target depends on `validate`, reads only `red-hat-technical-advisor/`, writes to ignored `dist/claude/`, and runs `claude plugin validate --strict` before publishing its archive. The Codex target also depends on `validate`, reads only the same package, and writes the local-marketplace archive under ignored `dist/codex/`; its manual no-archive mode still writes `.local-marketplace/`. The standard target creates `dist/standard/red-hat-technical-advisor.zip`, and `build` creates all three archives. GitHub Actions invokes `make build` on pushes to `main`, pull requests, manual dispatches, and published releases; every run uploads all three ZIPs as Actions artifacts, pushes to `main` also update the rolling `latest` release, and published releases attach all three ZIPs to their release. Packaging and strict validation do not connect to the declared MCP servers.
 
 ## Coding Style & Naming Conventions
 
