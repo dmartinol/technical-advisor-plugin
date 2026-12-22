@@ -6,7 +6,7 @@ This repository contains an Agent Plugins 1.0 package for source-backed technica
 
 The package's [`mcp.json`](red-hat-technical-advisor/mcp.json) declares the Knowledge Search, Atlassian, and Red Hat Support endpoints without access tokens or passwords. Atlassian is used only for read-only Jira context from `redhat.atlassian.net`; the support server is used for Red Hat Support case lifecycle actions. A declared URL does not prove that a host is connected, authenticated, or exposing the expected tools. Check the target host's actual MCP inventory before relying on a connection.
 
-The portable package follows Agent Plugins 1.0. [`scripts/prepare_codex_marketplace.py`](scripts/prepare_codex_marketplace.py) is optional and only adapts the package for Codex CLI's local marketplace installation flow. [`scripts/prepare_claude_plugin.py`](scripts/prepare_claude_plugin.py) is optional and adapts the same source package for Claude Code's plugin layout. Neither adapter adds functionality or installs the plugin. Hosts that load the standard package directly do not need these scripts.
+The portable package follows Agent Plugins 1.0. [`scripts/prepare_codex_plugin.py`](scripts/prepare_codex_plugin.py) is optional and creates a Codex-compatible standalone plugin archive, or an expanded local marketplace when needed for Codex CLI installation. [`scripts/prepare_claude_plugin.py`](scripts/prepare_claude_plugin.py) is optional and adapts the same source package for Claude Code's plugin layout. Neither adapter adds functionality or installs the plugin. Hosts that load the standard package directly do not need these scripts.
 
 ## Current Codex integration status
 
@@ -34,7 +34,7 @@ The target validates the standard package, converts only `red-hat-technical-advi
 
 - `dist/claude/claude-red-hat-technical-advisor.zip`
 
-To generate the Codex CLI local-marketplace package and archive, run:
+To generate the Codex-compatible standalone plugin archive, run:
 
 ```sh
 make codex-plugin
@@ -43,6 +43,8 @@ make codex-plugin
 This creates:
 
 - `dist/codex/codex-red-hat-technical-advisor.zip`
+
+The archive contains one plugin directory, the Agent Plugins 1.0 manifests, and Codex compatibility overlays; it intentionally contains no marketplace wrapper. For Codex CLI's expanded local-marketplace flow, run `python3 scripts/prepare_codex_plugin.py --mode marketplace`.
 
 To generate all three archives with one command, run:
 
@@ -70,7 +72,7 @@ Before running the connected workflow:
 
 1. Confirm the configured remote streamable HTTP endpoints are reachable and inspect authentication and entitlement requirements. Configure credentials through Codex's connection or secret handling; do not put credential values in the package.
 2. Run `make validate` (requires `uv`; it provisions the pinned linter in an isolated environment).
-3. Load the standard Agent Plugins package in a compatible Codex host. If using Codex CLI's local marketplace path, run `python3 scripts/prepare_codex_marketplace.py`, then register and install the generated `.local-marketplace` using the commands printed by the script.
+3. Load the standard Agent Plugins package or `dist/codex/codex-red-hat-technical-advisor.zip` in a compatible Codex host. If using Codex CLI's local marketplace path, run `python3 scripts/prepare_codex_plugin.py --mode marketplace`, then register and install the generated `.local-marketplace` using the commands printed by the script.
 4. In Codex, verify discovery of the troubleshooting coordinator, the Support case capability, both OpenShift adapters, and the actual Search, Atlassian, and support tools. The expected Search MCP tools are `search_docs`, `search_kbase`, and `search_unified`; if a tool is absent, record the gap and use only another discovered tool for the source type it actually covers. Verify Jira issue reads can include relevant comments and determine which support-case operations are actually exposed. Confirm authentication with harmless reads before running the host smoke cases; test mutations only with an explicitly designated test case and an explicit user request.
 5. Follow the [skill evaluation guide](docs/smoke-cases.md) to compare realistic cases with and without the skills, and record the host, model, MCP inventory, outputs, and evaluator notes. Then run the [host integration smoke cases](docs/host-smoke-cases.md) to check import, routing, and live MCP behavior. The user runs every suggested command; the agent must not execute them. Use an explicitly designated test case and request for any mutation checks.
 
@@ -79,7 +81,7 @@ The current package is not a public catalog submission. Gemini and catalog compa
 ## Repository layout
 
 - `red-hat-technical-advisor/`: portable plugin package with the advisor, Support case capability, two OpenShift domain adapters, MCP template, and per-skill evaluation cases.
-- `scripts/`: offline validator and optional local Codex CLI marketplace and Claude Code plugin adapters.
+- `scripts/`: offline validator and optional Codex plugin/marketplace and Claude Code plugin adapters.
 - `Makefile`, `requirements-lint.txt`, and `.github/workflows/validate.yml`: shared validation, Claude packaging, artifact upload, and release-attachment workflow.
 - `docs/`: design, skill evaluation guidance and results, and host integration smoke cases.
 - `sources/`: supplied reference material.

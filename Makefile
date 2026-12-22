@@ -3,7 +3,6 @@ UV ?= uv
 CLAUDE ?= claude
 PLUGIN_DIR := red-hat-technical-advisor
 CLAUDE_ARCHIVE := dist/claude/claude-red-hat-technical-advisor.zip
-CODEX_MARKETPLACE := dist/codex/red-hat-technical-advisor
 CODEX_ARCHIVE := dist/codex/codex-red-hat-technical-advisor.zip
 STANDARD_ARCHIVE := dist/standard/red-hat-technical-advisor.zip
 
@@ -21,9 +20,7 @@ claude-plugin: validate
 	$(PYTHON) scripts/prepare_claude_plugin.py --claude "$(CLAUDE)"
 
 codex-plugin: validate
-	$(PYTHON) scripts/prepare_codex_marketplace.py \
-		--output "$(CODEX_MARKETPLACE)" \
-		--archive "$(CODEX_ARCHIVE)"
+	$(PYTHON) scripts/prepare_codex_plugin.py --archive "$(CODEX_ARCHIVE)"
 
 standard-plugin: validate
 	$(PYTHON) scripts/prepare_standard_plugin.py --archive "$(STANDARD_ARCHIVE)"
