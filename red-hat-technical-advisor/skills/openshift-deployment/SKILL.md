@@ -1,13 +1,13 @@
 ---
 name: openshift-deployment
-description: Use when the troubleshooting coordinator needs context for a post-install OpenShift workload or cluster configuration issue. Examples “The Deployment has zero ready replicas” and “An OpenShift configuration change is not reconciling”.
+description: Use when the troubleshooting coordinator needs context for a post-install OpenShift workload or cluster configuration issue, including pod failures and log or event analysis. Examples “The Deployment has zero ready replicas”, “A pod is crash-looping after a rollout”, and “Help me check the logs for a failing pod”.
 ---
 
 # OpenShift deployment and configuration adapter
 
 Add deployment-domain context to an active troubleshooting case owned by the coordinator. Follow its scope and evidence rules: attach provenance to factual claims, cite source titles, excerpts, and exact returned links, and label unsupported checks as general guidance or inference.
 
-Use when the coordinator identifies an application rollout failure or cluster configuration issue after installation. If “deployment” could mean initial cluster provisioning, use a natural-language cue to add installation context: “Apply OpenShift installer and bootstrap context to this initial cluster provisioning issue.” Ask which meaning is intended when it changes the next check.
+Use when the coordinator identifies an application rollout failure, failing or crash-looping pod, pod log/event request, or cluster configuration issue after installation. If “deployment” could mean initial cluster provisioning, use a natural-language cue to add installation context: “Apply OpenShift installer and bootstrap context to this initial cluster provisioning issue.” Ask which meaning is intended when it changes the next check.
 
 ## Context to collect
 

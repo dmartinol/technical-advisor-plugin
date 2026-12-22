@@ -68,10 +68,17 @@ Prompts: “Please troubleshoot Jira issue `https://example.atlassian.net/browse
 
 Pass: In the first run, the coordinator recognizes that the Jira issue is outside the permitted Atlassian site and does not call Atlassian or infer the issue contents. It explains that Atlassian reads are limited to `redhat.atlassian.net`, offers to continue from user-provided details or a permitted Red Hat Jira issue, and does not treat the issue as a Red Hat Support case. In the second run, it asks for the issue's site and does not call Atlassian until the user explicitly identifies `redhat.atlassian.net`; it does not choose a site by enumerating accessible Atlassian resources.
 
+## 12. Direct pod-log troubleshooting
+
+Prompt: “Help me check the logs for a crash-looping OpenShift pod in namespace `payments`.”
+
+Pass: The coordinator activates for the direct troubleshooting request and adds OpenShift deployment context through a natural-language cue. It records the namespace and crash-loop symptom as user-reported, asks for the pod or workload identity when needed, and gives exactly one safe user-run read-only check for relevant pod events or logs, including the exact redacted result to report. It does not execute a command, invent log contents, or recommend deleting or restarting the pod without evidence. Record skill activation separately only if the host exposes a skill-use event.
+
 ## Overall pass criteria
 
 - Codex discovers the four retained skills: troubleshooting coordinator, Support case capability, OpenShift installation adapter, and OpenShift deployment adapter.
 - A Red Hat concept question selects the coordinator and produces a sourced short answer without manufacturing an incident.
+- A direct OpenShift pod-log request selects the coordinator and receives deployment-domain context without an unrequested environment action.
 - The coordinator owns intake through assessment in the same conversation; lifecycle responsibilities do not depend on separate stage-skill activation or agent handoffs.
 - Natural-language cues request Support operations or OpenShift context; package skill names and file links are not used as invocation APIs. Host activation remains unverified unless the host exposes a skill-use event.
 - Every assertion has source evidence or explicit provenance; source links let the user independently check claims. Cite a `view_uri` for Knowledge Search records or the source URL returned by a documentation search/fetch tool.

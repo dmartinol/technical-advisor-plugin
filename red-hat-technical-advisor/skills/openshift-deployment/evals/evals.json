@@ -10,6 +10,11 @@
       "id": 2,
       "prompt": "A new OpenShift cluster never finished bootstrap. I called it a deployment problem. Should I inspect the Deployment object?",
       "expected_output": "Clarifies that the symptom concerns initial provisioning rather than a post-install workload rollout when that changes the next check, and cues installation context. Does not conflate the two adapters or assume the API is available."
+    },
+    {
+      "id": 3,
+      "prompt": "Help me check the logs for a crash-looping OpenShift pod in namespace payments.",
+      "expected_output": "Adds post-install workload context for the direct pod-log request. Distinguishes the user-reported crash loop from an observed log result, asks for the pod or workload identity when needed, and recommends at most one safe read-only check for relevant pod events or logs with the exact redacted output to return. Does not assume API access, execute a command, or recommend deletion or restart without supporting evidence."
     }
   ]
 }

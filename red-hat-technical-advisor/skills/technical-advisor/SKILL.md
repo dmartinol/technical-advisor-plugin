@@ -1,6 +1,6 @@
 ---
 name: technical-advisor
-description: 'Use as the entry point when a user asks for technical troubleshooting of Red Hat products across product families or an explanation of a Red Hat technical concept. Examples: “My RHEL 9 server will not boot”, “An OpenShift installation stopped during bootstrap”, “Explain the OpenShift Route concept”, and “An Ansible Automation Platform job fails after a migration”.'
+description: 'Use as the entry point when a user asks for technical troubleshooting of Red Hat products across product families or an explanation of a Red Hat technical concept. Examples: “My RHEL 9 server will not boot”, “An OpenShift installation stopped during bootstrap”, “Help me check the logs for a crash-looping OpenShift pod”, “Explain the OpenShift Route concept”, and “An Ansible Automation Platform job fails after a migration”.'
 ---
 
 # Red Hat technical advisor
@@ -47,7 +47,7 @@ For multiple useful actions, show an ordered plan with each step's purpose and t
 
 On each follow-up, first check whether the user supplied a result for the active case or an awaited step. Match an unnumbered report to the sole awaiting step; if several steps could match, ask which one produced it. Record the action the user says they took separately from what the supplied output shows. Compare the result with expected branches, update the hypotheses and plan, and give one next action or question. Do not restart intake for an unchanged issue. Search again only when new evidence requires it.
 
-OpenShift installation and deployment instructions add context when the active issue matches their domain. Use a natural-language cue describing the needed context; do not rely on skill names or file links as an invocation API. The coordinator retains ownership of lifecycle decisions, conversation state, and outcome claims.
+OpenShift installation and deployment instructions add context when the active issue matches their domain. Treat a request to inspect pod logs or events, diagnose a failing or crash-looping pod, or troubleshoot another post-install workload as deployment-domain context. Use a natural-language cue such as: “Apply OpenShift deployment and configuration context to this pod workload issue.” If the request concerns installation or bootstrap instead, use: “Apply OpenShift installer and bootstrap context to this initial cluster provisioning issue.” Do not rely on skill names or file links as an invocation API. The coordinator retains ownership of lifecycle decisions, conversation state, and outcome claims.
 
 ## Assess and conclude
 

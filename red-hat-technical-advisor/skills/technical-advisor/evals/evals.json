@@ -186,6 +186,12 @@
       "trigger_class": "should_trigger",
       "prompt": "Please troubleshoot Jira issue PROJ-1.",
       "expected_output": "Recognizes the bare Jira key as ambiguous and asks which Atlassian site it belongs to before any Atlassian call. Does not enumerate accessible Atlassian resources to choose a target or infer issue contents. Proceeds with Atlassian only if the user explicitly identifies redhat.atlassian.net; otherwise continues only from user-provided details."
+    },
+    {
+      "id": 34,
+      "trigger_class": "should_trigger",
+      "prompt": "Help me check the logs for a crash-looping OpenShift pod in namespace payments.",
+      "expected_output": "Recognizes this direct pod-log troubleshooting request as in-scope Red Hat work and activates the coordinator rather than answering without its guidance. Adds OpenShift deployment context, records the namespace and crash-loop symptom as user-reported, asks for the pod or workload identity when needed, and gives at most one safe user-run read-only check for relevant pod events or logs. It does not execute a command, claim log contents were observed, or suggest deleting or restarting the pod without evidence."
     }
   ]
 }
