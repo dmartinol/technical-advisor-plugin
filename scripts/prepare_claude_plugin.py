@@ -15,6 +15,7 @@ from pathlib import Path
 REPOSITORY = Path(__file__).resolve().parent.parent
 PACKAGE = REPOSITORY / "red-hat-technical-advisor"
 OUTPUT_ROOT = REPOSITORY / "dist" / "claude"
+CLAUDE_ARCHIVE_NAME = "claude-blablabla.zip"
 EXPECTED_SKILLS = {
     "technical-advisor",
     "openshift-deployment",
@@ -154,11 +155,14 @@ def create_plugin_zip(plugin_root, zip_path):
 
 def publish_outputs(staged_plugin_root, staged_zip_path):
     final_plugin_root = OUTPUT_ROOT / PACKAGE.name
-    final_zip_path = OUTPUT_ROOT / f"{PACKAGE.name}.zip"
+    final_zip_path = OUTPUT_ROOT / CLAUDE_ARCHIVE_NAME
+    legacy_zip_path = OUTPUT_ROOT / f"{PACKAGE.name}.zip"
 
     OUTPUT_ROOT.mkdir(parents=True, exist_ok=True)
     if final_plugin_root.exists():
         shutil.rmtree(final_plugin_root)
+    if legacy_zip_path.exists():
+        legacy_zip_path.unlink()
     os.replace(staged_plugin_root, final_plugin_root)
     if final_zip_path.exists():
         final_zip_path.unlink()

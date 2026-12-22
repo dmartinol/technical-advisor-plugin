@@ -47,8 +47,8 @@ jobs:
       - name: Upload Claude plugin artifact
         uses: actions/upload-artifact@v4
         with:
-          name: red-hat-technical-advisor-plugin
-          path: dist/claude/red-hat-technical-advisor.zip
+          name: claude-blablabla
+          path: dist/claude/claude-blablabla.zip
           if-no-files-found: error
           retention-days: 7
 
@@ -67,7 +67,7 @@ jobs:
       - name: Download Claude plugin artifact
         uses: actions/download-artifact@v4
         with:
-          name: red-hat-technical-advisor-plugin
+          name: claude-blablabla
           path: dist/claude
 
       - name: Update rolling latest release
@@ -79,7 +79,7 @@ jobs:
           git tag -f latest
           git push origin latest --force
           gh release create latest \
-            dist/claude/red-hat-technical-advisor.zip \
+            dist/claude/claude-blablabla.zip \
             --title "Latest Red Hat Technical Advisor" \
             --notes "Auto-updated on every merge to main. Download the ZIP to install the current plugin." \
             --latest
@@ -94,7 +94,7 @@ jobs:
       - name: Download Claude plugin artifact
         uses: actions/download-artifact@v4
         with:
-          name: red-hat-technical-advisor-plugin
+          name: claude-blablabla
           path: dist/claude
 
       - name: Attach Claude plugin to release
@@ -103,6 +103,6 @@ jobs:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
           gh release upload "$RELEASE_TAG" \
-            dist/claude/red-hat-technical-advisor.zip \
+            dist/claude/claude-blablabla.zip \
             --repo "$GITHUB_REPOSITORY" \
             --clobber
