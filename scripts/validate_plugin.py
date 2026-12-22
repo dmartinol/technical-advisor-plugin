@@ -9,12 +9,12 @@ from urllib.parse import urlsplit
 
 
 REPOSITORY = Path(__file__).resolve().parent.parent
-PACKAGE = REPOSITORY / "red-hat-guided-troubleshooting"
+PACKAGE = REPOSITORY / "red-hat-technical-advisor"
 PLUGIN_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
 MCP_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"
 SKILLS_DIR = PACKAGE / "skills"
 EXPECTED_SKILLS = {
-    "guided-troubleshooting",
+    "technical-advisor",
     "support-expert",
     "openshift-installation",
     "openshift-deployment",

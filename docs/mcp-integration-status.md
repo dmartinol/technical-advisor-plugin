@@ -4,14 +4,14 @@ Observed on 2026-12-21 while implementing the Codex PoC. These checks describe t
 
 ## Configured endpoints and discovered tools
 
-The package [`mcp.json`](../red-hat-guided-troubleshooting/mcp.json) declares Atlassian at `https://mcp.atlassian.com/v2/mcp`, Red Hat documentation at `https://docs-mcp.stage.api.redhat.com/mcp`, and Red Hat Support at `https://sca-001-stage.apps.ext-waf.spoke.preprod.us-west-2.aws.paas.redhat.com/mcp`. The user confirmed the package should use Atlassian V2 and added the support endpoint.
+The package [`mcp.json`](../red-hat-technical-advisor/mcp.json) declares Atlassian at `https://mcp.atlassian.com/v2/mcp`, Red Hat documentation at `https://docs-mcp.stage.api.redhat.com/mcp`, and Red Hat Support at `https://sca-001-stage.apps.ext-waf.spoke.preprod.us-west-2.aws.paas.redhat.com/mcp`. The user confirmed the package should use Atlassian V2 and added the support endpoint.
 
 The local `codex mcp list` output showed:
 
 - `atlassian` at `https://mcp.atlassian.com/v1/mcp`, with authentication reported as `Unknown`.
 - `rh-docs` at `https://docs-mcp.stage.api.redhat.com/mcp`, with authentication reported as `Unknown`.
 
-The check can be repeated with `codex mcp list`. `codex plugin list` did not show `red-hat-guided-troubleshooting` in the local marketplace inventories, so the package has not yet been installed or discovered by this CLI.
+The check can be repeated with `codex mcp list`. `codex plugin list` did not show `red-hat-technical-advisor` in the local marketplace inventories, so the package has not yet been installed or discovered by this CLI.
 
 The active tool inventory includes `redhat_docs_search` and `redhat_docs_fetch`. It does not include the expected Knowledge Search tools `search_docs`, `search_kbase`, or `search_unified`. Use the available Red Hat documentation tools for official documentation only; they do not establish Knowledge Base search coverage. Do not say KBase or unified search was performed.
 

@@ -1,10 +1,10 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "red-hat-guided-troubleshooting",
+  "name": "red-hat-technical-advisor",
   "version": "0.1.0",
-  "description": "Guide Red Hat troubleshooting and support case lifecycle work with source-backed evidence.",
+  "description": "Advise on Red Hat troubleshooting, technical concepts, and support case lifecycle work with source-backed evidence.",
   "author": {
-    "name": "Guided Troubleshooting PoC contributors"
+    "name": "Technical Advisor PoC contributors"
   },
   "keywords": [
     "openshift",
@@ -12,15 +12,17 @@
     "ansible",
     "satellite",
     "troubleshooting",
+    "concepts",
+    "advisor",
     "red hat"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Red Hat Guided Troubleshooting",
-        "shortDescription": "Troubleshoot Red Hat products",
-        "longDescription": "Guide source-backed troubleshooting across Red Hat products with one conversational coordinator. Handle Red Hat Support case actions through a separate capability; use OpenShift installation and deployment adapters for domain context.",
-        "developerName": "Guided Troubleshooting PoC contributors",
+        "displayName": "Red Hat Technical Advisor",
+        "shortDescription": "Advise on Red Hat products",
+        "longDescription": "Provide source-backed troubleshooting, technical concept explanations, and Red Hat Support case lifecycle guidance. Handle Red Hat Support case actions through a separate capability; use OpenShift installation and deployment adapters for domain context.",
+        "developerName": "Technical Advisor PoC contributors",
         "category": "Developer Tools",
         "capabilities": [
           "Interactive",

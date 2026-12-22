@@ -1,6 +1,6 @@
-# Guided Troubleshooting Plugin: working proposal
+# Technical Advisor Plugin: working proposal
 
-Status: draft for discussion, 2026-12-21. **Guided Troubleshooting Lifecycle** (GTL) is a working name; **STLC** already commonly means Software Testing Life Cycle. The plugin's purpose is to help a person diagnose and resolve a Red Hat product issue using their existing AI agent. In the first version, the person runs checks and changes in their environment; the agent researches, explains, plans, interprets reported results, and keeps the case coherent. User-reported recovery is useful evidence but is not required to finish this version's workflow.
+Status: draft for discussion, 2026-12-21. **Technical Advisor** is the working name. The plugin's purpose is to help a person diagnose and resolve a Red Hat product issue, understand a technical concept, and manage related Support case work using their existing AI agent. In the first version, the person runs checks and changes in their environment; the agent researches, explains, plans, interprets reported results, and keeps the case coherent. User-reported recovery is useful evidence but is not required to finish this version's workflow.
 
 ## Product shape
 
@@ -18,12 +18,12 @@ Distribution targets are public plugin catalogs, including a Red Hat catalog, an
 An installed Agent Plugins 1.0 authoring reference describes a portable root `plugin.json`, `skills/<name>/SKILL.md`, and root `mcp.json` for an existing remote MCP server. The source layout is:
 
 ```text
-red-hat-guided-troubleshooting/
+red-hat-technical-advisor/
   plugin.json
   mcp.json
-  skills/guided-troubleshooting/SKILL.md
-  skills/guided-troubleshooting/references/case-state-and-evidence.md
-  skills/guided-troubleshooting/references/search-mcp-tools.md
+  skills/technical-advisor/SKILL.md
+  skills/technical-advisor/references/case-state-and-evidence.md
+  skills/technical-advisor/references/search-mcp-tools.md
   skills/support-expert/SKILL.md
   skills/openshift-installation/SKILL.md
   skills/openshift-deployment/SKILL.md

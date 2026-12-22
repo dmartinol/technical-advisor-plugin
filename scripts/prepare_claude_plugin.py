@@ -13,10 +13,10 @@ from pathlib import Path
 
 
 REPOSITORY = Path(__file__).resolve().parent.parent
-PACKAGE = REPOSITORY / "red-hat-guided-troubleshooting"
+PACKAGE = REPOSITORY / "red-hat-technical-advisor"
 OUTPUT_ROOT = REPOSITORY / "dist" / "claude"
 EXPECTED_SKILLS = {
-    "guided-troubleshooting",
+    "technical-advisor",
     "openshift-deployment",
     "openshift-installation",
     "support-expert",

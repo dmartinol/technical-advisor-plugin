@@ -1,7 +1,7 @@
 PYTHON ?= python3
 UV ?= uv
 CLAUDE ?= claude
-PLUGIN_DIR := red-hat-guided-troubleshooting
+PLUGIN_DIR := red-hat-technical-advisor
 
 .PHONY: validate validate-plugin validate-skills claude-plugin
 

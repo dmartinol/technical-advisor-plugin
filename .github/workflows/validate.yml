@@ -47,8 +47,8 @@ jobs:
       - name: Upload Claude plugin artifact
         uses: actions/upload-artifact@v4
         with:
-          name: claude-plugin
-          path: dist/claude/red-hat-guided-troubleshooting.zip
+          name: red-hat-technical-advisor-plugin
+          path: dist/claude/red-hat-technical-advisor.zip
           if-no-files-found: error
           retention-days: 7
 
@@ -62,7 +62,7 @@ jobs:
       - name: Download Claude plugin artifact
         uses: actions/download-artifact@v4
         with:
-          name: claude-plugin
+          name: red-hat-technical-advisor-plugin
           path: dist/claude
 
       - name: Attach Claude plugin to release
@@ -71,6 +71,6 @@ jobs:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
           gh release upload "$RELEASE_TAG" \
-            dist/claude/red-hat-guided-troubleshooting.zip \
+            dist/claude/red-hat-technical-advisor.zip \
             --repo "$GITHUB_REPOSITORY" \
             --clobber

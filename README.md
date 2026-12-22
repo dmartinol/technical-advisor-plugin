@@ -1,10 +1,10 @@
-# Red Hat guided troubleshooting plugin PoC
+# Red Hat technical advisor plugin PoC
 
 [![Validate and build plugin package](https://github.com/dmartinol/troubleshooting-plugin/actions/workflows/validate.yml/badge.svg)](https://github.com/dmartinol/troubleshooting-plugin/actions/workflows/validate.yml)
 
-This repository contains an Agent Plugins 1.0 package for source-backed troubleshooting across Red Hat products. One coordinator owns the troubleshooting lifecycle; a separate capability handles Red Hat Support case actions, and two OpenShift adapters add installation or deployment context. The plugin supports Red Hat products; non-Red Hat products and non-technical domains are out of scope.
+This repository contains an Agent Plugins 1.0 package for source-backed technical advice across Red Hat products. One advisor owns troubleshooting and technical-concept work; a separate capability handles Red Hat Support case actions, and two OpenShift adapters add installation or deployment context. The plugin supports Red Hat products; non-Red Hat products and non-technical domains are out of scope.
 
-The package's [`mcp.json`](red-hat-guided-troubleshooting/mcp.json) declares the Knowledge Search, Atlassian, and Red Hat Support endpoints without access tokens or passwords. Atlassian is used for read-only Jira context; the support server is used for Red Hat Support case lifecycle actions. A declared URL does not prove that a host is connected, authenticated, or exposing the expected tools. Check the target host's actual MCP inventory before relying on a connection.
+The package's [`mcp.json`](red-hat-technical-advisor/mcp.json) declares the Knowledge Search, Atlassian, and Red Hat Support endpoints without access tokens or passwords. Atlassian is used for read-only Jira context; the support server is used for Red Hat Support case lifecycle actions. A declared URL does not prove that a host is connected, authenticated, or exposing the expected tools. Check the target host's actual MCP inventory before relying on a connection.
 
 The portable package follows Agent Plugins 1.0. [`scripts/prepare_codex_marketplace.py`](scripts/prepare_codex_marketplace.py) is optional and only adapts the package for Codex CLI's local marketplace installation flow. [`scripts/prepare_claude_plugin.py`](scripts/prepare_claude_plugin.py) is optional and adapts the same source package for Claude Code's plugin layout. Neither adapter adds functionality or installs the plugin. Hosts that load the standard package directly do not need these scripts.
 
@@ -30,18 +30,18 @@ With `uv` and Claude Code installed, run from the repository root:
 make claude-plugin
 ```
 
-The target validates the standard package, converts only `red-hat-guided-troubleshooting/` to Claude Code's `.claude-plugin/plugin.json` and `.mcp.json` layout, copies the skills unchanged, runs `claude plugin validate --strict`, and creates:
+The target validates the standard package, converts only `red-hat-technical-advisor/` to Claude Code's `.claude-plugin/plugin.json` and `.mcp.json` layout, copies the skills unchanged, runs `claude plugin validate --strict`, and creates:
 
-- `dist/claude/red-hat-guided-troubleshooting/`
-- `dist/claude/red-hat-guided-troubleshooting.zip`
+- `dist/claude/red-hat-technical-advisor/`
+- `dist/claude/red-hat-technical-advisor.zip`
 
 Load the archive for one Claude Code session with:
 
 ```sh
-claude --plugin-dir dist/claude/red-hat-guided-troubleshooting.zip
+claude --plugin-dir dist/claude/red-hat-technical-advisor.zip
 ```
 
-Packaging and strict validation do not connect to, authenticate with, or discover tools from the declared MCP servers. GitHub Actions runs `make claude-plugin` on pushes to `main`, pull requests, manual dispatches, and published releases. Every run uploads `red-hat-guided-troubleshooting.zip` as the `claude-plugin` Actions artifact; a published release also attaches the same ZIP to the release. Actions artifacts use a seven-day retention period, while release assets remain available with the release.
+Packaging and strict validation do not connect to, authenticate with, or discover tools from the declared MCP servers. GitHub Actions runs `make claude-plugin` on pushes to `main`, pull requests, manual dispatches, and published releases. Every run uploads `red-hat-technical-advisor.zip` as the `red-hat-technical-advisor-plugin` Actions artifact; a published release also attaches the same ZIP to the release. Actions artifacts use a seven-day retention period, while release assets remain available with the release.
 
 ## Connect and test in Codex
 
@@ -57,7 +57,7 @@ The current package is not a public catalog submission. Gemini and catalog compa
 
 ## Repository layout
 
-- `red-hat-guided-troubleshooting/`: portable plugin package with the coordinator, Support case capability, two OpenShift domain adapters, MCP template, and per-skill evaluation cases.
+- `red-hat-technical-advisor/`: portable plugin package with the advisor, Support case capability, two OpenShift domain adapters, MCP template, and per-skill evaluation cases.
 - `scripts/`: offline validator and optional local Codex CLI marketplace and Claude Code plugin adapters.
 - `Makefile`, `requirements-lint.txt`, and `.github/workflows/validate.yml`: shared validation, Claude packaging, artifact upload, and release-attachment workflow.
 - `docs/`: design, skill evaluation guidance and results, and host integration smoke cases.

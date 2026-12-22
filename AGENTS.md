@@ -10,7 +10,7 @@ The current structure is:
 
 - `sources/`: background notes and supplied reference documents.
 - `docs/`: project proposals and design documents.
-- `red-hat-guided-troubleshooting/`: portable plugin manifest, MCP connection template, one troubleshooting coordinator, one Support case capability, two OpenShift domain adapters, a bundled Search MCP reference, and per-skill evaluation cases.
+- `red-hat-technical-advisor/`: portable plugin manifest, MCP connection template, one technical advisor, one Support case capability, two OpenShift domain adapters, a bundled Search MCP reference, and per-skill evaluation cases.
 - `scripts/`: offline package validation, an optional local Codex CLI marketplace adapter, and an optional Claude Code plugin adapter that generates compatibility files from the Agent Plugins package.
 - `Makefile`, `requirements-lint.txt`, and `.github/workflows/validate.yml`: shared local and CI validation and Claude packaging setup using pinned `skilllint`, the package-specific validator, and Claude Code.
 
@@ -51,7 +51,7 @@ To generate the Claude Code compatibility package and ZIP, run:
 make claude-plugin
 ```
 
-The target depends on `validate`, reads only `red-hat-guided-troubleshooting/`, writes to ignored `dist/claude/`, and runs `claude plugin validate --strict` before publishing the expanded directory and archive. GitHub Actions invokes this target on pushes to `main`, pull requests, manual dispatches, and published releases; every run uploads the ZIP as an Actions artifact, and published releases also attach it as a release asset. Packaging and strict validation do not connect to the declared MCP servers.
+The target depends on `validate`, reads only `red-hat-technical-advisor/`, writes to ignored `dist/claude/`, and runs `claude plugin validate --strict` before publishing the expanded directory and archive. GitHub Actions invokes this target on pushes to `main`, pull requests, manual dispatches, and published releases; every run uploads the ZIP as an Actions artifact, and published releases also attach it as a release asset. Packaging and strict validation do not connect to the declared MCP servers.
 
 ## Coding Style & Naming Conventions
 

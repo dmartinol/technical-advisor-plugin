@@ -10,10 +10,10 @@ Evaluation coverage is organized by retained skill:
 
 | Skill area | Evaluation cases |
 | --- | --- |
-| Red Hat troubleshooting lifecycle, including intake through assessment | [`guided-troubleshooting`](../red-hat-guided-troubleshooting/skills/guided-troubleshooting/evals/evals.json) |
-| Red Hat Support case lifecycle | [`support-expert`](../red-hat-guided-troubleshooting/skills/support-expert/evals/evals.json) |
-| OpenShift installation context | [`openshift-installation`](../red-hat-guided-troubleshooting/skills/openshift-installation/evals/evals.json) |
-| OpenShift workload and configuration context | [`openshift-deployment`](../red-hat-guided-troubleshooting/skills/openshift-deployment/evals/evals.json) |
+| Red Hat troubleshooting and technical-concept lifecycle, including intake through assessment | [`technical-advisor`](../red-hat-technical-advisor/skills/technical-advisor/evals/evals.json) |
+| Red Hat Support case lifecycle | [`support-expert`](../red-hat-technical-advisor/skills/support-expert/evals/evals.json) |
+| OpenShift installation context | [`openshift-installation`](../red-hat-technical-advisor/skills/openshift-installation/evals/evals.json) |
+| OpenShift workload and configuration context | [`openshift-deployment`](../red-hat-technical-advisor/skills/openshift-deployment/evals/evals.json) |
 
 Prompts use normal user language and do not mention skill names or paths to force activation. Skill activation is recorded only when the host exposes a skill-use event; response wording alone is not evidence that a skill activated.
 

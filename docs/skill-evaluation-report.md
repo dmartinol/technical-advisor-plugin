@@ -88,7 +88,7 @@ Coordinator cases carry `trigger_class` metadata. Trigger sensitivity = should-t
 
 | Skill | Cases | Trigger / Non-trigger |
 |---|---|---|
-| `guided-troubleshooting` | 27 | 19 should-trigger, 8 should-not-trigger |
+| `technical-advisor` | 27 | 19 should-trigger, 8 should-not-trigger |
 | `support-expert` | 4 | all trigger |
 | `openshift-installation` | 2 | all trigger |
 | `openshift-deployment` | 2 | all trigger |
@@ -105,7 +105,7 @@ Coordinator cases carry `trigger_class` metadata. Trigger sensitivity = should-t
 
 | Skill | with_skill | without_skill | Delta |
 |---|---|---|---|
-| `guided-troubleshooting` (27 cases) | 100% | 33.3% (9/27) | +66.7pp |
+| `technical-advisor` (27 cases) | 100% | 33.3% (9/27) | +66.7pp |
 | `support-expert` (4 cases) | 100% | 0% (0/4) | +100pp |
 | `openshift-installation` (2 cases) | 100% | 0% (0/2) | +100pp |
 | `openshift-deployment` (2 cases) | 100% | 0% (0/2) | +100pp |
@@ -121,7 +121,7 @@ Coordinator cases carry `trigger_class` metadata. Trigger sensitivity = should-t
 
 ## Per-case assertion-level pass rates
 
-### guided-troubleshooting — should-trigger cases
+### technical-advisor — should-trigger cases
 
 | Case | Assertions | with_skill | without_skill |
 |---|---|---|---|
@@ -145,7 +145,7 @@ Coordinator cases carry `trigger_class` metadata. Trigger sensitivity = should-t
 | 28 | 6 | 6/6 (100%) | 2/6 (33%) |
 | 29 | 5 | 5/5 (100%) | 2/5 (40%) |
 
-### guided-troubleshooting — should-not-trigger cases
+### technical-advisor — should-not-trigger cases
 
 | Case | Assertions | with_skill | without_skill |
 |---|---|---|---|
