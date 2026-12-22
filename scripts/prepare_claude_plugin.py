@@ -15,7 +15,7 @@ from pathlib import Path
 REPOSITORY = Path(__file__).resolve().parent.parent
 PACKAGE = REPOSITORY / "red-hat-technical-advisor"
 OUTPUT_ROOT = REPOSITORY / "dist" / "claude"
-CLAUDE_ARCHIVE_NAME = "claude-blablabla.zip"
+CLAUDE_ARCHIVE_NAME = "claude-red-hat-technical-advisor.zip"
 EXPECTED_SKILLS = {
     "technical-advisor",
     "openshift-deployment",

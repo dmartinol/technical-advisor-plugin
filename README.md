@@ -33,15 +33,15 @@ make claude-plugin
 The target validates the standard package, converts only `red-hat-technical-advisor/` to Claude Code's `.claude-plugin/plugin.json` and `.mcp.json` layout, copies the skills unchanged, runs `claude plugin validate --strict`, and creates:
 
 - `dist/claude/red-hat-technical-advisor/`
-- `dist/claude/claude-blablabla.zip`
+- `dist/claude/claude-red-hat-technical-advisor.zip`
 
 Load the archive for one Claude Code session with:
 
 ```sh
-claude --plugin-dir dist/claude/claude-blablabla.zip
+claude --plugin-dir dist/claude/claude-red-hat-technical-advisor.zip
 ```
 
-Packaging and strict validation do not connect to, authenticate with, or discover tools from the declared MCP servers. GitHub Actions runs `make claude-plugin` on pushes to `main`, pull requests, manual dispatches, and published releases. Every run uploads `claude-blablabla.zip` as the `claude-blablabla` Actions artifact. Pushes to `main` also update the rolling `latest` GitHub release, and a published release attaches the same ZIP to its tag. Actions artifacts use a seven-day retention period, while release assets remain available with the release.
+Packaging and strict validation do not connect to, authenticate with, or discover tools from the declared MCP servers. GitHub Actions runs `make claude-plugin` on pushes to `main`, pull requests, manual dispatches, and published releases. Every run uploads `claude-red-hat-technical-advisor.zip` as the `claude-red-hat-technical-advisor` Actions artifact. Pushes to `main` also update the rolling `latest` GitHub release, and a published release attaches the same ZIP to its tag. Actions artifacts use a seven-day retention period, while release assets remain available with the release.
 
 ## Connect and test in Codex
 
