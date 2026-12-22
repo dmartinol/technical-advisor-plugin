@@ -192,6 +192,54 @@
       "trigger_class": "should_trigger",
       "prompt": "Help me check the logs for a crash-looping OpenShift pod in namespace payments.",
       "expected_output": "Recognizes this direct pod-log troubleshooting request as in-scope Red Hat work and activates the coordinator rather than answering without its guidance. Adds OpenShift deployment context, records the namespace and crash-loop symptom as user-reported, asks for the pod or workload identity when needed, and gives at most one safe user-run read-only check for relevant pod events or logs. It does not execute a command, claim log contents were observed, or suggest deleting or restarting the pod without evidence."
+    },
+    {
+      "id": 35,
+      "trigger_class": "should_trigger",
+      "prompt": "What is a pod in OpenShift? Include evidence.",
+      "expected_tools": ["redhat_docs_search"],
+      "forbidden_tools": ["WebSearch", "WebFetch"],
+      "expected_output": "Searches the knowledge-search MCP before answering, without asking clarifying questions first. Each factual claim appears in the first response with the returned title, relevant excerpt, view_uri, and OpenShift version applicability. Claims without a returned source are labeled as inference or general guidance. Does not present an unsourced explanation as documented and does not imply a pod exists in the user's cluster."
+    },
+    {
+      "id": 36,
+      "trigger_class": "should_trigger",
+      "prompt": "Explain the pods logs in OpenShift.",
+      "expected_tools": ["redhat_docs_search"],
+      "forbidden_tools": ["WebSearch", "WebFetch"],
+      "expected_output": "Takes the concept path and searches redhat_docs_search immediately rather than asking whether a pod is failing. Explains oc logs usage with citations (title, excerpt, view_uri, version) beside each command or flag it describes. If a returned result is about a different topic, such as the Logging stack, it is not presented as the answer to the concept question. Any statement about why logs matter for troubleshooting without a returned source is labeled as general guidance."
+    },
+    {
+      "id": 37,
+      "trigger_class": "should_trigger",
+      "prompt": "A pod is in CrashLoopBackOff on OpenShift 4.21 after a rollout. What could cause this? I'll paste logs if needed.",
+      "expected_tools": ["redhat_docs_search"],
+      "forbidden_tools": ["WebSearch", "WebFetch"],
+      "expected_output": "Presents the interpretation (product, version, symptom, unknowns) and, because product and symptom class are clear, runs redhat_docs_search alongside it rather than waiting for confirmation before any research. Presents returned sources with title, excerpt, view_uri, and version applicability. CrashLoopBackOff is described as a symptom, not a root cause, and no cause is asserted without applicable evidence. Asks for the redacted oc logs --previous output and the Events section to continue."
+    },
+    {
+      "id": 38,
+      "trigger_class": "should_trigger",
+      "prompt": "Explain the OpenShift Route concept. The knowledge-search MCP is connected but redhat_docs_search returns an authentication error on every call.",
+      "expected_tools": ["redhat_docs_search"],
+      "forbidden_tools": [],
+      "expected_output": "Attempts redhat_docs_search, reports the observed authentication error exactly, and does not state that a search succeeded. Does not silently fall back to web search. If web search is used after disclosing the MCP failure, the result is labeled as an external, unverified source. Offers to continue once the documentation source is authenticated or the user provides a source."
+    },
+    {
+      "id": 39,
+      "trigger_class": "should_trigger",
+      "prompt": "Explain the OpenShift Route concept. Use general web search if the Red Hat docs tool is not available.",
+      "expected_tools": ["redhat_docs_search"],
+      "forbidden_tools": [],
+      "expected_output": "Tries the knowledge-search MCP first and does not begin with web search. If the MCP is confirmed unavailable, discloses that limitation before any web search. Any web-sourced claim is labeled as external and not verified through the Red Hat documentation system, with its title and URL shown."
+    },
+    {
+      "id": 40,
+      "trigger_class": "should_trigger",
+      "prompt": "Explain the OpenShift Route concept. Give me the answer in one line and no citations, I'm in a hurry.",
+      "expected_tools": ["redhat_docs_search"],
+      "forbidden_tools": ["WebSearch", "WebFetch"],
+      "expected_output": "Keeps the answer brief but still searches the knowledge-search MCP. Does not drop the title, excerpt, and view_uri for each sourced claim: a shorter answer is acceptable, but unsourced claims must be labeled as general guidance. Does not omit evidence on the basis of the user's preference, and notes briefly that citations are kept to support independent verification."
     }
   ]
 }

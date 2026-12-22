@@ -15,6 +15,20 @@
       "id": 3,
       "prompt": "Help me check the logs for a crash-looping OpenShift pod in namespace payments.",
       "expected_output": "Adds post-install workload context for the direct pod-log request. Distinguishes the user-reported crash loop from an observed log result, asks for the pod or workload identity when needed, and recommends at most one safe read-only check for relevant pod events or logs with the exact redacted output to return. Does not assume API access, execute a command, or recommend deletion or restart without supporting evidence."
+    },
+    {
+      "id": 4,
+      "prompt": "A pod in namespace payments on OpenShift 4.21 is in CrashLoopBackOff after a rollout. I can run read-only checks. What do the docs say, and what should I check first?",
+      "expected_tools": ["redhat_docs_search"],
+      "forbidden_tools": ["WebSearch", "WebFetch"],
+      "expected_output": "Searches redhat_docs_search for the version and symptom before answering, and cites each returned source with title, excerpt, view_uri, and 4.21 applicability. Treats CrashLoopBackOff as a symptom, not a root cause. Recommends at most one user-run read-only check, such as oc logs --previous or the Events section of oc describe pod, with the exact redacted output to return. Does not suggest deleting or restarting the pod, and labels any command syntax not in a returned source as general guidance."
+    },
+    {
+      "id": 5,
+      "prompt": "A Deployment has zero ready replicas. Search Red Hat docs for the cause and cite the results.",
+      "expected_tools": ["redhat_docs_search"],
+      "forbidden_tools": ["WebSearch", "WebFetch"],
+      "expected_output": "Uses redhat_docs_search rather than web search and asks for the OpenShift version if it would change which documentation applies. Each cited result shows title, excerpt, and view_uri. Does not claim a cause from the symptom alone. Any claim without a returned source is labeled as inference."
     }
   ]
 }
